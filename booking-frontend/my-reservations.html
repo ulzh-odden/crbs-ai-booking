@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>我的预约 · 校园自习室预约</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">我的预约</h1>
+          <p class="page-subtitle" id="list-summary">—</p>
+        </div>
+        <a class="btn btn-primary" href="index.html">去预约新场地</a>
+      </div>
+
+      <div class="list-toolbar">
+        <div class="chip-group" id="status-chips"></div>
+      </div>
+
+      <section class="card table-card">
+        <table class="table table-responsive" id="reservation-table">
+          <thead>
+            <tr>
+              <th>场地</th>
+              <th>日期</th>
+              <th>时段</th>
+              <th>状态</th>
+              <th>提交时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="reservation-body"></tbody>
+        </table>
+        <div id="empty-box"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/my-reservations.js"></script>
+</body>
+</html>

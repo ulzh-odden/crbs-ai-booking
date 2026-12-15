@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 · 校园自习室预约</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="auth-page">
+    <section class="auth-card">
+      <div class="auth-head">
+        <h1 class="auth-title">统一身份认证（模拟）</h1>
+        <p class="auth-desc">使用学号 / 工号登录，系统按角色进入学生端或管理端</p>
+      </div>
+
+      <p class="form-tip" id="login-tip">
+        演示环境：所有账号统一口令 <strong>123456</strong>；学生账号 <strong>student01</strong>～<strong>student05</strong>，
+        管理员账号 <strong>admin</strong>。
+      </p>
+
+      <form id="login-form" novalidate class="mt-4">
+        <label class="field">
+          <span class="field-label">学号 / 工号<span class="required">*</span></span>
+          <input class="input" type="text" id="login-username" name="username"
+                 autocomplete="username" placeholder="如 student01 或 admin">
+          <span class="field-error" data-error-for="login-username"></span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">密码<span class="required">*</span></span>
+          <input class="input" type="password" id="login-password" name="password"
+                 autocomplete="current-password" placeholder="至少 6 位">
+          <span class="field-error" data-error-for="login-password"></span>
+        </label>
+
+        <button class="btn btn-primary btn-block" type="submit" id="login-submit">登录</button>
+      </form>
+
+      <div class="auth-divider">或使用演示账号</div>
+
+      <div class="demo-accounts">
+        <button class="demo-account" type="button" data-username="student01">
+          <span><strong>student01</strong> · 张三（学生）</span>
+          <span class="text-muted text-xs">我的预约有历史记录</span>
+        </button>
+        <button class="demo-account" type="button" data-username="admin">
+          <span><strong>admin</strong> · 系统管理员</span>
+          <span class="text-muted text-xs">审批 / 场地管理</span>
+        </button>
+      </div>
+
+      <p class="auth-foot">
+        还没有账号？<a href="register.html">注册（原型占位）</a> ·
+        <a href="index.html">以访客身份浏览场地</a>
+      </p>
+    </section>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

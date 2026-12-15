@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>场地详情 · 校园自习室预约</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page">
+    <div class="container">
+      <p class="crumb"><a href="index.html">场地列表</a> / <span id="crumb-name">场地详情</span></p>
+
+      <div class="detail-layout">
+        <div class="detail-main">
+
+          <!-- 场地信息 -->
+          <section class="card">
+            <div class="detail-cover" id="detail-cover">—</div>
+            <div class="card-body">
+              <div class="flex-between">
+                <div>
+                  <h1 class="page-title" id="detail-name">—</h1>
+                  <p class="page-subtitle" id="detail-location">—</p>
+                </div>
+                <span class="badge badge-approved" id="detail-status">开放中</span>
+              </div>
+
+              <div class="detail-attrs">
+                <div class="detail-attr">
+                  <div class="detail-attr-label">容量</div>
+                  <div class="detail-attr-value" id="detail-capacity">—</div>
+                </div>
+                <div class="detail-attr">
+                  <div class="detail-attr-label">每日时段</div>
+                  <div class="detail-attr-value" id="detail-slots">—</div>
+                </div>
+                <div class="detail-attr">
+                  <div class="detail-attr-label">今日剩余</div>
+                  <div class="detail-attr-value" id="detail-free">—</div>
+                </div>
+              </div>
+
+              <p class="text-sm text-muted mt-4" id="detail-desc">—</p>
+            </div>
+          </section>
+
+          <!-- 时段矩阵（核心区块） -->
+          <section class="card">
+            <div class="card-body">
+              <div class="matrix-head">
+                <div>
+                  <h2 class="card-title">未来 24 小时时段</h2>
+                  <p class="card-desc">点击绿色的空闲时段即可发起预约，待审批与已通过都视为占用</p>
+                </div>
+                <div class="chip-group" id="date-tabs"></div>
+              </div>
+
+              <div class="matrix-legend">
+                <span class="legend-item"><span class="legend-dot is-free"></span>空闲，可预约</span>
+                <span class="legend-item"><span class="legend-dot is-taken"></span>已被占用</span>
+                <span class="legend-item"><span class="legend-dot is-mine"></span>我的预约</span>
+        <span class="legend-item"><span class="legend-dot is-unavailable"></span>超 24 小时不可约</span>
+              </div>
+
+              <div class="slot-matrix mt-4" id="slot-matrix"></div>
+              <p class="matrix-hint" id="matrix-hint">
+                固定 1 小时一格；当天已开始的时段不可预约。
+              </p>
+            </div>
+          </section>
+        </div>
+
+        <!-- 侧栏 -->
+        <aside class="detail-side">
+          <section class="card">
+            <div class="card-body">
+              <h2 class="card-title">预约说明</h2>
+              <ul class="text-sm text-muted mt-2 list-plain">
+                <li>· 仅可预约未来 24 小时（今天与明天）内的时段</li>
+                <li>· 提交后状态为「待审批」，时段立即被占用</li>
+                <li>· 管理员拒绝或本人取消后，时段立即释放</li>
+                <li>· 同一场地、同一日期、同一时段只允许一条有效预约</li>
+              </ul>
+            </div>
+          </section>
+
+          <section class="card">
+            <div class="card-body">
+              <h2 class="card-title">我的预约</h2>
+              <p class="card-desc mt-2" id="my-summary">—</p>
+              <a class="btn btn-primary btn-block mt-4" href="my-reservations.html">查看我的预约</a>
+              <a class="btn btn-outline btn-block mt-2" href="index.html">返回场地列表</a>
+            </div>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/detail.js"></script>
+</body>
+</html>

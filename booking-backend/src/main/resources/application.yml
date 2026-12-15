@@ -1,0 +1,57 @@
+# =====================================================================
+# 实验十三 · CRBS 后端配置（严格按《01_接口契约表.md》§4）
+# =====================================================================
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
+
+spring:
+  application:
+    name: booking-backend
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/campus_booking?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&ssl=false&allowPublicKeyRetrieval=true
+    username: root
+    password: 070323lzhgd
+    hikari:
+      # 连接池保持轻量，避免实验课机器上连接数打满
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 10000
+  jackson:
+    # 全局 snake_case：Java 的 realName -> JSON 的 real_name（与数据字典/前端 mock 完全一致）
+    property-naming-strategy: SNAKE_CASE
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+  mvc:
+    throw-exception-if-no-handler-found: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    # SQL 日志走 Slf4j，配合下面 logging.level 输出；联调时看 SQL 很方便
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+app:
+  token:
+    secret: crbs-2026-experiment13-secret
+    expire-hours: 2
+
+logging:
+  level:
+    root: INFO
+    com.campus.booking: INFO
+    com.campus.booking.mapper: DEBUG
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n"

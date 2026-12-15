@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>场地管理 · 校园自习室预约</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">场地管理</h1>
+          <p class="page-subtitle" id="room-summary">—</p>
+        </div>
+        <button class="btn btn-primary" type="button" id="btn-add-room">新增场地</button>
+      </div>
+
+      <div class="list-toolbar">
+        <div class="chip-group" id="status-chips"></div>
+      </div>
+
+      <section class="card table-card">
+        <table class="table table-responsive" id="room-table">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>场地名称</th>
+              <th>位置</th>
+              <th>容量</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="room-body"></tbody>
+        </table>
+        <div id="empty-box"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin-rooms.js"></script>
+</body>
+</html>

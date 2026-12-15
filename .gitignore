@@ -1,0 +1,16 @@
+﻿# 构建产物与临时文件
+target/
+node_modules/
+.tmp/
+*.log
+*.class
+.idea/
+*.iml
+
+# 本地密钥（绝不提交）
+.env
+.env.local
+data/
+
+# 压缩包
+*.zip

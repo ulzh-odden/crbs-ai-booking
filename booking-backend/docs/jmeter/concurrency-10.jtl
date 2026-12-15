@@ -1,0 +1,21 @@
+timeStamp,elapsed,label,responseCode,responseMessage,threadName,dataType,success,failureMessage,bytes,sentBytes,grpThreads,allThreads,URL,Latency,IdleTime,Connect
+1796872378742,83,POST /api/auth/login（每线程先登录取 token）,200,,10 并发抢同一时段 1-5,text,true,,619,269,10,10,http://localhost:8080/api/auth/login,80,0,25
+1796872378742,83,POST /api/auth/login（每线程先登录取 token）,200,,10 并发抢同一时段 1-6,text,true,,619,269,10,10,http://localhost:8080/api/auth/login,80,0,25
+1796872378742,83,POST /api/auth/login（每线程先登录取 token）,200,,10 并发抢同一时段 1-2,text,true,,619,269,10,10,http://localhost:8080/api/auth/login,80,0,25
+1796872378742,83,POST /api/auth/login（每线程先登录取 token）,200,,10 并发抢同一时段 1-7,text,true,,619,269,10,10,http://localhost:8080/api/auth/login,80,0,25
+1796872378742,83,POST /api/auth/login（每线程先登录取 token）,200,,10 并发抢同一时段 1-3,text,true,,619,269,10,10,http://localhost:8080/api/auth/login,80,0,25
+1796872378742,83,POST /api/auth/login（每线程先登录取 token）,200,,10 并发抢同一时段 1-1,text,true,,619,269,10,10,http://localhost:8080/api/auth/login,80,0,25
+1796872378742,83,POST /api/auth/login（每线程先登录取 token）,200,,10 并发抢同一时段 1-10,text,true,,619,269,10,10,http://localhost:8080/api/auth/login,80,0,25
+1796872378742,83,POST /api/auth/login（每线程先登录取 token）,200,,10 并发抢同一时段 1-4,text,true,,619,269,10,10,http://localhost:8080/api/auth/login,80,0,25
+1796872378742,83,POST /api/auth/login（每线程先登录取 token）,200,,10 并发抢同一时段 1-9,text,true,,619,269,10,10,http://localhost:8080/api/auth/login,80,0,25
+1796872378742,83,POST /api/auth/login（每线程先登录取 token）,200,,10 并发抢同一时段 1-8,text,true,,619,269,10,10,http://localhost:8080/api/auth/login,80,0,25
+1796872378850,17,POST /api/reservations（同一时段并发提交）,200,,10 并发抢同一时段 1-10,text,true,,817,381,10,10,http://localhost:8080/api/reservations,17,0,0
+1796872378850,18,POST /api/reservations（同一时段并发提交）,200,,10 并发抢同一时段 1-4,text,false,"Value in json path '$.code' expected to be '0', but found '1004'",352,381,10,10,http://localhost:8080/api/reservations,18,0,0
+1796872378850,18,POST /api/reservations（同一时段并发提交）,200,,10 并发抢同一时段 1-9,text,false,"Value in json path '$.code' expected to be '0', but found '1004'",352,381,10,10,http://localhost:8080/api/reservations,18,0,0
+1796872378850,18,POST /api/reservations（同一时段并发提交）,200,,10 并发抢同一时段 1-6,text,false,"Value in json path '$.code' expected to be '0', but found '1004'",352,381,10,10,http://localhost:8080/api/reservations,18,0,0
+1796872378850,18,POST /api/reservations（同一时段并发提交）,200,,10 并发抢同一时段 1-8,text,false,"Value in json path '$.code' expected to be '0', but found '1004'",352,381,10,10,http://localhost:8080/api/reservations,18,0,0
+1796872378850,18,POST /api/reservations（同一时段并发提交）,200,,10 并发抢同一时段 1-3,text,false,"Value in json path '$.code' expected to be '0', but found '1004'",352,381,10,10,http://localhost:8080/api/reservations,18,0,0
+1796872378850,18,POST /api/reservations（同一时段并发提交）,200,,10 并发抢同一时段 1-7,text,false,"Value in json path '$.code' expected to be '0', but found '1004'",352,381,10,10,http://localhost:8080/api/reservations,18,0,0
+1796872378850,18,POST /api/reservations（同一时段并发提交）,200,,10 并发抢同一时段 1-2,text,false,"Value in json path '$.code' expected to be '0', but found '1004'",352,381,10,10,http://localhost:8080/api/reservations,18,0,0
+1796872378850,17,POST /api/reservations（同一时段并发提交）,200,,10 并发抢同一时段 1-5,text,false,"Value in json path '$.code' expected to be '0', but found '1004'",352,381,10,10,http://localhost:8080/api/reservations,17,0,0
+1796872378850,18,POST /api/reservations（同一时段并发提交）,200,,10 并发抢同一时段 1-1,text,false,"Value in json path '$.code' expected to be '0', but found '1004'",352,381,10,10,http://localhost:8080/api/reservations,18,0,0

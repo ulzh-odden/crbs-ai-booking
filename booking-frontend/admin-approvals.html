@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>审批列表 · 校园自习室预约</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page">
+    <div class="container">
+      <div class="page-head">
+        <div>
+          <h1 class="page-title">审批列表</h1>
+          <p class="page-subtitle" id="approval-summary">—</p>
+        </div>
+        <a class="btn btn-outline" href="admin-rooms.html">场地管理</a>
+      </div>
+
+      <div class="list-toolbar">
+        <div class="chip-group" id="status-chips"></div>
+      </div>
+
+      <section class="card table-card">
+        <table class="table table-responsive" id="approval-table">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>申请人</th>
+              <th>场地</th>
+              <th>日期 / 时段</th>
+              <th>状态</th>
+              <th>提交时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="approval-body"></tbody>
+        </table>
+        <div id="empty-box"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/admin-approvals.js"></script>
+</body>
+</html>

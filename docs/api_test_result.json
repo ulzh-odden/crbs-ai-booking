@@ -1,0 +1,323 @@
+{
+  "generated_at": "2026-12-10 11:03:00",
+  "base": "http://localhost:8080",
+  "total": 52,
+  "passed": 52,
+  "failed": 0,
+  "rate": 100.0,
+  "failures": [],
+  "cases": [
+    {
+      "case": "T01",
+      "name": "学生登录成功（student01/123456）",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"token\": \"2.1796878979766.d8370424ab8029431cd880b18b873c59e46f99ec85f75f10bace5642fbc9ea71\", \"user\": {\"id\": 2, \"username\": \"student01\", \"role\": \"STUDENT\", \"real_name\": \"张三\", \"student_no\": \"20260001\", \"account_status\": \"ACTIVE\", \"create_time\": \"2026-11-12 11:00:03\", \"update_time\": \"2026-11-12 11:00:03\", \"deleted\": 0}}}"
+    },
+    {
+      "case": "T02",
+      "name": "管理员登录成功（admin/123456）",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"token\": \"1.1796878979838.909915dcf7cddee32f679133c70330e47b6975475354fdcab4ec20e172c86350\", \"user\": {\"id\": 1, \"username\": \"admin\", \"role\": \"ADMIN\", \"real_name\": \"系统管理员\", \"student_no\": null, \"account_status\": \"ACTIVE\", \"create_time\": \"2026-11-10 11:00:03\", \"update_time\": \"2026-11-10 11:00:03\", \"deleted\": 0}}}"
+    },
+    {
+      "case": "T03",
+      "name": "密码错误 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 1004, \"msg\": \"密码错误，演示环境统一口令为 123456\", \"data\": null}"
+    },
+    {
+      "case": "T04",
+      "name": "账号不存在 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 1004, \"msg\": \"账号不存在，请检查学号/工号\", \"data\": null}"
+    },
+    {
+      "case": "T05",
+      "name": "GET me 带 token → 0",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 2, \"username\": \"student01\", \"role\": \"STUDENT\", \"real_name\": \"张三\", \"student_no\": \"20260001\", \"account_status\": \"ACTIVE\", \"create_time\": \"2026-11-12 11:00:03\", \"update_time\": \"2026-11-12 11:00:03\", \"deleted\": 0}}"
+    },
+    {
+      "case": "T06",
+      "name": "GET me 无 token → 401/1002",
+      "ok": true,
+      "detail": "HTTP 401 resp={\"code\": 1002, \"msg\": \"未登录或登录已失效，请重新登录\", \"data\": null}"
+    },
+    {
+      "case": "T07",
+      "name": "注册成功 → 0",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 9, \"username\": \"student09\", \"role\": \"STUDENT\", \"real_name\": \"钱九\", \"student_no\": \"20260009\", \"account_status\": \"ACTIVE\", \"create_time\": \"2026-12-10 11:03:00\", \"update_time\": \"2026-12-10 11:03:00\", \"deleted\": 0}}"
+    },
+    {
+      "case": "T08",
+      "name": "用户名重复 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 1004, \"msg\": \"该账号已被注册，请换一个\", \"data\": null}"
+    },
+    {
+      "case": "T09",
+      "name": "学号重复 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 1004, \"msg\": \"该学号已注册，请直接登录\", \"data\": null}"
+    },
+    {
+      "case": "T10",
+      "name": "注册参数非法（密码 3 位）→ 1001",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 1001, \"msg\": \"password：密码长度需 6-64 位\", \"data\": null}"
+    },
+    {
+      "case": "T11",
+      "name": "学生调 /api/users → 1003",
+      "ok": true,
+      "detail": "HTTP 403 resp={\"code\": 1003, \"msg\": \"无权限：仅管理员可查看用户列表\", \"data\": null}"
+    },
+    {
+      "case": "T12",
+      "name": "未登录调 /api/reservations → 1002",
+      "ok": true,
+      "detail": "HTTP 401 resp={\"code\": 1002, \"msg\": \"未登录或登录已失效，请重新登录\", \"data\": null}"
+    },
+    {
+      "case": "T13",
+      "name": "学生调场地新增 → 1003",
+      "ok": true,
+      "detail": "HTTP 403 resp={\"code\": 1003, \"msg\": \"无权限：仅管理员可管理场地\", \"data\": null}"
+    },
+    {
+      "case": "T14",
+      "name": "管理员提交预约 → 1004（不参与预约）",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 1004, \"msg\": \"管理员账号不参与预约，请使用学生账号\", \"data\": null}"
+    },
+    {
+      "case": "T15",
+      "name": "场地列表 → 5 条开放场地",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"name\": \"图书馆自习室A\", \"location\": \"图书馆三层东侧\", \"capacity\": 60, \"description\": \"安静自习区，配备电源插座与台灯，适合长时间自习。\", \"status\": \"OPEN\", \"create_time\": \"2026-11-10 11:00:03\", \"update_time\": \"2026-12-03 11:00:03\", \"deleted\": 0}, {\"id\": 2, \"name\": \"图书馆自习室B\", \"location\": \"图书馆三层西侧\", \"capacity\": 40, \"description\": \"小组讨论与自习均可，靠窗采光好。\", \"status\": \"OPEN\", \"create_time\": \"2026-11"
+    },
+    {
+      "case": "T16",
+      "name": "列表字段 snake_case + DATETIME 格式",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"name\": \"图书馆自习室A\", \"location\": \"图书馆三层东侧\", \"capacity\": 60, \"description\": \"安静自习区，配备电源插座与台灯，适合长时间自习。\", \"status\": \"OPEN\", \"create_time\": \"2026-11-10 11:00:03\", \"update_time\": \"2026-12-03 11:00:03\", \"deleted\": 0}, {\"id\": 2, \"name\": \"图书馆自习室B\", \"location\": \"图书馆三层西侧\", \"capacity\": 40, \"description\": \"小组讨论与自习均可，靠窗采光好。\", \"status\": \"OPEN\", \"create_time\": \"2026-11"
+    },
+    {
+      "case": "T17",
+      "name": "场地管理含已删除（admin）→ 6 条",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"name\": \"图书馆自习室A\", \"location\": \"图书馆三层东侧\", \"capacity\": 60, \"description\": \"安静自习区，配备电源插座与台灯，适合长时间自习。\", \"status\": \"OPEN\", \"create_time\": \"2026-11-10 11:00:03\", \"update_time\": \"2026-12-03 11:00:03\", \"deleted\": 0}, {\"id\": 2, \"name\": \"图书馆自习室B\", \"location\": \"图书馆三层西侧\", \"capacity\": 40, \"description\": \"小组讨论与自习均可，靠窗采光好。\", \"status\": \"OPEN\", \"create_time\": \"2026-11"
+    },
+    {
+      "case": "T18",
+      "name": "场地详情 → 0",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 1, \"name\": \"图书馆自习室A\", \"location\": \"图书馆三层东侧\", \"capacity\": 60, \"description\": \"安静自习区，配备电源插座与台灯，适合长时间自习。\", \"status\": \"OPEN\", \"create_time\": \"2026-11-10 11:00:03\", \"update_time\": \"2026-12-03 11:00:03\", \"deleted\": 0}}"
+    },
+    {
+      "case": "T19",
+      "name": "场地不存在 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 1004, \"msg\": \"场地不存在或已下线\", \"data\": null}"
+    },
+    {
+      "case": "T20",
+      "name": "管理员新增场地 → 0",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 9, \"name\": \"测试场地\", \"location\": \"测试楼一层\", \"capacity\": 30, \"description\": \"接口测试用\", \"status\": \"OPEN\", \"create_time\": \"2026-12-10 11:03:00\", \"update_time\": \"2026-12-10 11:03:00\", \"deleted\": 0}}"
+    },
+    {
+      "case": "T21",
+      "name": "管理员编辑场地 → 0",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 9, \"name\": \"测试场地(改)\", \"location\": \"测试楼二层\", \"capacity\": 35, \"description\": \"接口测试用-改\", \"status\": \"OPEN\", \"create_time\": \"2026-12-10 11:03:00\", \"update_time\": \"2026-12-10 11:03:00\", \"deleted\": 0}}"
+    },
+    {
+      "case": "T22",
+      "name": "管理员下线场地（逻辑删除）→ 0",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": null}"
+    },
+    {
+      "case": "T23",
+      "name": "下线后详情 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 1004, \"msg\": \"场地不存在或已下线\", \"data\": null}"
+    },
+    {
+      "case": "T24",
+      "name": "时段字典 → 8 条",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"start_time\": \"08:00:00\", \"end_time\": \"09:00:00\", \"sort_order\": 1, \"enabled\": 1}, {\"id\": 2, \"start_time\": \"09:00:00\", \"end_time\": \"10:00:00\", \"sort_order\": 2, \"enabled\": 1}, {\"id\": 3, \"start_time\": \"10:00:00\", \"end_time\": \"11:00:00\", \"sort_order\": 3, \"enabled\": 1}, {\"id\": 4, \"start_time\": \"11:00:00\", \"end_time\": \"12:00:00\", \"sort_order\": 4, \"enabled\": "
+    },
+    {
+      "case": "T25",
+      "name": "矩阵明天 → state 均为契约枚举值（含 unavailable）",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"slot\": {\"id\": 1, \"start_time\": \"08:00:00\", \"end_time\": \"09:00:00\", \"sort_order\": 1, \"enabled\": 1}, \"state\": \"mine\", \"reservation\": {\"id\": 1, \"user_id\": 2, \"room_id\": 1, \"slot_date\": \"2026-12-11\", \"slot_id\": 1, \"status\": \"PENDING\", \"occupancy_marker\": 1, \"reviewer_id\": null, \"review_time\": null, \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": nul"
+    },
+    {
+      "case": "T25b",
+      "name": "矩阵 taken 格不返回他人姓名/学号（隐私，P0-1）",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"slot\": {\"id\": 1, \"start_time\": \"08:00:00\", \"end_time\": \"09:00:00\", \"sort_order\": 1, \"enabled\": 1}, \"state\": \"mine\", \"reservation\": {\"id\": 1, \"user_id\": 2, \"room_id\": 1, \"slot_date\": \"2026-12-11\", \"slot_id\": 1, \"status\": \"PENDING\", \"occupancy_marker\": 1, \"reviewer_id\": null, \"review_time\": null, \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": nul"
+    },
+    {
+      "case": "T26",
+      "name": "矩阵非法日期（后天）→ HTTP 400 / code 1004",
+      "ok": true,
+      "detail": "HTTP 400 resp={\"code\": 1004, \"msg\": \"只能预约当前起 24 小时内的时段\", \"data\": null}"
+    },
+    {
+      "case": "T27",
+      "name": "矩阵今天已过期时段 → expired",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"slot\": {\"id\": 1, \"start_time\": \"08:00:00\", \"end_time\": \"09:00:00\", \"sort_order\": 1, \"enabled\": 1}, \"state\": \"expired\", \"reservation\": null}, {\"slot\": {\"id\": 2, \"start_time\": \"09:00:00\", \"end_time\": \"10:00:00\", \"sort_order\": 2, \"enabled\": 1}, \"state\": \"expired\", \"reservation\": null}, {\"slot\": {\"id\": 3, \"start_time\": \"10:00:00\", \"end_time\": \"11:00:00\", \"sort_ord"
+    },
+    {
+      "case": "T28",
+      "name": "找到 24 小时窗口内空闲时段",
+      "ok": true,
+      "detail": "target=(2, '2026-12-11', 1)"
+    },
+    {
+      "case": "T29",
+      "name": "学生提交预约 → 0（PENDING，occupancy_marker=1）",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 13, \"user_id\": 2, \"room_id\": 2, \"slot_date\": \"2026-12-11\", \"slot_id\": 1, \"status\": \"PENDING\", \"occupancy_marker\": 1, \"reviewer_id\": null, \"review_time\": null, \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": null, \"cancel_reason\": null, \"create_time\": \"2026-12-10 11:03:00\", \"update_time\": \"2026-12-10 11:03:00\", \"deleted\": 0, \"room_name\": \"图书馆"
+    },
+    {
+      "case": "T30",
+      "name": "同时段重复预约 → 1004（唯一索引兜底）",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 1004, \"msg\": \"该时段已被预约，请换一个时段\", \"data\": null}"
+    },
+    {
+      "case": "T31",
+      "name": "预约已过期时段 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 1004, \"msg\": \"该时段已过期，请选择后面的时段\", \"data\": null}"
+    },
+    {
+      "case": "T32",
+      "name": "预约已下线场地 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 1004, \"msg\": \"场地不存在或已下线\", \"data\": null}"
+    },
+    {
+      "case": "T32b",
+      "name": "预约超出 24 小时窗口的时段 → HTTP 400 / code 1004（P0-2）",
+      "ok": true,
+      "detail": "HTTP 400 resp={\"code\": 1004, \"msg\": \"只能预约当前起 24 小时内的时段\", \"data\": null}"
+    },
+    {
+      "case": "T33",
+      "name": "我的预约 → 含刚创建的记录",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"user_id\": 2, \"room_id\": 1, \"slot_date\": \"2026-12-11\", \"slot_id\": 1, \"status\": \"PENDING\", \"occupancy_marker\": 1, \"reviewer_id\": null, \"review_time\": null, \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": null, \"cancel_reason\": null, \"create_time\": \"2026-12-10 06:00:03\", \"update_time\": \"2026-12-10 06:00:03\", \"deleted\": 0, \"room_name\": \"图书馆"
+    },
+    {
+      "case": "T34",
+      "name": "管理员全部预约 → 含 user_real_name/学号",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 13, \"user_id\": 2, \"room_id\": 2, \"slot_date\": \"2026-12-11\", \"slot_id\": 1, \"status\": \"PENDING\", \"occupancy_marker\": 1, \"reviewer_id\": null, \"review_time\": null, \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": null, \"cancel_reason\": null, \"create_time\": \"2026-12-10 11:03:00\", \"update_time\": \"2026-12-10 11:03:00\", \"deleted\": 0, \"room_name\": \"图书"
+    },
+    {
+      "case": "T35",
+      "name": "学生查看全部预约 → 1003",
+      "ok": true,
+      "detail": "HTTP 403 resp={\"code\": 1003, \"msg\": \"无权限：仅管理员可查看全部预约\", \"data\": null}"
+    },
+    {
+      "case": "T36",
+      "name": "管理员审批通过 → 0",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": null}"
+    },
+    {
+      "case": "T37",
+      "name": "重复审批 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 1004, \"msg\": \"只有待审批的预约可以审批\", \"data\": null}"
+    },
+    {
+      "case": "T38",
+      "name": "学生试图审批 → 1003",
+      "ok": true,
+      "detail": "HTTP 403 resp={\"code\": 1003, \"msg\": \"无权限：仅管理员可审批预约\", \"data\": null}"
+    },
+    {
+      "case": "T39",
+      "name": "管理员拒绝（带原因，释放时段）→ 0",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": null}"
+    },
+    {
+      "case": "T40",
+      "name": "拒绝后记录 REJECTED 且 occupancy_marker=null",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 5, \"user_id\": 6, \"room_id\": 3, \"slot_date\": \"2026-12-11\", \"slot_id\": 4, \"status\": \"REJECTED\", \"occupancy_marker\": null, \"reviewer_id\": 1, \"review_time\": \"2026-12-10 11:03:01\", \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": \"接口验收测试-场地维护\", \"cancel_reason\": null, \"create_time\": \"2026-12-10 09:00:03\", \"update_time\": \"2026-12-10 11:03:01\", \"del"
+    },
+    {
+      "case": "T41",
+      "name": "学生取消自己的预约 → 0（释放时段）",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": null}"
+    },
+    {
+      "case": "T42",
+      "name": "取消后矩阵该时段释放为 free",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"slot\": {\"id\": 1, \"start_time\": \"08:00:00\", \"end_time\": \"09:00:00\", \"sort_order\": 1, \"enabled\": 1}, \"state\": \"free\", \"reservation\": null}, {\"slot\": {\"id\": 2, \"start_time\": \"09:00:00\", \"end_time\": \"10:00:00\", \"sort_order\": 2, \"enabled\": 1}, \"state\": \"free\", \"reservation\": null}, {\"slot\": {\"id\": 3, \"start_time\": \"10:00:00\", \"end_time\": \"11:00:00\", \"sort_order\": 3"
+    },
+    {
+      "case": "T43",
+      "name": "重复取消 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 1004, \"msg\": \"该预约已结束，无需重复取消\", \"data\": null}"
+    },
+    {
+      "case": "T44",
+      "name": "学生取消他人预约 → 1003",
+      "ok": true,
+      "detail": "HTTP 403 resp={\"code\": 1003, \"msg\": \"只能取消自己的预约\", \"data\": null}"
+    },
+    {
+      "case": "T45",
+      "name": "统计接口 → 字段齐全",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"room_count\": 5, \"open_room_count\": 5, \"slot_count\": 8, \"reservation_count\": 9, \"pending_count\": 1}}"
+    },
+    {
+      "case": "T46",
+      "name": "管理员用户列表 → 无 password_hash",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"username\": \"admin\", \"role\": \"ADMIN\", \"real_name\": \"系统管理员\", \"student_no\": null, \"account_status\": \"ACTIVE\", \"create_time\": \"2026-11-10 11:00:03\", \"update_time\": \"2026-11-10 11:00:03\", \"deleted\": 0}, {\"id\": 2, \"username\": \"student01\", \"role\": \"STUDENT\", \"real_name\": \"张三\", \"student_no\": \"20260001\", \"account_status\": \"ACTIVE\", \"create_time\": \"2026-11-12 1"
+    },
+    {
+      "case": "T47",
+      "name": "退出登录 → 0",
+      "ok": true,
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": null}"
+    },
+    {
+      "case": "T48",
+      "name": "CORS 预检放行 8081 + Authorization 头",
+      "ok": true,
+      "detail": "HTTP 200 ACAO=http://localhost:8081 ACAH=authorization, content-type"
+    },
+    {
+      "case": "T49",
+      "name": "Token 有效期为 2 小时（SRS 表 25，P0-3）",
+      "ok": true,
+      "detail": "剩余 2.00 小时"
+    },
+    {
+      "case": "T50",
+      "name": "矩阵非 mine 格不泄漏他人 user_id/姓名/学号（SRS 表 12）",
+      "ok": true,
+      "detail": "无泄漏"
+    }
+  ]
+}

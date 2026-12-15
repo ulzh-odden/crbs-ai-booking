@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 · 校园自习室预约</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="auth-page">
+    <section class="auth-card">
+      <div class="auth-head">
+        <h1 class="auth-title">注册学生账号</h1>
+        <p class="auth-desc">填写基本信息后即可登录预约场地</p>
+      </div>
+
+      <p class="form-tip">
+        原型占位说明：正式环境使用学校统一认证，不新建账号体系。本页仅用于演示
+        “注册 → 登录”主流程，注册结果保存在本机浏览器，不写入数据库，实验五联调时整页移除。
+        注册后统一使用演示口令 <strong>123456</strong> 登录。
+      </p>
+
+      <form id="register-form" novalidate class="mt-4">
+        <label class="field">
+          <span class="field-label">真实姓名<span class="required">*</span></span>
+          <input class="input" type="text" id="reg-name" name="real_name" maxlength="50"
+                 placeholder="如 张三" autocomplete="name">
+          <span class="field-error" data-error-for="reg-name"></span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">学号<span class="required">*</span></span>
+          <input class="input" type="text" id="reg-student-no" name="student_no" maxlength="12"
+                 placeholder="8-12 位数字，如 20260007">
+          <span class="field-error" data-error-for="reg-student-no"></span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">登录账号<span class="required">*</span></span>
+          <input class="input" type="text" id="reg-username" name="username" maxlength="20"
+                 placeholder="字母开头，4-20 位" autocomplete="username">
+          <span class="field-hint">账号用于登录，注册后不可修改</span>
+          <span class="field-error" data-error-for="reg-username"></span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">密码<span class="required">*</span></span>
+          <input class="input" type="password" id="reg-password" name="password" maxlength="20"
+                 placeholder="至少 6 位" autocomplete="new-password">
+          <span class="field-error" data-error-for="reg-password"></span>
+        </label>
+
+        <label class="field">
+          <span class="field-label">确认密码<span class="required">*</span></span>
+          <input class="input" type="password" id="reg-confirm" name="confirm" maxlength="20"
+                 placeholder="再输入一次密码" autocomplete="new-password">
+          <span class="field-error" data-error-for="reg-confirm"></span>
+        </label>
+
+        <button class="btn btn-primary btn-block" type="submit" id="register-submit">注册并前往登录</button>
+      </form>
+
+      <p class="auth-foot">已有账号？<a href="login.html">返回登录</a></p>
+    </section>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

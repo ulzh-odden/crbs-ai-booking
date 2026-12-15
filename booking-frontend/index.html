@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>嘿，你今天想在哪发光 · 校园自习室预约</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page">
+    <div class="container">
+
+      <!-- 首屏横幅：项目定位 + 关键数据 -->
+      <section class="hero">
+        <h1 class="hero-title">嘿，你今天想在哪发光</h1>
+        <p class="hero-desc">
+          按日期查看未来 24 小时内的空闲时段，提交预约后由管理员审批；同一场地同一时段只会有一条有效预约。
+        </p>
+        <div class="hero-stats">
+          <div>
+            <div class="hero-stat-value" id="stat-rooms">—</div>
+            <div class="hero-stat-label">开放场地</div>
+          </div>
+          <div>
+            <div class="hero-stat-value" id="stat-slots">—</div>
+            <div class="hero-stat-label">每日时段</div>
+          </div>
+          <div>
+            <div class="hero-stat-value" id="stat-reservations">—</div>
+            <div class="hero-stat-label">两日内预约</div>
+          </div>
+          <div>
+            <div class="hero-stat-value" id="stat-pending">—</div>
+            <div class="hero-stat-label">待审批</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 筛选条 -->
+      <section class="card filter-bar" aria-label="场地筛选">
+        <div class="filter-item">
+          <label class="field-label" for="filter-keyword">关键词</label>
+          <input class="input" type="search" id="filter-keyword" placeholder="场地名称或位置">
+        </div>
+        <div class="filter-item">
+          <label class="field-label" for="filter-capacity">容量</label>
+          <select class="select" id="filter-capacity">
+            <option value="0">不限</option>
+            <option value="20">20 人及以上</option>
+            <option value="40">40 人及以上</option>
+            <option value="60">60 人及以上</option>
+          </select>
+        </div>
+        <div class="filter-item">
+          <label class="field-label" for="filter-sort">排序</label>
+          <select class="select" id="filter-sort">
+            <option value="default">默认（场地编号）</option>
+            <option value="capacity-desc">容量从大到小</option>
+            <option value="capacity-asc">容量从小到大</option>
+          </select>
+        </div>
+        <div class="filter-actions">
+          <button class="btn btn-outline" type="button" id="filter-reset">重置</button>
+        </div>
+      </section>
+
+      <div class="page-head">
+        <div>
+          <h2 class="page-title">场地列表</h2>
+          <p class="page-subtitle" id="result-summary">共 0 个场地</p>
+        </div>
+      </div>
+
+      <!-- 场地卡片网格 -->
+      <div class="room-grid" id="room-grid"></div>
+
+      <!-- 分页条 -->
+      <nav class="pager" id="pager" aria-label="分页"></nav>
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>
