@@ -56,7 +56,6 @@ ENV SPRING_PROFILES_ACTIVE=demo \
     JAVA_OPTS="-XX:MaxRAMPercentage=60 -XX:+UseSerialGC -Dfile.encoding=UTF-8"
 
 EXPOSE 8080
-VOLUME ["/app/data"]
 
 USER crbs
 ENTRYPOINT ["/app/docker-entrypoint.sh"]
