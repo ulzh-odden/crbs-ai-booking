@@ -83,3 +83,18 @@ railway domain               # 生成公网域名
 | GitHub 推送 | ⬜ 待方案 A 加公钥（或方案 B 不走 GitHub） |
 | 云平台正式部署 | ⬜ 待你登录平台；部署后把 URL 发我 → 生成二维码/更新材料 |
 | 素材 | ✅ 设计文档/测试报告/截图清单/视频脚本/提交包/源码包；⬜ 截图 16 张（首轮对话须真实）、视频、团队名替换 |
+
+---
+
+## 四、推送成功记录（2026-12-15 19:27）
+
+- 公钥已加到 `ulzh-odden` 账号并验证：`ssh -T git@github.com` → `Hi ulzh-odden! You've successfully authenticated…`（**走 `github.com:22` 成功**；`ssh.github.com:443` 当时偶发超时）。
+- 仓库：<https://github.com/ulzh-odden/crbs-ai-booking>（public，默认分支 `main`）
+- 已推送：`main` = `c975a093f2d22a89c4cc1707188a3aeb4cdce592`（3 个 commit：基线、比赛版 AI 功能+材料、公网链接与二维码）
+- 仓库根目录 23 项：`booking-backend/`、`booking-frontend/`、`deploy/`、`docs/`、`scripts/`、`sql/`、`specs/`、`tests/`、`参赛材料/`、`Dockerfile`、`render.yaml`、启动脚本等。
+- 本机推送方式（供后续更新）：remote 为 `ssh://git@github.com:22/ulzh-odden/crbs-ai-booking.git`；若在沙箱外使用你自己的 Git，可执行：
+  ```powershell
+  cd "C:\Users\20970\Documents\deepseek-harness\default-workspace\比赛版-AI原生代码创意编程"
+  git push origin main
+  ```
+  （本机已配好 SSH 密钥；若换机器需把 `.tmp/gh/crbs_ed25519` 或你自己的 SSH 公钥加到 GitHub 账号。）
