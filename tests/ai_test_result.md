@@ -1,6 +1,6 @@
 # AI 智能功能测试结果（mode=local）
 
-> 时间：2026-12-15 20:08:10 ｜ 服务：http://localhost:8090 ｜ 结果：40/40 通过（100.0%）；规则问答 10/10
+> 时间：2026-12-15 20:12:24 ｜ 服务：https://crbs-demo-production-73362ff8.up.railway.app ｜ 结果：40/40 通过（100.0%）；规则问答 10/10
 
 | 编号 | 功能 | 用例 | 输入 | 预期 | 实际 | 状态 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -13,7 +13,7 @@
 | AI-T07 | 自然语言预约 | 解析：晚上无时段应提示（仅 08-12/13-17） | 明天晚上 自习室 1个人 | warnings 说明无晚间时段，或 candidates 为空并追问 | period=晚上 warnings=['系统仅开放 08:00–12:00 与 13:00–17:00，暂无晚上时段'] cands=0 | 通过 |
 | AI-T08 | 自然语言预约 | 缺项（无日期/时段）应追问并给窗口内候选 | 帮我约自习室 | need_confirm=true；missing 含 date 或给出候选；不自动提交 | missing=['date'] date=None cands=8 follow_up=未识别到日期，已按当前可预约窗口（今天/明天）给出候选；请确认日期与时段后再提交预约 | 通过 |
 | AI-T09 | 自然语言预约 | 人数超最大容量 → 不给超容量候选 | 今天下午的自习室 200个人 | candidates 为空（或全部容量≥200）；有 follow_up 说明 | people=200 cands=0 follow_up=人数 200 超过所有可用场地容量（最大 80 人），请减少人数或更换场地类型 | 通过 |
-| AI-T10 | 自然语言预约 | 空文本 → 1001 参数校验 | {"text":""} | code=1001 | code=1001 msg=text：长度需在 1-300 个字符之间 | 通过 |
+| AI-T10 | 自然语言预约 | 空文本 → 1001 参数校验 | {"text":""} | code=1001 | code=1001 msg=text：不能为空 | 通过 |
 | AI-T11 | 自然语言预约 | 超长文本(301) → 1001 | text 长度 301 | code=1001 | code=1001 msg=text：长度需在 1-300 个字符之间 | 通过 |
 | AI-T12 | 权限 | 未登录调用解析 → 401/1002 | 无 token | HTTP 401, code=1002 | HTTP 401 code=1002 | 通过 |
 | AI-T13 | 安全 | 文本含 SQL 注入串：接口不报错、数据表未被破坏 | '; DROP TABLE t_room; -- | 响应 code ∈ {0,1001,1004}，/api/rooms 仍返回 5 条 | parse code=0；rooms HTTP 200 条数=5 | 通过 |
@@ -40,7 +40,7 @@
 | AI-T35 | 规则问答 | 无关问题 → 未匹配提示 + 推荐问题 | 火星上有没有自习室？ | code=0，answer 说明未找到，suggestions≥1 | code=0 matched=0 suggestions=3 ans=抱歉，我暂时没有找到与该问题匹配的规则说明。你可以换一种问法，或从下面的常见问题 | 通过 |
 | AI-T36 | 规则问答 | 空问题 → 1001 | {"question":""} | code=1001 | code=1001 msg=question：不能为空 | 通过 |
 | AI-T37 | 安全 | 问答含 SQL 注入串：正常响应、数据表完好 | '; DROP TABLE t_user; -- | code ∈ {0,1001,1004}，/api/rooms 仍 200 | code=0 rooms HTTP 200 | 通过 |
-| AI-T38 | 高峰提醒 | 高峰统计：今天 8 时段 + 占用率 + 标签 + 样本声明 | GET /api/ai/peak?date=2026-12-15 | code=0；slots=8；label ∈ {空闲,较忙,紧张}；disclaimer 含样本说明；sample_size 非空 | code=0 slots=8 sample=9 labels=['空闲', '空闲', '空闲', '空闲', '空闲', '空闲', '空闲', '空闲'] rate=[0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] tips=2 | 通过 |
+| AI-T38 | 高峰提醒 | 高峰统计：今天 8 时段 + 占用率 + 标签 + 样本声明 | GET /api/ai/peak?date=2026-12-15 | code=0；slots=8；label ∈ {空闲,较忙,紧张}；disclaimer 含样本说明；sample_size 非空 | code=0 slots=8 sample=15 labels=['空闲', '空闲', '空闲', '空闲', '空闲', '空闲', '空闲', '空闲'] rate=[0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] tips=2 | 通过 |
 | AI-T39 | 高峰提醒 | 不传日期默认今天 | GET /api/ai/peak | code=0，date=今天 | code=0 date=2026-12-15 | 通过 |
 | AI-T40 | 高峰提醒 | 非法日期（后天）→ 1004 | date=2026-12-17 | code=1004 | HTTP 200 code=1004 msg=只能预约当前起 24 小时内的时段 | 通过 |
 | AI-T41 | 高峰提醒 | 非法日期格式 → 1001 | date=not-a-date | code=1001 | code=1001 msg=date：日期格式必须为 yyyy-MM-dd | 通过 |
