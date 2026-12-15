@@ -1,6 +1,20 @@
-# 当前公网演示链接 & GitHub 推送说明（2026-12-15 19:20）
+# 当前公网演示链接 & GitHub 推送说明（2026-12-15 20:10 更新）
 
-## 一、现在就能用的公网链接（临时，已可用）
+## 〇、正式评审链接（Railway 云部署，已上线）
+
+- **正式公网地址**：<https://crbs-demo-production-73362ff8.up.railway.app>
+- **登录入口**：<https://crbs-demo-production-73362ff8.up.railway.app/> （演示账号 `admin/123456`、`student01~05/123456`）
+- **智能助手页**：<https://crbs-demo-production-73362ff8.up.railway.app/ai-assistant.html>
+- **二维码**：`参赛材料/演示二维码.png`（指向正式地址，已同步进 `提交包/`）
+- 平台：Railway（Dockerfile 构建，`SPRING_PROFILES_ACTIVE=demo`，H2 文件库，单用户/有限并发演示环境）；仓库 `ulzh-odden/crbs-ai-booking` 推送后自动部署。
+- 已实测（2026-12-15 20:02–20:06）：浏览器方式访问首页 200；`/ai-assistant.html` 200；`/api/ai/status` = `mode=local`；`deploy/demo_verify.py` **76/76** 通过（含 10 并发仅 1 条入库）；H2 安全项（`/h2-console`、`/actuator` 404）通过。
+- **时区修复**：Railway 容器默认 UTC，曾导致 20:06（北京时间）仍把当天 13:00–17:00 当作可约、窗口跨日错位。已在 `BookingApplication` 启动最早期强制 `Asia/Shanghai` + Dockerfile `TZ=Asia/Shanghai` / `-Duser.timezone=Asia/Shanghai` 修复并重新部署（详见 §五）。
+- ⚠️ Railway 试用额度：`30 days or $5.00 left`（截图显示），约到 1 月中旬；评审前确认 Usage 充足，必要时切 Sealos/Zeabur，或临时隧道/loc 兜底。
+- 数据重置：重新部署/重启容器时 entrypoint 会清空 H2 并重建种子（6 用户 / 5 场地(+1 下线) / 8 时段 / 8 预约 / 2 待审批）。
+
+## 一、临时公网链接（cloudflared，备用）
+
+> 正式链接就绪后此链接仅作备用；依赖本机开机与进程存活。
 
 - **公网地址**：<https://implementing-bags-chorus-andrea.trycloudflare.com>
 - **二维码**：`参赛材料/演示二维码.png`（已生成，328×328，指向上述地址；已同步进 `提交包/`）
@@ -98,3 +112,12 @@ railway domain               # 生成公网域名
   git push origin main
   ```
   （本机已配好 SSH 密钥；若换机器需把 `.tmp/gh/crbs_ed25519` 或你自己的 SSH 公钥加到 GitHub 账号。）
+
+---
+
+## 五、Railway 部署记录（2026-12-15 20:00–20:15）
+
+1. **首次构建失败**：`Build > Build image: The Dockerfile failed validation` → 原因：Railway 不支持 Dockerfile `VOLUME` 指令；已删除 `VOLUME ["/app/data"]`（commit `a313bc9`），重新推送后构建成功。
+2. **发现容器时区问题**：Railway 默认 UTC；20:06（北京时间）实测当天 13:00–17:00 仍被当作可约、`今天下午` 候选落到明天。修复：`BookingApplication` 启动即 `TimeZone.setDefault("Asia/Shanghai")` + Dockerfile `TZ=Asia/Shanghai` / `-Duser.timezone=Asia/Shanghai`（render.yaml 同步）。
+3. **修复后验证**（见 `tests/logs/`、`booking-frontend/docs/ai-ui-verify-railway*`）：公网实例 `demo_verify.py` 76/76；AI 40 条；AI 页面 73 项；首页/智能助手/登录/解析/推荐/问答/高峰均正常；`/h2-console`、`/actuator` 404。
+4. **演示数据重置**：重新部署或重启容器时 entrypoint 自动清空 H2 并重建种子（6 用户 / 5 开放+1 下线场地 / 8 时段 / 8 预约 / 2 待审批）。

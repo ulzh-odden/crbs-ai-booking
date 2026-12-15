@@ -25,10 +25,12 @@ services:
         value: demo
       - key: DEMO_DB_PATH
         value: /app/data/crbs
+      - key: TZ
+        value: Asia/Shanghai
       - key: APP_TOKEN_SECRET
         generateValue: true
       - key: JAVA_OPTS
-        value: "-XX:MaxRAMPercentage=60 -XX:+UseSerialGC -Dfile.encoding=UTF-8"
+        value: "-XX:MaxRAMPercentage=60 -XX:+UseSerialGC -Dfile.encoding=UTF-8 -Duser.timezone=Asia/Shanghai"
       # 可选 LLM 增强：留空 = 纯本地规则（全部 AI 功能可用）；填 Key 后 parse/qa 走大模型
       - key: AI_API_KEY
         value: ""

@@ -52,8 +52,9 @@ RUN chmod +x /app/docker-entrypoint.sh
 # 默认演示模式；PORT 由平台注入（本地 docker run 默认 8080）；JVM 适配 512MB 小规格容器
 ENV SPRING_PROFILES_ACTIVE=demo \
     PORT=8080 \
+    TZ=Asia/Shanghai \
     DEMO_DB_PATH=/app/data/crbs \
-    JAVA_OPTS="-XX:MaxRAMPercentage=60 -XX:+UseSerialGC -Dfile.encoding=UTF-8"
+    JAVA_OPTS="-XX:MaxRAMPercentage=60 -XX:+UseSerialGC -Dfile.encoding=UTF-8 -Duser.timezone=Asia/Shanghai"
 
 EXPOSE 8080
 

@@ -1,7 +1,7 @@
 {
   "summary": {
-    "generated_at": "2026-12-15 18:48:17",
-    "base": "http://localhost:8080",
+    "generated_at": "2026-12-15 20:08:10",
+    "base": "http://localhost:8090",
     "mode": "local",
     "total": 40,
     "passed": 40,
@@ -99,7 +99,7 @@
       "name": "空文本 → 1001 参数校验",
       "input": "{\"text\":\"\"}",
       "expected": "code=1001",
-      "actual": "code=1001 msg=text：不能为空",
+      "actual": "code=1001 msg=text：长度需在 1-300 个字符之间",
       "status": "通过"
     },
     {
@@ -342,7 +342,7 @@
       "name": "高峰统计：今天 8 时段 + 占用率 + 标签 + 样本声明",
       "input": "GET /api/ai/peak?date=2026-12-15",
       "expected": "code=0；slots=8；label ∈ {空闲,较忙,紧张}；disclaimer 含样本说明；sample_size 非空",
-      "actual": "code=0 slots=8 sample=8 labels=['空闲', '空闲', '空闲', '空闲', '空闲', '空闲', '空闲', '空闲'] rate=[0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] tips=2",
+      "actual": "code=0 slots=8 sample=9 labels=['空闲', '空闲', '空闲', '空闲', '空闲', '空闲', '空闲', '空闲'] rate=[0.2, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0] tips=2",
       "status": "通过"
     },
     {
