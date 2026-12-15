@@ -17,9 +17,17 @@
   var TOKEN_KEY = 'crbs_token_v1';
   var USER_KEY = 'crbs_user_v1';
 
+  /* 后端地址解析：
+     1) 页面显式设置 window.CRBS_API_BASE 时优先（如 jsdom 联调脚本注入）；
+     2) 页面由后端同源提供（单 jar / 云平台，非 8081/5500 静态分离调试）时用 location.origin，
+        避免硬编码 localhost:8080 在云平台/自定义端口下失效；
+     3) 8081/5500 前端分离调试、file:// 与 jsdom 默认仍回退 http://localhost:8080。 */
   var API_BASE = (typeof global.CRBS_API_BASE === 'string' && global.CRBS_API_BASE)
     ? global.CRBS_API_BASE.replace(/\/+$/, '')
-    : 'http://localhost:8080';
+    : (global.location && /^https?:$/.test(global.location.protocol) &&
+        ['8081', '5500'].indexOf(global.location.port) === -1)
+      ? global.location.origin
+      : 'http://localhost:8080';
 
   /* ---------------- 本地存储读写（隐私模式下静默降级） ---------------- */
   function readStorage(key) {

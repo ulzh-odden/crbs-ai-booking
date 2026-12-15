@@ -1,0 +1,40 @@
+# =====================================================================
+# CRBS 比赛版 · Render Blueprint（备选部署平台；推荐 Railway，见 deploy/部署说明.md）
+# ---------------------------------------------------------------------
+# 用法：把「比赛版-AI原生代码创意编程」目录推到 GitHub 仓库根目录后，
+#       在 Render 控制台 New → Blueprint → 选择该仓库 → 应用本文件；
+#       或手动 New → Web Service → Runtime=Docker → Dockerfile=./Dockerfile。
+# 说明：
+#   - plan: free（512MB RAM / 0.1 CPU；15 分钟无访问自动休眠，首次访问冷启动约 30-90s）
+#   - 不要显式设置 PORT：Render 会自动注入 PORT（默认 10000），应用按 ${PORT:8080} 监听
+#   - H2 文件库在容器内 /app/data（临时盘）；每次重启/重新部署自动重置种子数据
+#   - APP_TOKEN_SECRET 由 Render 自动生成随机值；AI_API_KEY 默认留空 = 纯本地规则模式
+# =====================================================================
+services:
+  - type: web
+    name: crbs-demo
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/stats
+    autoDeploy: true
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: demo
+      - key: DEMO_DB_PATH
+        value: /app/data/crbs
+      - key: APP_TOKEN_SECRET
+        generateValue: true
+      - key: JAVA_OPTS
+        value: "-XX:MaxRAMPercentage=60 -XX:+UseSerialGC -Dfile.encoding=UTF-8"
+      # 可选 LLM 增强：留空 = 纯本地规则（全部 AI 功能可用）；填 Key 后 parse/qa 走大模型
+      - key: AI_API_KEY
+        value: ""
+      - key: AI_API_BASE
+        value: https://api.deepseek.com/v1
+      - key: AI_MODEL
+        value: deepseek-chat
+      - key: AI_TIMEOUT_MS
+        value: "8000"

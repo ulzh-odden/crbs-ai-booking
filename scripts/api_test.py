@@ -30,9 +30,27 @@ sys.stdout.reconfigure(encoding="utf-8", errors="replace")
 
 BASE = os.environ.get("API_BASE", "http://localhost:8080")
 MYSQL = r"C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe"
-MYSQL_PWD = "070323lzhgd"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 RESULT_FILE = os.path.join(ROOT, "docs", "api_test_result.json")
+
+
+def _load_db_password():
+    """从环境变量或工程根目录 .env 读取 MySQL 口令（比赛版：不硬编码口令）。"""
+    if os.environ.get("DB_PASSWORD"):
+        return os.environ["DB_PASSWORD"]
+    env_file = os.path.join(ROOT, ".env")
+    if os.path.exists(env_file):
+        with open(env_file, encoding="utf-8") as fh:
+            for line in fh:
+                line = line.strip()
+                if line.startswith("DB_PASSWORD=") and not line.startswith("#"):
+                    return line.split("=", 1)[1].strip().strip('"').strip("'")
+    return ""
+
+
+MYSQL_PWD = _load_db_password()
+if not MYSQL_PWD:
+    sys.stderr.write("[提示] 未设置 DB_PASSWORD（请配置 .env 或环境变量，参考 .env.example）；MySQL 清理/校验步骤将失败。\n")
 
 results = []
 

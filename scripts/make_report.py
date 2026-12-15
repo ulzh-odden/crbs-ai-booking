@@ -386,7 +386,7 @@ mybatis-plus:
     db-config: { id-type: auto, logic-delete-field: deleted,
                  logic-delete-value: 1, logic-not-delete-value: 0 }
 app:
-  token: { secret: crbs-2026-experiment13-secret, expire-hours: 8 }""")
+token: { secret: ${APP_TOKEN_SECRET}, expire-hours: 2 }""")
 source_note("说明：Jackson 全局 SNAKE_CASE 让 Java 驼峰字段自动输出实验四 mock 使用的 snake_case；"
             "LocalDateTime/LocalTime/LocalDate 通过 JacksonConfig 按 y-M-d HH:mm:ss / HH:mm:ss / y-M-d 输出。")
 

@@ -1,15 +1,15 @@
 {
   "server": "http://localhost:8080",
-  "today": "2026-12-10",
-  "tomorrow": "2026-12-11",
+  "today": "2026-12-15",
+  "tomorrow": "2026-12-16",
   "total": 64,
   "failures": [],
   "test_data": {
-    "room_flow_id": 7,
-    "room_closed_id": 8,
-    "reservation_r1": 10,
-    "reservation_r2": 11,
-    "reservation_r3": 12,
+    "room_flow_id": 12,
+    "room_closed_id": 13,
+    "reservation_r1": 17,
+    "reservation_r2": 18,
+    "reservation_r3": 19,
     "registered_username": "student09"
   },
   "cases": [
@@ -25,7 +25,7 @@
       "code": 0,
       "msg": "操作成功",
       "data": {
-        "token": "1.1796878952501.b270ca08afbdd46d4aa70a421975187be9cb7efb8e752b2db2fd5f46f14fa546",
+        "token": "1.1797338363956.550274de068b8fa3b8575fb2189ae43a907cd52fc1848648e3b64d6e78f2cd36",
         "user": {
           "id": 1,
           "username": "admin",
@@ -33,12 +33,12 @@
           "real_name": "系统管理员",
           "student_no": null,
           "account_status": "ACTIVE",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-11-10 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-11-15 18:37:44",
           "deleted": 0
         }
       },
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"token\":\"1.1796878952501.b270ca08afbdd46d4aa70a421975187be9cb7efb8e752b2db2fd5f46f14fa546\",\"user\":{\"id\":1,\"username\":\"admin\",\"role\":\"ADMIN\",\"real_name\":\"系统管理员\",\"student_no\":null,\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-11-10 11:00:03\",\"deleted\":0}}}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"token\":\"1.1797338363956.550274de068b8fa3b8575fb2189ae43a907cd52fc1848648e3b64d6e78f2cd36\",\"user\":{\"id\":1,\"username\":\"admin\",\"role\":\"ADMIN\",\"real_name\":\"系统管理员\",\"student_no\":null,\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-11-15 18:37:44\",\"deleted\":0}}}",
       "expect_code": 0,
       "ok": true
     },
@@ -54,7 +54,7 @@
       "code": 0,
       "msg": "操作成功",
       "data": {
-        "token": "2.1796878952556.cf933d837a2eeba3a016cb0c1ea1bf33ebbd12056fa9cd0e292ca28b830eea99",
+        "token": "2.1797338364019.28434b2c7925c8513075b926d8c103705b3e964b0ea8df98de6ec1ca4f410b3e",
         "user": {
           "id": 2,
           "username": "student01",
@@ -62,12 +62,12 @@
           "real_name": "张三",
           "student_no": "20260001",
           "account_status": "ACTIVE",
-          "create_time": "2026-11-12 11:00:03",
-          "update_time": "2026-11-12 11:00:03",
+          "create_time": "2026-11-17 18:37:44",
+          "update_time": "2026-11-17 18:37:44",
           "deleted": 0
         }
       },
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"token\":\"2.1796878952556.cf933d837a2eeba3a016cb0c1ea1bf33ebbd12056fa9cd0e292ca28b830eea99\",\"user\":{\"id\":2,\"username\":\"student01\",\"role\":\"STUDENT\",\"real_name\":\"张三\",\"student_no\":\"20260001\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-12 11:00:03\",\"update_time\":\"2026-11-12 11:00:03\",\"deleted\":0}}}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"token\":\"2.1797338364019.28434b2c7925c8513075b926d8c103705b3e964b0ea8df98de6ec1ca4f410b3e\",\"user\":{\"id\":2,\"username\":\"student01\",\"role\":\"STUDENT\",\"real_name\":\"张三\",\"student_no\":\"20260001\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-17 18:37:44\",\"update_time\":\"2026-11-17 18:37:44\",\"deleted\":0}}}",
       "expect_code": 0,
       "ok": true
     },
@@ -113,9 +113,9 @@
       },
       "http_status": 200,
       "code": 1001,
-      "msg": "username：登录账号不能为空",
+      "msg": "password：登录密码不能为空",
       "data": null,
-      "raw": "{\"code\":1001,\"msg\":\"username：登录账号不能为空\",\"data\":null}",
+      "raw": "{\"code\":1001,\"msg\":\"password：登录密码不能为空\",\"data\":null}",
       "expect_code": 1001,
       "ok": true
     },
@@ -134,11 +134,11 @@
         "real_name": "张三",
         "student_no": "20260001",
         "account_status": "ACTIVE",
-        "create_time": "2026-11-12 11:00:03",
-        "update_time": "2026-11-12 11:00:03",
+        "create_time": "2026-11-17 18:37:44",
+        "update_time": "2026-11-17 18:37:44",
         "deleted": 0
       },
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"id\":2,\"username\":\"student01\",\"role\":\"STUDENT\",\"real_name\":\"张三\",\"student_no\":\"20260001\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-12 11:00:03\",\"update_time\":\"2026-11-12 11:00:03\",\"deleted\":0}}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"id\":2,\"username\":\"student01\",\"role\":\"STUDENT\",\"real_name\":\"张三\",\"student_no\":\"20260001\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-17 18:37:44\",\"update_time\":\"2026-11-17 18:37:44\",\"deleted\":0}}",
       "expect_code": 0,
       "ok": true
     },
@@ -197,8 +197,8 @@
           "capacity": 60,
           "description": "安静自习区，配备电源插座与台灯，适合长时间自习。",
           "status": "OPEN",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-03 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-08 18:37:44",
           "deleted": 0
         },
         {
@@ -208,8 +208,8 @@
           "capacity": 40,
           "description": "小组讨论与自习均可，靠窗采光好。",
           "status": "OPEN",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-03 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-08 18:37:44",
           "deleted": 0
         },
         {
@@ -219,8 +219,8 @@
           "capacity": 80,
           "description": "普通教室改造，课余时间开放为自习场地。",
           "status": "OPEN",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-03 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-08 18:37:44",
           "deleted": 0
         },
         {
@@ -230,8 +230,8 @@
           "capacity": 50,
           "description": "小型活动场地，可自习也可用于社团小规模活动。",
           "status": "OPEN",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-03 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-08 18:37:44",
           "deleted": 0
         },
         {
@@ -241,12 +241,12 @@
           "capacity": 20,
           "description": "需保持安静，适合研讨与小组作业。",
           "status": "OPEN",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-03 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-08 18:37:44",
           "deleted": 0
         }
       ],
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":1,\"name\":\"图书馆自习室A\",\"location\":\"图书馆三层东侧\",\"capacity\":60,\"description\":\"安静自习区，配备电源插座与台灯，适合长时间自习。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0},{\"id\":2,\"name\":\"图书馆自习室B\",\"location\":\"图书馆三层西侧\",\"capacity\":40,\"description\":\"小组讨论与自习均可，靠窗采光好。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0},{\"id\":3,\"name\":\"教学楼101\",\"location\":\"教学楼一层\",\"capacity\":80,\"description\":\"普通教室改造，课余时间开放为自习场地。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0},{\"id\":4,\"name\":\"教学楼202\",\"location\":\"教学楼二层\",\"capacity\":50,\"description\":\"小型活动场地，可自习也可用于社团小规模活动。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0},{\"id\":5,\"name\":\"学生活动中心会议室\",\"location\":\"学生活动中心二层\",\"capacity\":20,\"description\":\"需保持安静，适合研讨与小组作业。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0}]}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":1,\"name\":\"图书馆自习室A\",\"location\":\"图书馆三层东侧\",\"capacity\":60,\"description\":\"安静自习区，配备电源插座与台灯，适合长时间自习。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0},{\"id\":2,\"name\":\"图书馆自习室B\",\"location\":\"图书馆三层西侧\",\"capacity\":40,\"description\":\"小组讨论与自习均可，靠窗采光好。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0},{\"id\":3,\"name\":\"教学楼101\",\"location\":\"教学楼一层\",\"capacity\":80,\"description\":\"普通教室改造，课余时间开放为自习场地。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0},{\"id\":4,\"name\":\"教学楼202\",\"location\":\"教学楼二层\",\"capacity\":50,\"description\":\"小型活动场地，可自习也可用于社团小规模活动。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0},{\"id\":5,\"name\":\"学生活动中心会议室\",\"location\":\"学生活动中心二层\",\"capacity\":20,\"description\":\"需保持安静，适合研讨与小组作业。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0}]}",
       "expect_code": 0,
       "ok": true
     },
@@ -266,8 +266,8 @@
           "capacity": 60,
           "description": "安静自习区，配备电源插座与台灯，适合长时间自习。",
           "status": "OPEN",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-03 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-08 18:37:44",
           "deleted": 0
         },
         {
@@ -277,8 +277,8 @@
           "capacity": 40,
           "description": "小组讨论与自习均可，靠窗采光好。",
           "status": "OPEN",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-03 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-08 18:37:44",
           "deleted": 0
         },
         {
@@ -288,8 +288,8 @@
           "capacity": 80,
           "description": "普通教室改造，课余时间开放为自习场地。",
           "status": "OPEN",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-03 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-08 18:37:44",
           "deleted": 0
         },
         {
@@ -299,8 +299,8 @@
           "capacity": 50,
           "description": "小型活动场地，可自习也可用于社团小规模活动。",
           "status": "OPEN",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-03 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-08 18:37:44",
           "deleted": 0
         },
         {
@@ -310,8 +310,8 @@
           "capacity": 20,
           "description": "需保持安静，适合研讨与小组作业。",
           "status": "OPEN",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-03 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-08 18:37:44",
           "deleted": 0
         },
         {
@@ -321,12 +321,12 @@
           "capacity": 16,
           "description": "已停用，仅保留历史数据。",
           "status": "CLOSED",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-05 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-10 18:37:44",
           "deleted": 1
         }
       ],
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":1,\"name\":\"图书馆自习室A\",\"location\":\"图书馆三层东侧\",\"capacity\":60,\"description\":\"安静自习区，配备电源插座与台灯，适合长时间自习。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0},{\"id\":2,\"name\":\"图书馆自习室B\",\"location\":\"图书馆三层西侧\",\"capacity\":40,\"description\":\"小组讨论与自习均可，靠窗采光好。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0},{\"id\":3,\"name\":\"教学楼101\",\"location\":\"教学楼一层\",\"capacity\":80,\"description\":\"普通教室改造，课余时间开放为自习场地。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0},{\"id\":4,\"name\":\"教学楼202\",\"location\":\"教学楼二层\",\"capacity\":50,\"description\":\"小型活动场地，可自习也可用于社团小规模活动。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0},{\"id\":5,\"name\":\"学生活动中心会议室\",\"location\":\"学生活动中心二层\",\"capacity\":20,\"description\":\"需保持安静，适合研讨与小组作业。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0},{\"id\":6,\"name\":\"实验楼研讨室\",\"location\":\"实验楼四层\",\"capacity\":16,\"description\":\"已停用，仅保留历史数据。\",\"status\":\"CLOSED\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-05 11:00:03\",\"deleted\":1}]}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":1,\"name\":\"图书馆自习室A\",\"location\":\"图书馆三层东侧\",\"capacity\":60,\"description\":\"安静自习区，配备电源插座与台灯，适合长时间自习。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0},{\"id\":2,\"name\":\"图书馆自习室B\",\"location\":\"图书馆三层西侧\",\"capacity\":40,\"description\":\"小组讨论与自习均可，靠窗采光好。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0},{\"id\":3,\"name\":\"教学楼101\",\"location\":\"教学楼一层\",\"capacity\":80,\"description\":\"普通教室改造，课余时间开放为自习场地。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0},{\"id\":4,\"name\":\"教学楼202\",\"location\":\"教学楼二层\",\"capacity\":50,\"description\":\"小型活动场地，可自习也可用于社团小规模活动。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0},{\"id\":5,\"name\":\"学生活动中心会议室\",\"location\":\"学生活动中心二层\",\"capacity\":20,\"description\":\"需保持安静，适合研讨与小组作业。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0},{\"id\":6,\"name\":\"实验楼研讨室\",\"location\":\"实验楼四层\",\"capacity\":16,\"description\":\"已停用，仅保留历史数据。\",\"status\":\"CLOSED\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-10 18:37:44\",\"deleted\":1}]}",
       "expect_code": 0,
       "ok": true
     },
@@ -346,8 +346,8 @@
           "capacity": 60,
           "description": "安静自习区，配备电源插座与台灯，适合长时间自习。",
           "status": "OPEN",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-03 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-08 18:37:44",
           "deleted": 0
         },
         {
@@ -357,8 +357,8 @@
           "capacity": 40,
           "description": "小组讨论与自习均可，靠窗采光好。",
           "status": "OPEN",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-03 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-08 18:37:44",
           "deleted": 0
         },
         {
@@ -368,8 +368,8 @@
           "capacity": 80,
           "description": "普通教室改造，课余时间开放为自习场地。",
           "status": "OPEN",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-03 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-08 18:37:44",
           "deleted": 0
         },
         {
@@ -379,8 +379,8 @@
           "capacity": 50,
           "description": "小型活动场地，可自习也可用于社团小规模活动。",
           "status": "OPEN",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-03 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-08 18:37:44",
           "deleted": 0
         },
         {
@@ -390,12 +390,12 @@
           "capacity": 20,
           "description": "需保持安静，适合研讨与小组作业。",
           "status": "OPEN",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-12-03 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-12-08 18:37:44",
           "deleted": 0
         }
       ],
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":1,\"name\":\"图书馆自习室A\",\"location\":\"图书馆三层东侧\",\"capacity\":60,\"description\":\"安静自习区，配备电源插座与台灯，适合长时间自习。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0},{\"id\":2,\"name\":\"图书馆自习室B\",\"location\":\"图书馆三层西侧\",\"capacity\":40,\"description\":\"小组讨论与自习均可，靠窗采光好。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0},{\"id\":3,\"name\":\"教学楼101\",\"location\":\"教学楼一层\",\"capacity\":80,\"description\":\"普通教室改造，课余时间开放为自习场地。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0},{\"id\":4,\"name\":\"教学楼202\",\"location\":\"教学楼二层\",\"capacity\":50,\"description\":\"小型活动场地，可自习也可用于社团小规模活动。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0},{\"id\":5,\"name\":\"学生活动中心会议室\",\"location\":\"学生活动中心二层\",\"capacity\":20,\"description\":\"需保持安静，适合研讨与小组作业。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0}]}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":1,\"name\":\"图书馆自习室A\",\"location\":\"图书馆三层东侧\",\"capacity\":60,\"description\":\"安静自习区，配备电源插座与台灯，适合长时间自习。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0},{\"id\":2,\"name\":\"图书馆自习室B\",\"location\":\"图书馆三层西侧\",\"capacity\":40,\"description\":\"小组讨论与自习均可，靠窗采光好。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0},{\"id\":3,\"name\":\"教学楼101\",\"location\":\"教学楼一层\",\"capacity\":80,\"description\":\"普通教室改造，课余时间开放为自习场地。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0},{\"id\":4,\"name\":\"教学楼202\",\"location\":\"教学楼二层\",\"capacity\":50,\"description\":\"小型活动场地，可自习也可用于社团小规模活动。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0},{\"id\":5,\"name\":\"学生活动中心会议室\",\"location\":\"学生活动中心二层\",\"capacity\":20,\"description\":\"需保持安静，适合研讨与小组作业。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0}]}",
       "expect_code": 0,
       "ok": true
     },
@@ -414,11 +414,11 @@
         "capacity": 60,
         "description": "安静自习区，配备电源插座与台灯，适合长时间自习。",
         "status": "OPEN",
-        "create_time": "2026-11-10 11:00:03",
-        "update_time": "2026-12-03 11:00:03",
+        "create_time": "2026-11-15 18:37:44",
+        "update_time": "2026-12-08 18:37:44",
         "deleted": 0
       },
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"id\":1,\"name\":\"图书馆自习室A\",\"location\":\"图书馆三层东侧\",\"capacity\":60,\"description\":\"安静自习区，配备电源插座与台灯，适合长时间自习。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-12-03 11:00:03\",\"deleted\":0}}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"id\":1,\"name\":\"图书馆自习室A\",\"location\":\"图书馆三层东侧\",\"capacity\":60,\"description\":\"安静自习区，配备电源插座与台灯，适合长时间自习。\",\"status\":\"OPEN\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-12-08 18:37:44\",\"deleted\":0}}",
       "expect_code": 0,
       "ok": true
     },
@@ -463,17 +463,17 @@
       "code": 0,
       "msg": "操作成功",
       "data": {
-        "id": 7,
+        "id": 12,
         "name": "联调测试场地",
         "location": "实验楼一层",
         "capacity": 30,
         "description": "smoke-test 临时场地，测试后清理",
         "status": "OPEN",
-        "create_time": "2026-12-10 11:02:33",
-        "update_time": "2026-12-10 11:02:33",
+        "create_time": "2026-12-15 18:39:24",
+        "update_time": "2026-12-15 18:39:24",
         "deleted": 0
       },
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"id\":7,\"name\":\"联调测试场地\",\"location\":\"实验楼一层\",\"capacity\":30,\"description\":\"smoke-test 临时场地，测试后清理\",\"status\":\"OPEN\",\"create_time\":\"2026-12-10 11:02:33\",\"update_time\":\"2026-12-10 11:02:33\",\"deleted\":0}}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"id\":12,\"name\":\"联调测试场地\",\"location\":\"实验楼一层\",\"capacity\":30,\"description\":\"smoke-test 临时场地，测试后清理\",\"status\":\"OPEN\",\"create_time\":\"2026-12-15 18:39:24\",\"update_time\":\"2026-12-15 18:39:24\",\"deleted\":0}}",
       "expect_code": 0,
       "ok": true
     },
@@ -492,17 +492,17 @@
       "code": 0,
       "msg": "操作成功",
       "data": {
-        "id": 8,
+        "id": 13,
         "name": "联调-关闭场地",
         "location": "实验楼二层",
         "capacity": 10,
         "description": "smoke-test 关闭场地，测试后清理",
         "status": "CLOSED",
-        "create_time": "2026-12-10 11:02:33",
-        "update_time": "2026-12-10 11:02:33",
+        "create_time": "2026-12-15 18:39:24",
+        "update_time": "2026-12-15 18:39:24",
         "deleted": 0
       },
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"id\":8,\"name\":\"联调-关闭场地\",\"location\":\"实验楼二层\",\"capacity\":10,\"description\":\"smoke-test 关闭场地，测试后清理\",\"status\":\"CLOSED\",\"create_time\":\"2026-12-10 11:02:33\",\"update_time\":\"2026-12-10 11:02:33\",\"deleted\":0}}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"id\":13,\"name\":\"联调-关闭场地\",\"location\":\"实验楼二层\",\"capacity\":10,\"description\":\"smoke-test 关闭场地，测试后清理\",\"status\":\"CLOSED\",\"create_time\":\"2026-12-15 18:39:24\",\"update_time\":\"2026-12-15 18:39:24\",\"deleted\":0}}",
       "expect_code": 0,
       "ok": true
     },
@@ -581,7 +581,7 @@
     {
       "no": 22,
       "name": "API-08 编辑场地（ADMIN）",
-      "request": "PUT /api/rooms/7",
+      "request": "PUT /api/rooms/12",
       "body": {
         "name": "联调测试场地（已改名）",
         "location": "实验楼一层东",
@@ -593,24 +593,24 @@
       "code": 0,
       "msg": "操作成功",
       "data": {
-        "id": 7,
+        "id": 12,
         "name": "联调测试场地（已改名）",
         "location": "实验楼一层东",
         "capacity": 35,
         "description": "smoke-test 已编辑",
         "status": "OPEN",
-        "create_time": "2026-12-10 11:02:33",
-        "update_time": "2026-12-10 11:02:33",
+        "create_time": "2026-12-15 18:39:24",
+        "update_time": "2026-12-15 18:39:25",
         "deleted": 0
       },
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"id\":7,\"name\":\"联调测试场地（已改名）\",\"location\":\"实验楼一层东\",\"capacity\":35,\"description\":\"smoke-test 已编辑\",\"status\":\"OPEN\",\"create_time\":\"2026-12-10 11:02:33\",\"update_time\":\"2026-12-10 11:02:33\",\"deleted\":0}}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"id\":12,\"name\":\"联调测试场地（已改名）\",\"location\":\"实验楼一层东\",\"capacity\":35,\"description\":\"smoke-test 已编辑\",\"status\":\"OPEN\",\"create_time\":\"2026-12-15 18:39:24\",\"update_time\":\"2026-12-15 18:39:25\",\"deleted\":0}}",
       "expect_code": 0,
       "ok": true
     },
     {
       "no": 23,
       "name": "API-09 下线场地（逻辑删除）",
-      "request": "DELETE /api/rooms/7",
+      "request": "DELETE /api/rooms/12",
       "body": null,
       "http_status": 200,
       "code": 0,
@@ -623,7 +623,7 @@
     {
       "no": 24,
       "name": "API-09 失败·重复下线",
-      "request": "DELETE /api/rooms/7",
+      "request": "DELETE /api/rooms/12",
       "body": null,
       "http_status": 200,
       "code": 1004,
@@ -706,7 +706,7 @@
     {
       "no": 26,
       "name": "API-11 时段矩阵·今天（student01）",
-      "request": "GET /api/rooms/1/matrix?date=2026-12-10",
+      "request": "GET /api/rooms/1/matrix?date=2026-12-15",
       "body": null,
       "http_status": 200,
       "code": 0,
@@ -764,7 +764,7 @@
             "sort_order": 5,
             "enabled": 1
           },
-          "state": "free",
+          "state": "expired",
           "reservation": null
         },
         {
@@ -775,7 +775,7 @@
             "sort_order": 6,
             "enabled": 1
           },
-          "state": "free",
+          "state": "expired",
           "reservation": null
         },
         {
@@ -786,7 +786,7 @@
             "sort_order": 7,
             "enabled": 1
           },
-          "state": "free",
+          "state": "expired",
           "reservation": null
         },
         {
@@ -797,18 +797,18 @@
             "sort_order": 8,
             "enabled": 1
           },
-          "state": "free",
+          "state": "expired",
           "reservation": null
         }
       ],
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"slot\":{\"id\":1,\"start_time\":\"08:00:00\",\"end_time\":\"09:00:00\",\"sort_order\":1,\"enabled\":1},\"state\":\"expired\",\"reservation\":null},{\"slot\":{\"id\":2,\"start_time\":\"09:00:00\",\"end_time\":\"10:00:00\",\"sort_order\":2,\"enabled\":1},\"state\":\"expired\",\"reservation\":null},{\"slot\":{\"id\":3,\"start_time\":\"10:00:00\",\"end_time\":\"11:00:00\",\"sort_order\":3,\"enabled\":1},\"state\":\"expired\",\"reservation\":null},{\"slot\":{\"id\":4,\"start_time\":\"11:00:00\",\"end_time\":\"12:00:00\",\"sort_order\":4,\"enabled\":1},\"state\":\"expired\",\"reservation\":null},{\"slot\":{\"id\":5,\"start_time\":\"13:00:00\",\"end_time\":\"14:00:00\",\"sort_order\":5,\"enabled\":1},\"state\":\"free\",\"reservation\":null},{\"slot\":{\"id\":6,\"start_time\":\"14:00:00\",\"end_time\":\"15:00:00\",\"sort_order\":6,\"enabled\":1},\"state\":\"free\",\"reservation\":null},{\"slot\":{\"id\":7,\"start_time\":\"15:00:00\",\"end_time\":\"16:00:00\",\"sort_order\":7,\"enabled\":1},\"state\":\"free\",\"reservation\":null},{\"slot\":{\"id\":8,\"start_time\":\"16:00:00\",\"end_time\":\"17:00:00\",\"sort_order\":8,\"enabled\":1},\"state\":\"free\",\"reservation\":null}]}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"slot\":{\"id\":1,\"start_time\":\"08:00:00\",\"end_time\":\"09:00:00\",\"sort_order\":1,\"enabled\":1},\"state\":\"expired\",\"reservation\":null},{\"slot\":{\"id\":2,\"start_time\":\"09:00:00\",\"end_time\":\"10:00:00\",\"sort_order\":2,\"enabled\":1},\"state\":\"expired\",\"reservation\":null},{\"slot\":{\"id\":3,\"start_time\":\"10:00:00\",\"end_time\":\"11:00:00\",\"sort_order\":3,\"enabled\":1},\"state\":\"expired\",\"reservation\":null},{\"slot\":{\"id\":4,\"start_time\":\"11:00:00\",\"end_time\":\"12:00:00\",\"sort_order\":4,\"enabled\":1},\"state\":\"expired\",\"reservation\":null},{\"slot\":{\"id\":5,\"start_time\":\"13:00:00\",\"end_time\":\"14:00:00\",\"sort_order\":5,\"enabled\":1},\"state\":\"expired\",\"reservation\":null},{\"slot\":{\"id\":6,\"start_time\":\"14:00:00\",\"end_time\":\"15:00:00\",\"sort_order\":6,\"enabled\":1},\"state\":\"expired\",\"reservation\":null},{\"slot\":{\"id\":7,\"start_time\":\"15:00:00\",\"end_time\":\"16:00:00\",\"sort_order\":7,\"enabled\":1},\"state\":\"expired\",\"reservation\":null},{\"slot\":{\"id\":8,\"start_time\":\"16:00:00\",\"end_time\":\"17:00:00\",\"sort_order\":8,\"enabled\":1},\"state\":\"expired\",\"reservation\":null}]}",
       "expect_code": 0,
       "ok": true
     },
     {
       "no": 27,
       "name": "API-11 时段矩阵·明天（student01）",
-      "request": "GET /api/rooms/1/matrix?date=2026-12-11",
+      "request": "GET /api/rooms/1/matrix?date=2026-12-16",
       "body": null,
       "http_status": 200,
       "code": 0,
@@ -827,7 +827,7 @@
             "id": 1,
             "user_id": 2,
             "room_id": 1,
-            "slot_date": "2026-12-11",
+            "slot_date": "2026-12-16",
             "slot_id": 1,
             "status": "PENDING",
             "occupancy_marker": 1,
@@ -837,8 +837,8 @@
             "cancelled_time": null,
             "reject_reason": null,
             "cancel_reason": null,
-            "create_time": "2026-12-10 06:00:03",
-            "update_time": "2026-12-10 06:00:03",
+            "create_time": "2026-12-15 13:37:44",
+            "update_time": "2026-12-15 13:37:44",
             "deleted": 0,
             "room_name": "图书馆自习室A",
             "room_location": "图书馆三层东侧",
@@ -889,7 +889,7 @@
             "sort_order": 5,
             "enabled": 1
           },
-          "state": "unavailable",
+          "state": "free",
           "reservation": null
         },
         {
@@ -900,7 +900,7 @@
             "sort_order": 6,
             "enabled": 1
           },
-          "state": "unavailable",
+          "state": "free",
           "reservation": null
         },
         {
@@ -911,7 +911,7 @@
             "sort_order": 7,
             "enabled": 1
           },
-          "state": "unavailable",
+          "state": "free",
           "reservation": null
         },
         {
@@ -922,18 +922,18 @@
             "sort_order": 8,
             "enabled": 1
           },
-          "state": "unavailable",
+          "state": "free",
           "reservation": null
         }
       ],
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"slot\":{\"id\":1,\"start_time\":\"08:00:00\",\"end_time\":\"09:00:00\",\"sort_order\":1,\"enabled\":1},\"state\":\"mine\",\"reservation\":{\"id\":1,\"user_id\":2,\"room_id\":1,\"slot_date\":\"2026-12-11\",\"slot_id\":1,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-10 06:00:03\",\"update_time\":\"2026-12-10 06:00:03\",\"deleted\":0,\"room_name\":\"图书馆自习室A\",\"room_location\":\"图书馆三层东侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"}},{\"slot\":{\"id\":2,\"start_time\":\"09:00:00\",\"end_time\":\"10:00:00\",\"sort_order\":2,\"enabled\":1},\"state\":\"taken\",\"reservation\":null},{\"slot\":{\"id\":3,\"start_time\":\"10:00:00\",\"end_time\":\"11:00:00\",\"sort_order\":3,\"enabled\":1},\"state\":\"free\",\"reservation\":null},{\"slot\":{\"id\":4,\"start_time\":\"11:00:00\",\"end_time\":\"12:00:00\",\"sort_order\":4,\"enabled\":1},\"state\":\"free\",\"reservation\":null},{\"slot\":{\"id\":5,\"start_time\":\"13:00:00\",\"end_time\":\"14:00:00\",\"sort_order\":5,\"enabled\":1},\"state\":\"unavailable\",\"reservation\":null},{\"slot\":{\"id\":6,\"start_time\":\"14:00:00\",\"end_time\":\"15:00:00\",\"sort_order\":6,\"enabled\":1},\"state\":\"unavailable\",\"reservation\":null},{\"slot\":{\"id\":7,\"start_time\":\"15:00:00\",\"end_time\":\"16:00:00\",\"sort_order\":7,\"enabled\":1},\"state\":\"unavailable\",\"reservation\":null},{\"slot\":{\"id\":8,\"start_time\":\"16:00:00\",\"end_time\":\"17:00:00\",\"sort_order\":8,\"enabled\":1},\"state\":\"unavailable\",\"reservation\":null}]}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"slot\":{\"id\":1,\"start_time\":\"08:00:00\",\"end_time\":\"09:00:00\",\"sort_order\":1,\"enabled\":1},\"state\":\"mine\",\"reservation\":{\"id\":1,\"user_id\":2,\"room_id\":1,\"slot_date\":\"2026-12-16\",\"slot_id\":1,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-15 13:37:44\",\"update_time\":\"2026-12-15 13:37:44\",\"deleted\":0,\"room_name\":\"图书馆自习室A\",\"room_location\":\"图书馆三层东侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"}},{\"slot\":{\"id\":2,\"start_time\":\"09:00:00\",\"end_time\":\"10:00:00\",\"sort_order\":2,\"enabled\":1},\"state\":\"taken\",\"reservation\":null},{\"slot\":{\"id\":3,\"start_time\":\"10:00:00\",\"end_time\":\"11:00:00\",\"sort_order\":3,\"enabled\":1},\"state\":\"free\",\"reservation\":null},{\"slot\":{\"id\":4,\"start_time\":\"11:00:00\",\"end_time\":\"12:00:00\",\"sort_order\":4,\"enabled\":1},\"state\":\"free\",\"reservation\":null},{\"slot\":{\"id\":5,\"start_time\":\"13:00:00\",\"end_time\":\"14:00:00\",\"sort_order\":5,\"enabled\":1},\"state\":\"free\",\"reservation\":null},{\"slot\":{\"id\":6,\"start_time\":\"14:00:00\",\"end_time\":\"15:00:00\",\"sort_order\":6,\"enabled\":1},\"state\":\"free\",\"reservation\":null},{\"slot\":{\"id\":7,\"start_time\":\"15:00:00\",\"end_time\":\"16:00:00\",\"sort_order\":7,\"enabled\":1},\"state\":\"free\",\"reservation\":null},{\"slot\":{\"id\":8,\"start_time\":\"16:00:00\",\"end_time\":\"17:00:00\",\"sort_order\":8,\"enabled\":1},\"state\":\"free\",\"reservation\":null}]}",
       "expect_code": 0,
       "ok": true
     },
     {
       "no": 28,
       "name": "API-11 失败·日期超出 24 小时窗口（后天）",
-      "request": "GET /api/rooms/1/matrix?date=2026-12-13",
+      "request": "GET /api/rooms/1/matrix?date=2026-12-18",
       "body": null,
       "http_status": 400,
       "code": 1004,
@@ -946,7 +946,7 @@
     {
       "no": 29,
       "name": "API-11 失败·未登录",
-      "request": "GET /api/rooms/1/matrix?date=2026-12-10",
+      "request": "GET /api/rooms/1/matrix?date=2026-12-15",
       "body": null,
       "http_status": 401,
       "code": 1002,
@@ -975,17 +975,17 @@
       "request": "POST /api/reservations",
       "body": {
         "room_id": 2,
-        "slot_date": "2026-12-11",
+        "slot_date": "2026-12-16",
         "slot_id": 1
       },
       "http_status": 200,
       "code": 0,
       "msg": "操作成功",
       "data": {
-        "id": 10,
+        "id": 17,
         "user_id": 2,
         "room_id": 2,
-        "slot_date": "2026-12-11",
+        "slot_date": "2026-12-16",
         "slot_id": 1,
         "status": "PENDING",
         "occupancy_marker": 1,
@@ -995,8 +995,8 @@
         "cancelled_time": null,
         "reject_reason": null,
         "cancel_reason": null,
-        "create_time": "2026-12-10 11:02:33",
-        "update_time": "2026-12-10 11:02:33",
+        "create_time": "2026-12-15 18:39:25",
+        "update_time": "2026-12-15 18:39:25",
         "deleted": 0,
         "room_name": "图书馆自习室B",
         "room_location": "图书馆三层西侧",
@@ -1005,7 +1005,7 @@
         "user_real_name": "张三",
         "user_student_no": "20260001"
       },
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"id\":10,\"user_id\":2,\"room_id\":2,\"slot_date\":\"2026-12-11\",\"slot_id\":1,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-10 11:02:33\",\"update_time\":\"2026-12-10 11:02:33\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"}}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"id\":17,\"user_id\":2,\"room_id\":2,\"slot_date\":\"2026-12-16\",\"slot_id\":1,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-15 18:39:25\",\"update_time\":\"2026-12-15 18:39:25\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"}}",
       "expect_code": 0,
       "ok": true
     },
@@ -1015,7 +1015,7 @@
       "request": "POST /api/reservations",
       "body": {
         "room_id": 2,
-        "slot_date": "2026-12-11",
+        "slot_date": "2026-12-16",
         "slot_id": 1
       },
       "http_status": 200,
@@ -1032,7 +1032,7 @@
       "request": "POST /api/reservations",
       "body": {
         "room_id": 2,
-        "slot_date": "2026-12-11",
+        "slot_date": "2026-12-16",
         "slot_id": 1
       },
       "http_status": 200,
@@ -1049,7 +1049,7 @@
       "request": "POST /api/reservations",
       "body": {
         "room_id": 2,
-        "slot_date": "2026-12-13",
+        "slot_date": "2026-12-18",
         "slot_id": 8
       },
       "http_status": 400,
@@ -1066,7 +1066,7 @@
       "request": "POST /api/reservations",
       "body": {
         "room_id": 99999,
-        "slot_date": "2026-12-11",
+        "slot_date": "2026-12-16",
         "slot_id": 1
       },
       "http_status": 200,
@@ -1082,8 +1082,8 @@
       "name": "API-12 失败·场地未开放",
       "request": "POST /api/reservations",
       "body": {
-        "room_id": 8,
-        "slot_date": "2026-12-11",
+        "room_id": 13,
+        "slot_date": "2026-12-16",
         "slot_id": 1
       },
       "http_status": 200,
@@ -1100,7 +1100,7 @@
       "request": "POST /api/reservations",
       "body": {
         "room_id": 2,
-        "slot_date": "2026-12-11",
+        "slot_date": "2026-12-16",
         "slot_id": 999
       },
       "http_status": 200,
@@ -1117,7 +1117,7 @@
       "request": "POST /api/reservations",
       "body": {
         "room_id": 4,
-        "slot_date": "2026-12-10",
+        "slot_date": "2026-12-15",
         "slot_id": 1
       },
       "http_status": 200,
@@ -1133,7 +1133,7 @@
       "name": "API-12 失败·缺少 room_id",
       "request": "POST /api/reservations",
       "body": {
-        "slot_date": "2026-12-11",
+        "slot_date": "2026-12-16",
         "slot_id": 1
       },
       "http_status": 200,
@@ -1150,7 +1150,7 @@
       "request": "POST /api/reservations",
       "body": {
         "room_id": 2,
-        "slot_date": "2026-12-11",
+        "slot_date": "2026-12-16",
         "slot_id": 1
       },
       "http_status": 401,
@@ -1171,10 +1171,10 @@
       "msg": "操作成功",
       "data": [
         {
-          "id": 12,
+          "id": 19,
           "user_id": 4,
           "room_id": 2,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 3,
           "status": "PENDING",
           "occupancy_marker": 1,
@@ -1184,8 +1184,8 @@
           "cancelled_time": null,
           "reject_reason": null,
           "cancel_reason": null,
-          "create_time": "2026-12-10 11:02:33",
-          "update_time": "2026-12-10 11:02:33",
+          "create_time": "2026-12-15 18:39:25",
+          "update_time": "2026-12-15 18:39:25",
           "deleted": 0,
           "room_name": "图书馆自习室B",
           "room_location": "图书馆三层西侧",
@@ -1195,10 +1195,10 @@
           "user_student_no": "20260003"
         },
         {
-          "id": 11,
+          "id": 18,
           "user_id": 3,
           "room_id": 2,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 2,
           "status": "PENDING",
           "occupancy_marker": 1,
@@ -1208,8 +1208,8 @@
           "cancelled_time": null,
           "reject_reason": null,
           "cancel_reason": null,
-          "create_time": "2026-12-10 11:02:33",
-          "update_time": "2026-12-10 11:02:33",
+          "create_time": "2026-12-15 18:39:25",
+          "update_time": "2026-12-15 18:39:25",
           "deleted": 0,
           "room_name": "图书馆自习室B",
           "room_location": "图书馆三层西侧",
@@ -1219,10 +1219,10 @@
           "user_student_no": "20260002"
         },
         {
-          "id": 10,
+          "id": 17,
           "user_id": 2,
           "room_id": 2,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 1,
           "status": "PENDING",
           "occupancy_marker": 1,
@@ -1232,8 +1232,8 @@
           "cancelled_time": null,
           "reject_reason": null,
           "cancel_reason": null,
-          "create_time": "2026-12-10 11:02:33",
-          "update_time": "2026-12-10 11:02:33",
+          "create_time": "2026-12-15 18:39:25",
+          "update_time": "2026-12-15 18:39:25",
           "deleted": 0,
           "room_name": "图书馆自习室B",
           "room_location": "图书馆三层西侧",
@@ -1243,34 +1243,10 @@
           "user_student_no": "20260001"
         },
         {
-          "id": 5,
-          "user_id": 6,
-          "room_id": 3,
-          "slot_date": "2026-12-11",
-          "slot_id": 4,
-          "status": "PENDING",
-          "occupancy_marker": 1,
-          "reviewer_id": null,
-          "review_time": null,
-          "cancelled_by": null,
-          "cancelled_time": null,
-          "reject_reason": null,
-          "cancel_reason": null,
-          "create_time": "2026-12-10 09:00:03",
-          "update_time": "2026-12-10 09:00:03",
-          "deleted": 0,
-          "room_name": "教学楼101",
-          "room_location": "教学楼一层",
-          "slot_start_time": "11:00:00",
-          "slot_end_time": "12:00:00",
-          "user_real_name": "孙七",
-          "user_student_no": "20260005"
-        },
-        {
           "id": 1,
           "user_id": 2,
           "room_id": 1,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 1,
           "status": "PENDING",
           "occupancy_marker": 1,
@@ -1280,8 +1256,8 @@
           "cancelled_time": null,
           "reject_reason": null,
           "cancel_reason": null,
-          "create_time": "2026-12-10 06:00:03",
-          "update_time": "2026-12-10 06:00:03",
+          "create_time": "2026-12-15 13:37:44",
+          "update_time": "2026-12-15 13:37:44",
           "deleted": 0,
           "room_name": "图书馆自习室A",
           "room_location": "图书馆三层东侧",
@@ -1291,7 +1267,7 @@
           "user_student_no": "20260001"
         }
       ],
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":12,\"user_id\":4,\"room_id\":2,\"slot_date\":\"2026-12-11\",\"slot_id\":3,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-10 11:02:33\",\"update_time\":\"2026-12-10 11:02:33\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"10:00:00\",\"slot_end_time\":\"11:00:00\",\"user_real_name\":\"王五\",\"user_student_no\":\"20260003\"},{\"id\":11,\"user_id\":3,\"room_id\":2,\"slot_date\":\"2026-12-11\",\"slot_id\":2,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-10 11:02:33\",\"update_time\":\"2026-12-10 11:02:33\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"09:00:00\",\"slot_end_time\":\"10:00:00\",\"user_real_name\":\"李四\",\"user_student_no\":\"20260002\"},{\"id\":10,\"user_id\":2,\"room_id\":2,\"slot_date\":\"2026-12-11\",\"slot_id\":1,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-10 11:02:33\",\"update_time\":\"2026-12-10 11:02:33\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"},{\"id\":5,\"user_id\":6,\"room_id\":3,\"slot_date\":\"2026-12-11\",\"slot_id\":4,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-10 09:00:03\",\"update_time\":\"2026-12-10 09:00:03\",\"deleted\":0,\"room_name\":\"教学楼101\",\"room_location\":\"教学楼一层\",\"slot_start_time\":\"11:00:00\",\"slot_end_time\":\"12:00:00\",\"user_real_name\":\"孙七\",\"user_student_no\":\"20260005\"},{\"id\":1,\"user_id\":2,\"room_id\":1,\"slot_date\":\"2026-12-11\",\"slot_id\":1,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-10 06:00:03\",\"update_time\":\"2026-12-10 06:00:03\",\"deleted\":0,\"room_name\":\"图书馆自习室A\",\"room_location\":\"图书馆三层东侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"}]}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":19,\"user_id\":4,\"room_id\":2,\"slot_date\":\"2026-12-16\",\"slot_id\":3,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-15 18:39:25\",\"update_time\":\"2026-12-15 18:39:25\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"10:00:00\",\"slot_end_time\":\"11:00:00\",\"user_real_name\":\"王五\",\"user_student_no\":\"20260003\"},{\"id\":18,\"user_id\":3,\"room_id\":2,\"slot_date\":\"2026-12-16\",\"slot_id\":2,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-15 18:39:25\",\"update_time\":\"2026-12-15 18:39:25\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"09:00:00\",\"slot_end_time\":\"10:00:00\",\"user_real_name\":\"李四\",\"user_student_no\":\"20260002\"},{\"id\":17,\"user_id\":2,\"room_id\":2,\"slot_date\":\"2026-12-16\",\"slot_id\":1,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-15 18:39:25\",\"update_time\":\"2026-12-15 18:39:25\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"},{\"id\":1,\"user_id\":2,\"room_id\":1,\"slot_date\":\"2026-12-16\",\"slot_id\":1,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-15 13:37:44\",\"update_time\":\"2026-12-15 13:37:44\",\"deleted\":0,\"room_name\":\"图书馆自习室A\",\"room_location\":\"图书馆三层东侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"}]}",
       "expect_code": 0,
       "ok": true
     },
@@ -1305,10 +1281,10 @@
       "msg": "操作成功",
       "data": [
         {
-          "id": 12,
+          "id": 19,
           "user_id": 4,
           "room_id": 2,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 3,
           "status": "PENDING",
           "occupancy_marker": 1,
@@ -1318,8 +1294,8 @@
           "cancelled_time": null,
           "reject_reason": null,
           "cancel_reason": null,
-          "create_time": "2026-12-10 11:02:33",
-          "update_time": "2026-12-10 11:02:33",
+          "create_time": "2026-12-15 18:39:25",
+          "update_time": "2026-12-15 18:39:25",
           "deleted": 0,
           "room_name": "图书馆自习室B",
           "room_location": "图书馆三层西侧",
@@ -1329,10 +1305,10 @@
           "user_student_no": "20260003"
         },
         {
-          "id": 11,
+          "id": 18,
           "user_id": 3,
           "room_id": 2,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 2,
           "status": "PENDING",
           "occupancy_marker": 1,
@@ -1342,8 +1318,8 @@
           "cancelled_time": null,
           "reject_reason": null,
           "cancel_reason": null,
-          "create_time": "2026-12-10 11:02:33",
-          "update_time": "2026-12-10 11:02:33",
+          "create_time": "2026-12-15 18:39:25",
+          "update_time": "2026-12-15 18:39:25",
           "deleted": 0,
           "room_name": "图书馆自习室B",
           "room_location": "图书馆三层西侧",
@@ -1353,10 +1329,10 @@
           "user_student_no": "20260002"
         },
         {
-          "id": 10,
+          "id": 17,
           "user_id": 2,
           "room_id": 2,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 1,
           "status": "PENDING",
           "occupancy_marker": 1,
@@ -1366,8 +1342,8 @@
           "cancelled_time": null,
           "reject_reason": null,
           "cancel_reason": null,
-          "create_time": "2026-12-10 11:02:33",
-          "update_time": "2026-12-10 11:02:33",
+          "create_time": "2026-12-15 18:39:25",
+          "update_time": "2026-12-15 18:39:25",
           "deleted": 0,
           "room_name": "图书馆自习室B",
           "room_location": "图书馆三层西侧",
@@ -1380,18 +1356,18 @@
           "id": 7,
           "user_id": 3,
           "room_id": 4,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 6,
           "status": "CANCELLED",
           "occupancy_marker": null,
           "reviewer_id": null,
           "review_time": null,
           "cancelled_by": 1,
-          "cancelled_time": "2026-12-10 10:00:03",
+          "cancelled_time": "2026-12-15 17:37:44",
           "reject_reason": null,
           "cancel_reason": "管理员强制取消",
-          "create_time": "2026-12-10 09:00:03",
-          "update_time": "2026-12-10 10:00:03",
+          "create_time": "2026-12-15 16:37:44",
+          "update_time": "2026-12-15 17:37:44",
           "deleted": 0,
           "room_name": "教学楼202",
           "room_location": "教学楼二层",
@@ -1404,18 +1380,18 @@
           "id": 6,
           "user_id": 2,
           "room_id": 3,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 5,
           "status": "APPROVED",
           "occupancy_marker": 1,
           "reviewer_id": 1,
-          "review_time": "2026-12-10 09:00:03",
+          "review_time": "2026-12-15 16:37:44",
           "cancelled_by": null,
           "cancelled_time": null,
           "reject_reason": null,
           "cancel_reason": null,
-          "create_time": "2026-12-10 09:00:03",
-          "update_time": "2026-12-10 09:00:03",
+          "create_time": "2026-12-15 16:37:44",
+          "update_time": "2026-12-15 16:37:44",
           "deleted": 0,
           "room_name": "教学楼101",
           "room_location": "教学楼一层",
@@ -1428,18 +1404,18 @@
           "id": 5,
           "user_id": 6,
           "room_id": 3,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 4,
-          "status": "PENDING",
-          "occupancy_marker": 1,
-          "reviewer_id": null,
-          "review_time": null,
+          "status": "REJECTED",
+          "occupancy_marker": null,
+          "reviewer_id": 1,
+          "review_time": "2026-12-15 18:39:16",
           "cancelled_by": null,
           "cancelled_time": null,
-          "reject_reason": null,
+          "reject_reason": "接口验收测试-场地维护",
           "cancel_reason": null,
-          "create_time": "2026-12-10 09:00:03",
-          "update_time": "2026-12-10 09:00:03",
+          "create_time": "2026-12-15 16:37:44",
+          "update_time": "2026-12-15 18:39:16",
           "deleted": 0,
           "room_name": "教学楼101",
           "room_location": "教学楼一层",
@@ -1452,18 +1428,18 @@
           "id": 4,
           "user_id": 5,
           "room_id": 2,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 3,
           "status": "CANCELLED",
           "occupancy_marker": null,
           "reviewer_id": null,
           "review_time": null,
           "cancelled_by": 5,
-          "cancelled_time": "2026-12-10 09:00:03",
+          "cancelled_time": "2026-12-15 16:37:44",
           "reject_reason": null,
           "cancel_reason": "课程冲突",
-          "create_time": "2026-12-10 08:00:03",
-          "update_time": "2026-12-10 09:00:03",
+          "create_time": "2026-12-15 15:37:44",
+          "update_time": "2026-12-15 16:37:44",
           "deleted": 0,
           "room_name": "图书馆自习室B",
           "room_location": "图书馆三层西侧",
@@ -1476,18 +1452,18 @@
           "id": 3,
           "user_id": 4,
           "room_id": 2,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 1,
           "status": "REJECTED",
           "occupancy_marker": null,
           "reviewer_id": 1,
-          "review_time": "2026-12-10 08:00:03",
+          "review_time": "2026-12-15 15:37:44",
           "cancelled_by": null,
           "cancelled_time": null,
           "reject_reason": "场地临时维护",
           "cancel_reason": null,
-          "create_time": "2026-12-10 07:00:03",
-          "update_time": "2026-12-10 08:00:03",
+          "create_time": "2026-12-15 14:37:44",
+          "update_time": "2026-12-15 15:37:44",
           "deleted": 0,
           "room_name": "图书馆自习室B",
           "room_location": "图书馆三层西侧",
@@ -1500,18 +1476,18 @@
           "id": 2,
           "user_id": 3,
           "room_id": 1,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 2,
           "status": "APPROVED",
           "occupancy_marker": 1,
           "reviewer_id": 1,
-          "review_time": "2026-12-10 08:00:03",
+          "review_time": "2026-12-15 15:37:44",
           "cancelled_by": null,
           "cancelled_time": null,
           "reject_reason": null,
           "cancel_reason": null,
-          "create_time": "2026-12-10 07:00:03",
-          "update_time": "2026-12-10 08:00:03",
+          "create_time": "2026-12-15 14:37:44",
+          "update_time": "2026-12-15 15:37:44",
           "deleted": 0,
           "room_name": "图书馆自习室A",
           "room_location": "图书馆三层东侧",
@@ -1524,7 +1500,7 @@
           "id": 1,
           "user_id": 2,
           "room_id": 1,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 1,
           "status": "PENDING",
           "occupancy_marker": 1,
@@ -1534,8 +1510,8 @@
           "cancelled_time": null,
           "reject_reason": null,
           "cancel_reason": null,
-          "create_time": "2026-12-10 06:00:03",
-          "update_time": "2026-12-10 06:00:03",
+          "create_time": "2026-12-15 13:37:44",
+          "update_time": "2026-12-15 13:37:44",
           "deleted": 0,
           "room_name": "图书馆自习室A",
           "room_location": "图书馆三层东侧",
@@ -1548,18 +1524,18 @@
           "id": 9,
           "user_id": 2,
           "room_id": 1,
-          "slot_date": "2026-12-10",
+          "slot_date": "2026-12-15",
           "slot_id": 1,
           "status": "APPROVED",
           "occupancy_marker": 1,
           "reviewer_id": 1,
-          "review_time": "2026-12-09 09:00:03",
+          "review_time": "2026-12-14 16:37:44",
           "cancelled_by": null,
           "cancelled_time": null,
           "reject_reason": null,
           "cancel_reason": null,
-          "create_time": "2026-12-09 07:00:03",
-          "update_time": "2026-12-09 09:00:03",
+          "create_time": "2026-12-14 14:37:44",
+          "update_time": "2026-12-14 16:37:44",
           "deleted": 0,
           "room_name": "图书馆自习室A",
           "room_location": "图书馆三层东侧",
@@ -1569,7 +1545,7 @@
           "user_student_no": "20260001"
         }
       ],
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":12,\"user_id\":4,\"room_id\":2,\"slot_date\":\"2026-12-11\",\"slot_id\":3,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-10 11:02:33\",\"update_time\":\"2026-12-10 11:02:33\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"10:00:00\",\"slot_end_time\":\"11:00:00\",\"user_real_name\":\"王五\",\"user_student_no\":\"20260003\"},{\"id\":11,\"user_id\":3,\"room_id\":2,\"slot_date\":\"2026-12-11\",\"slot_id\":2,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-10 11:02:33\",\"update_time\":\"2026-12-10 11:02:33\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"09:00:00\",\"slot_end_time\":\"10:00:00\",\"user_real_name\":\"李四\",\"user_student_no\":\"20260002\"},{\"id\":10,\"user_id\":2,\"room_id\":2,\"slot_date\":\"2026-12-11\",\"slot_id\":1,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-10 11:02:33\",\"update_time\":\"2026-12-10 11:02:33\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"},{\"id\":7,\"user_id\":3,\"room_id\":4,\"slot_date\":\"2026-12-11\",\"slot_id\":6,\"status\":\"CANCELLED\",\"occupancy_marker\":null,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":1,\"cancelled_time\":\"2026-12-10 10:00:03\",\"reject_reason\":null,\"cancel_reason\":\"管理员强制取消\",\"create_time\":\"2026-12-10 09:00:03\",\"update_time\":\"2026-12-10 10:00:03\",\"deleted\":0,\"room_name\":\"教学楼202\",\"room_location\":\"教学楼二层\",\"slot_start_time\":\"14:00:00\",\"slot_end_time\":\"15:00:00\",\"user_real_name\":\"李四\",\"user_student_no\":\"20260002\"},{\"id\":6,\"user_id\":2,\"room_id\":3,\"slot_date\":\"2026-12-11\",\"slot_id\":5,\"status\":\"APPROVED\",\"occupancy_marker\":1,\"reviewer_id\":1,\"review_time\":\"2026-12-10 09:00:03\",\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-10 09:00:03\",\"update_time\":\"2026-12-10 09:00:03\",\"deleted\":0,\"room_name\":\"教学楼101\",\"room_location\":\"教学楼一层\",\"slot_start_time\":\"13:00:00\",\"slot_end_time\":\"14:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"},{\"id\":5,\"user_id\":6,\"room_id\":3,\"slot_date\":\"2026-12-11\",\"slot_id\":4,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-10 09:00:03\",\"update_time\":\"2026-12-10 09:00:03\",\"deleted\":0,\"room_name\":\"教学楼101\",\"room_location\":\"教学楼一层\",\"slot_start_time\":\"11:00:00\",\"slot_end_time\":\"12:00:00\",\"user_real_name\":\"孙七\",\"user_student_no\":\"20260005\"},{\"id\":4,\"user_id\":5,\"room_id\":2,\"slot_date\":\"2026-12-11\",\"slot_id\":3,\"status\":\"CANCELLED\",\"occupancy_marker\":null,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":5,\"cancelled_time\":\"2026-12-10 09:00:03\",\"reject_reason\":null,\"cancel_reason\":\"课程冲突\",\"create_time\":\"2026-12-10 08:00:03\",\"update_time\":\"2026-12-10 09:00:03\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"10:00:00\",\"slot_end_time\":\"11:00:00\",\"user_real_name\":\"赵六\",\"user_student_no\":\"20260004\"},{\"id\":3,\"user_id\":4,\"room_id\":2,\"slot_date\":\"2026-12-11\",\"slot_id\":1,\"status\":\"REJECTED\",\"occupancy_marker\":null,\"reviewer_id\":1,\"review_time\":\"2026-12-10 08:00:03\",\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":\"场地临时维护\",\"cancel_reason\":null,\"create_time\":\"2026-12-10 07:00:03\",\"update_time\":\"2026-12-10 08:00:03\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"王五\",\"user_student_no\":\"20260003\"},{\"id\":2,\"user_id\":3,\"room_id\":1,\"slot_date\":\"2026-12-11\",\"slot_id\":2,\"status\":\"APPROVED\",\"occupancy_marker\":1,\"reviewer_id\":1…",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":19,\"user_id\":4,\"room_id\":2,\"slot_date\":\"2026-12-16\",\"slot_id\":3,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-15 18:39:25\",\"update_time\":\"2026-12-15 18:39:25\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"10:00:00\",\"slot_end_time\":\"11:00:00\",\"user_real_name\":\"王五\",\"user_student_no\":\"20260003\"},{\"id\":18,\"user_id\":3,\"room_id\":2,\"slot_date\":\"2026-12-16\",\"slot_id\":2,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-15 18:39:25\",\"update_time\":\"2026-12-15 18:39:25\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"09:00:00\",\"slot_end_time\":\"10:00:00\",\"user_real_name\":\"李四\",\"user_student_no\":\"20260002\"},{\"id\":17,\"user_id\":2,\"room_id\":2,\"slot_date\":\"2026-12-16\",\"slot_id\":1,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-15 18:39:25\",\"update_time\":\"2026-12-15 18:39:25\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"},{\"id\":7,\"user_id\":3,\"room_id\":4,\"slot_date\":\"2026-12-16\",\"slot_id\":6,\"status\":\"CANCELLED\",\"occupancy_marker\":null,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":1,\"cancelled_time\":\"2026-12-15 17:37:44\",\"reject_reason\":null,\"cancel_reason\":\"管理员强制取消\",\"create_time\":\"2026-12-15 16:37:44\",\"update_time\":\"2026-12-15 17:37:44\",\"deleted\":0,\"room_name\":\"教学楼202\",\"room_location\":\"教学楼二层\",\"slot_start_time\":\"14:00:00\",\"slot_end_time\":\"15:00:00\",\"user_real_name\":\"李四\",\"user_student_no\":\"20260002\"},{\"id\":6,\"user_id\":2,\"room_id\":3,\"slot_date\":\"2026-12-16\",\"slot_id\":5,\"status\":\"APPROVED\",\"occupancy_marker\":1,\"reviewer_id\":1,\"review_time\":\"2026-12-15 16:37:44\",\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-15 16:37:44\",\"update_time\":\"2026-12-15 16:37:44\",\"deleted\":0,\"room_name\":\"教学楼101\",\"room_location\":\"教学楼一层\",\"slot_start_time\":\"13:00:00\",\"slot_end_time\":\"14:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"},{\"id\":5,\"user_id\":6,\"room_id\":3,\"slot_date\":\"2026-12-16\",\"slot_id\":4,\"status\":\"REJECTED\",\"occupancy_marker\":null,\"reviewer_id\":1,\"review_time\":\"2026-12-15 18:39:16\",\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":\"接口验收测试-场地维护\",\"cancel_reason\":null,\"create_time\":\"2026-12-15 16:37:44\",\"update_time\":\"2026-12-15 18:39:16\",\"deleted\":0,\"room_name\":\"教学楼101\",\"room_location\":\"教学楼一层\",\"slot_start_time\":\"11:00:00\",\"slot_end_time\":\"12:00:00\",\"user_real_name\":\"孙七\",\"user_student_no\":\"20260005\"},{\"id\":4,\"user_id\":5,\"room_id\":2,\"slot_date\":\"2026-12-16\",\"slot_id\":3,\"status\":\"CANCELLED\",\"occupancy_marker\":null,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":5,\"cancelled_time\":\"2026-12-15 16:37:44\",\"reject_reason\":null,\"cancel_reason\":\"课程冲突\",\"create_time\":\"2026-12-15 15:37:44\",\"update_time\":\"2026-12-15 16:37:44\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"10:00:00\",\"slot_end_time\":\"11:00:00\",\"user_real_name\":\"赵六\",\"user_student_no\":\"20260004\"},{\"id\":3,\"user_id\":4,\"room_id\":2,\"slot_date\":\"2026-12-16\",\"slot_id\":1,\"status\":\"REJECTED\",\"occupancy_marker\":null,\"reviewer_id\":1,\"review_time\":\"2026-12-15 15:37:44\",\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":\"场地临时维护\",\"cancel_reason\":null,\"create_time\":\"2026-12-15 14:37:44\",\"update_time\":\"2026-12-15 15:37:44\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"王五\",\"user_student_no\":\"20260003\"},{\"id\":2,\"user_id\":3,\"room_id\":1,\"slot_date\":\"2026-12-16\",\"slot_id\":2,\"status\":\"APPROVED\",\"occupanc…",
       "expect_code": 0,
       "ok": true
     },
@@ -1599,7 +1575,7 @@
           "id": 1,
           "user_id": 2,
           "room_id": 1,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 1,
           "status": "PENDING",
           "occupancy_marker": 1,
@@ -1609,8 +1585,8 @@
           "cancelled_time": null,
           "reject_reason": null,
           "cancel_reason": null,
-          "create_time": "2026-12-10 06:00:03",
-          "update_time": "2026-12-10 06:00:03",
+          "create_time": "2026-12-15 13:37:44",
+          "update_time": "2026-12-15 13:37:44",
           "deleted": 0,
           "room_name": "图书馆自习室A",
           "room_location": "图书馆三层东侧",
@@ -1620,10 +1596,10 @@
           "user_student_no": "20260001"
         },
         {
-          "id": 10,
+          "id": 17,
           "user_id": 2,
           "room_id": 2,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 1,
           "status": "PENDING",
           "occupancy_marker": 1,
@@ -1633,8 +1609,8 @@
           "cancelled_time": null,
           "reject_reason": null,
           "cancel_reason": null,
-          "create_time": "2026-12-10 11:02:33",
-          "update_time": "2026-12-10 11:02:33",
+          "create_time": "2026-12-15 18:39:25",
+          "update_time": "2026-12-15 18:39:25",
           "deleted": 0,
           "room_name": "图书馆自习室B",
           "room_location": "图书馆三层西侧",
@@ -1647,18 +1623,18 @@
           "id": 6,
           "user_id": 2,
           "room_id": 3,
-          "slot_date": "2026-12-11",
+          "slot_date": "2026-12-16",
           "slot_id": 5,
           "status": "APPROVED",
           "occupancy_marker": 1,
           "reviewer_id": 1,
-          "review_time": "2026-12-10 09:00:03",
+          "review_time": "2026-12-15 16:37:44",
           "cancelled_by": null,
           "cancelled_time": null,
           "reject_reason": null,
           "cancel_reason": null,
-          "create_time": "2026-12-10 09:00:03",
-          "update_time": "2026-12-10 09:00:03",
+          "create_time": "2026-12-15 16:37:44",
+          "update_time": "2026-12-15 16:37:44",
           "deleted": 0,
           "room_name": "教学楼101",
           "room_location": "教学楼一层",
@@ -1671,18 +1647,18 @@
           "id": 9,
           "user_id": 2,
           "room_id": 1,
-          "slot_date": "2026-12-10",
+          "slot_date": "2026-12-15",
           "slot_id": 1,
           "status": "APPROVED",
           "occupancy_marker": 1,
           "reviewer_id": 1,
-          "review_time": "2026-12-09 09:00:03",
+          "review_time": "2026-12-14 16:37:44",
           "cancelled_by": null,
           "cancelled_time": null,
           "reject_reason": null,
           "cancel_reason": null,
-          "create_time": "2026-12-09 07:00:03",
-          "update_time": "2026-12-09 09:00:03",
+          "create_time": "2026-12-14 14:37:44",
+          "update_time": "2026-12-14 16:37:44",
           "deleted": 0,
           "room_name": "图书馆自习室A",
           "room_location": "图书馆三层东侧",
@@ -1692,7 +1668,7 @@
           "user_student_no": "20260001"
         }
       ],
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":1,\"user_id\":2,\"room_id\":1,\"slot_date\":\"2026-12-11\",\"slot_id\":1,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-10 06:00:03\",\"update_time\":\"2026-12-10 06:00:03\",\"deleted\":0,\"room_name\":\"图书馆自习室A\",\"room_location\":\"图书馆三层东侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"},{\"id\":10,\"user_id\":2,\"room_id\":2,\"slot_date\":\"2026-12-11\",\"slot_id\":1,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-10 11:02:33\",\"update_time\":\"2026-12-10 11:02:33\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"},{\"id\":6,\"user_id\":2,\"room_id\":3,\"slot_date\":\"2026-12-11\",\"slot_id\":5,\"status\":\"APPROVED\",\"occupancy_marker\":1,\"reviewer_id\":1,\"review_time\":\"2026-12-10 09:00:03\",\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-10 09:00:03\",\"update_time\":\"2026-12-10 09:00:03\",\"deleted\":0,\"room_name\":\"教学楼101\",\"room_location\":\"教学楼一层\",\"slot_start_time\":\"13:00:00\",\"slot_end_time\":\"14:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"},{\"id\":9,\"user_id\":2,\"room_id\":1,\"slot_date\":\"2026-12-10\",\"slot_id\":1,\"status\":\"APPROVED\",\"occupancy_marker\":1,\"reviewer_id\":1,\"review_time\":\"2026-12-09 09:00:03\",\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-09 07:00:03\",\"update_time\":\"2026-12-09 09:00:03\",\"deleted\":0,\"room_name\":\"图书馆自习室A\",\"room_location\":\"图书馆三层东侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"}]}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":1,\"user_id\":2,\"room_id\":1,\"slot_date\":\"2026-12-16\",\"slot_id\":1,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-15 13:37:44\",\"update_time\":\"2026-12-15 13:37:44\",\"deleted\":0,\"room_name\":\"图书馆自习室A\",\"room_location\":\"图书馆三层东侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"},{\"id\":17,\"user_id\":2,\"room_id\":2,\"slot_date\":\"2026-12-16\",\"slot_id\":1,\"status\":\"PENDING\",\"occupancy_marker\":1,\"reviewer_id\":null,\"review_time\":null,\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-15 18:39:25\",\"update_time\":\"2026-12-15 18:39:25\",\"deleted\":0,\"room_name\":\"图书馆自习室B\",\"room_location\":\"图书馆三层西侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"},{\"id\":6,\"user_id\":2,\"room_id\":3,\"slot_date\":\"2026-12-16\",\"slot_id\":5,\"status\":\"APPROVED\",\"occupancy_marker\":1,\"reviewer_id\":1,\"review_time\":\"2026-12-15 16:37:44\",\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-15 16:37:44\",\"update_time\":\"2026-12-15 16:37:44\",\"deleted\":0,\"room_name\":\"教学楼101\",\"room_location\":\"教学楼一层\",\"slot_start_time\":\"13:00:00\",\"slot_end_time\":\"14:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"},{\"id\":9,\"user_id\":2,\"room_id\":1,\"slot_date\":\"2026-12-15\",\"slot_id\":1,\"status\":\"APPROVED\",\"occupancy_marker\":1,\"reviewer_id\":1,\"review_time\":\"2026-12-14 16:37:44\",\"cancelled_by\":null,\"cancelled_time\":null,\"reject_reason\":null,\"cancel_reason\":null,\"create_time\":\"2026-12-14 14:37:44\",\"update_time\":\"2026-12-14 16:37:44\",\"deleted\":0,\"room_name\":\"图书馆自习室A\",\"room_location\":\"图书馆三层东侧\",\"slot_start_time\":\"08:00:00\",\"slot_end_time\":\"09:00:00\",\"user_real_name\":\"张三\",\"user_student_no\":\"20260001\"}]}",
       "expect_code": 0,
       "ok": true
     },
@@ -1712,7 +1688,7 @@
     {
       "no": 46,
       "name": "API-16 审批通过（ADMIN → r2）",
-      "request": "POST /api/reservations/11/approve",
+      "request": "POST /api/reservations/18/approve",
       "body": null,
       "http_status": 200,
       "code": 0,
@@ -1725,7 +1701,7 @@
     {
       "no": 47,
       "name": "API-16 失败·重复审批",
-      "request": "POST /api/reservations/11/approve",
+      "request": "POST /api/reservations/18/approve",
       "body": null,
       "http_status": 200,
       "code": 1004,
@@ -1738,7 +1714,7 @@
     {
       "no": 48,
       "name": "API-16 失败·学生审批",
-      "request": "POST /api/reservations/12/approve",
+      "request": "POST /api/reservations/19/approve",
       "body": null,
       "http_status": 403,
       "code": 1003,
@@ -1751,7 +1727,7 @@
     {
       "no": 49,
       "name": "API-17 审批拒绝（ADMIN → r3）",
-      "request": "POST /api/reservations/12/reject",
+      "request": "POST /api/reservations/19/reject",
       "body": {
         "reason": "场地临时维护"
       },
@@ -1766,7 +1742,7 @@
     {
       "no": 50,
       "name": "API-17 失败·重复拒绝",
-      "request": "POST /api/reservations/12/reject",
+      "request": "POST /api/reservations/19/reject",
       "body": {
         "reason": "再次拒绝"
       },
@@ -1781,7 +1757,7 @@
     {
       "no": 51,
       "name": "API-15 取消预约（student01 取消自己的 r1）",
-      "request": "POST /api/reservations/10/cancel",
+      "request": "POST /api/reservations/17/cancel",
       "body": {
         "reason": "课程冲突"
       },
@@ -1796,7 +1772,7 @@
     {
       "no": 52,
       "name": "API-15 失败·重复取消",
-      "request": "POST /api/reservations/10/cancel",
+      "request": "POST /api/reservations/17/cancel",
       "body": {
         "reason": "再取消一次"
       },
@@ -1811,7 +1787,7 @@
     {
       "no": 53,
       "name": "API-15 失败·取消他人预约（越权）",
-      "request": "POST /api/reservations/11/cancel",
+      "request": "POST /api/reservations/18/cancel",
       "body": {},
       "http_status": 403,
       "code": 1003,
@@ -1824,7 +1800,7 @@
     {
       "no": 54,
       "name": "API-15 管理员强制取消（r2）",
-      "request": "POST /api/reservations/11/cancel",
+      "request": "POST /api/reservations/18/cancel",
       "body": {},
       "http_status": 200,
       "code": 0,
@@ -1863,8 +1839,8 @@
           "real_name": "系统管理员",
           "student_no": null,
           "account_status": "ACTIVE",
-          "create_time": "2026-11-10 11:00:03",
-          "update_time": "2026-11-10 11:00:03",
+          "create_time": "2026-11-15 18:37:44",
+          "update_time": "2026-11-15 18:37:44",
           "deleted": 0
         },
         {
@@ -1874,8 +1850,8 @@
           "real_name": "张三",
           "student_no": "20260001",
           "account_status": "ACTIVE",
-          "create_time": "2026-11-12 11:00:03",
-          "update_time": "2026-11-12 11:00:03",
+          "create_time": "2026-11-17 18:37:44",
+          "update_time": "2026-11-17 18:37:44",
           "deleted": 0
         },
         {
@@ -1885,8 +1861,8 @@
           "real_name": "李四",
           "student_no": "20260002",
           "account_status": "ACTIVE",
-          "create_time": "2026-11-14 11:00:03",
-          "update_time": "2026-11-14 11:00:03",
+          "create_time": "2026-11-19 18:37:44",
+          "update_time": "2026-11-19 18:37:44",
           "deleted": 0
         },
         {
@@ -1896,8 +1872,8 @@
           "real_name": "王五",
           "student_no": "20260003",
           "account_status": "ACTIVE",
-          "create_time": "2026-11-16 11:00:03",
-          "update_time": "2026-11-16 11:00:03",
+          "create_time": "2026-11-21 18:37:44",
+          "update_time": "2026-11-21 18:37:44",
           "deleted": 0
         },
         {
@@ -1907,8 +1883,8 @@
           "real_name": "赵六",
           "student_no": "20260004",
           "account_status": "ACTIVE",
-          "create_time": "2026-11-18 11:00:03",
-          "update_time": "2026-11-18 11:00:03",
+          "create_time": "2026-11-23 18:37:44",
+          "update_time": "2026-11-23 18:37:44",
           "deleted": 0
         },
         {
@@ -1918,12 +1894,12 @@
           "real_name": "孙七",
           "student_no": "20260005",
           "account_status": "ACTIVE",
-          "create_time": "2026-11-20 11:00:03",
-          "update_time": "2026-11-20 11:00:03",
+          "create_time": "2026-11-25 18:37:44",
+          "update_time": "2026-11-25 18:37:44",
           "deleted": 0
         }
       ],
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":1,\"username\":\"admin\",\"role\":\"ADMIN\",\"real_name\":\"系统管理员\",\"student_no\":null,\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-10 11:00:03\",\"update_time\":\"2026-11-10 11:00:03\",\"deleted\":0},{\"id\":2,\"username\":\"student01\",\"role\":\"STUDENT\",\"real_name\":\"张三\",\"student_no\":\"20260001\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-12 11:00:03\",\"update_time\":\"2026-11-12 11:00:03\",\"deleted\":0},{\"id\":3,\"username\":\"student02\",\"role\":\"STUDENT\",\"real_name\":\"李四\",\"student_no\":\"20260002\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-14 11:00:03\",\"update_time\":\"2026-11-14 11:00:03\",\"deleted\":0},{\"id\":4,\"username\":\"student03\",\"role\":\"STUDENT\",\"real_name\":\"王五\",\"student_no\":\"20260003\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-16 11:00:03\",\"update_time\":\"2026-11-16 11:00:03\",\"deleted\":0},{\"id\":5,\"username\":\"student04\",\"role\":\"STUDENT\",\"real_name\":\"赵六\",\"student_no\":\"20260004\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-18 11:00:03\",\"update_time\":\"2026-11-18 11:00:03\",\"deleted\":0},{\"id\":6,\"username\":\"student05\",\"role\":\"STUDENT\",\"real_name\":\"孙七\",\"student_no\":\"20260005\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-20 11:00:03\",\"update_time\":\"2026-11-20 11:00:03\",\"deleted\":0}]}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":[{\"id\":1,\"username\":\"admin\",\"role\":\"ADMIN\",\"real_name\":\"系统管理员\",\"student_no\":null,\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-15 18:37:44\",\"update_time\":\"2026-11-15 18:37:44\",\"deleted\":0},{\"id\":2,\"username\":\"student01\",\"role\":\"STUDENT\",\"real_name\":\"张三\",\"student_no\":\"20260001\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-17 18:37:44\",\"update_time\":\"2026-11-17 18:37:44\",\"deleted\":0},{\"id\":3,\"username\":\"student02\",\"role\":\"STUDENT\",\"real_name\":\"李四\",\"student_no\":\"20260002\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-19 18:37:44\",\"update_time\":\"2026-11-19 18:37:44\",\"deleted\":0},{\"id\":4,\"username\":\"student03\",\"role\":\"STUDENT\",\"real_name\":\"王五\",\"student_no\":\"20260003\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-21 18:37:44\",\"update_time\":\"2026-11-21 18:37:44\",\"deleted\":0},{\"id\":5,\"username\":\"student04\",\"role\":\"STUDENT\",\"real_name\":\"赵六\",\"student_no\":\"20260004\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-23 18:37:44\",\"update_time\":\"2026-11-23 18:37:44\",\"deleted\":0},{\"id\":6,\"username\":\"student05\",\"role\":\"STUDENT\",\"real_name\":\"孙七\",\"student_no\":\"20260005\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-11-25 18:37:44\",\"update_time\":\"2026-11-25 18:37:44\",\"deleted\":0}]}",
       "expect_code": 0,
       "ok": true
     },
@@ -1954,17 +1930,17 @@
       "code": 0,
       "msg": "操作成功",
       "data": {
-        "id": 8,
+        "id": 10,
         "username": "student09",
         "role": "STUDENT",
         "real_name": "钱九",
         "student_no": "20260009",
         "account_status": "ACTIVE",
-        "create_time": "2026-12-10 11:02:34",
-        "update_time": "2026-12-10 11:02:34",
+        "create_time": "2026-12-15 18:39:25",
+        "update_time": "2026-12-15 18:39:25",
         "deleted": 0
       },
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"id\":8,\"username\":\"student09\",\"role\":\"STUDENT\",\"real_name\":\"钱九\",\"student_no\":\"20260009\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-12-10 11:02:34\",\"update_time\":\"2026-12-10 11:02:34\",\"deleted\":0}}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"id\":10,\"username\":\"student09\",\"role\":\"STUDENT\",\"real_name\":\"钱九\",\"student_no\":\"20260009\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-12-15 18:39:25\",\"update_time\":\"2026-12-15 18:39:25\",\"deleted\":0}}",
       "expect_code": 0,
       "ok": true
     },
@@ -2052,20 +2028,20 @@
       "code": 0,
       "msg": "操作成功",
       "data": {
-        "token": "8.1796878953890.767ca13fd9cbe4491829c2b889c0fa8158f5405ede418d3ee2908e829d05afe2",
+        "token": "10.1797338365342.72fdc97a2ba7434f02f17dae8a8762612d1823a07c28c85a5b5f05e04f013116",
         "user": {
-          "id": 8,
+          "id": 10,
           "username": "student09",
           "role": "STUDENT",
           "real_name": "钱九",
           "student_no": "20260009",
           "account_status": "ACTIVE",
-          "create_time": "2026-12-10 11:02:34",
-          "update_time": "2026-12-10 11:02:34",
+          "create_time": "2026-12-15 18:39:25",
+          "update_time": "2026-12-15 18:39:25",
           "deleted": 0
         }
       },
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"token\":\"8.1796878953890.767ca13fd9cbe4491829c2b889c0fa8158f5405ede418d3ee2908e829d05afe2\",\"user\":{\"id\":8,\"username\":\"student09\",\"role\":\"STUDENT\",\"real_name\":\"钱九\",\"student_no\":\"20260009\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-12-10 11:02:34\",\"update_time\":\"2026-12-10 11:02:34\",\"deleted\":0}}}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"token\":\"10.1797338365342.72fdc97a2ba7434f02f17dae8a8762612d1823a07c28c85a5b5f05e04f013116\",\"user\":{\"id\":10,\"username\":\"student09\",\"role\":\"STUDENT\",\"real_name\":\"钱九\",\"student_no\":\"20260009\",\"account_status\":\"ACTIVE\",\"create_time\":\"2026-12-15 18:39:25\",\"update_time\":\"2026-12-15 18:39:25\",\"deleted\":0}}}",
       "expect_code": 0,
       "ok": true
     },
@@ -2082,9 +2058,9 @@
         "open_room_count": 5,
         "slot_count": 8,
         "reservation_count": 11,
-        "pending_count": 2
+        "pending_count": 1
       },
-      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"room_count\":6,\"open_room_count\":5,\"slot_count\":8,\"reservation_count\":11,\"pending_count\":2}}",
+      "raw": "{\"code\":0,\"msg\":\"操作成功\",\"data\":{\"room_count\":6,\"open_room_count\":5,\"slot_count\":8,\"reservation_count\":11,\"pending_count\":1}}",
       "expect_code": 0,
       "ok": true
     }

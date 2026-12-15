@@ -5,6 +5,7 @@
   <modelVersion>4.0.0</modelVersion>
 
   <!-- 实验十三 核心功能编码与联调 · CRBS 后端（Spring Boot 2.7.18 / Java 17） -->
+  <!-- 比赛版：新增 H2（demo 演示模式）与前端静态资源单 jar 打包（见 build/plugins） -->
   <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
@@ -62,6 +63,14 @@
       <scope>runtime</scope>
     </dependency>
 
+    <!-- H2 嵌入式数据库（仅 demo profile 使用；版本由 Spring Boot 统一管理）
+         演示模式无需安装 MySQL：H2 文件库 + spring.sql.init 每次启动重置种子数据 -->
+    <dependency>
+      <groupId>com.h2database</groupId>
+      <artifactId>h2</artifactId>
+      <scope>runtime</scope>
+    </dependency>
+
     <!-- BCrypt 口令校验（库内为真实 BCrypt 哈希） -->
     <dependency>
       <groupId>org.mindrot</groupId>
@@ -79,6 +88,46 @@
 
   <build>
     <plugins>
+      <!-- 单 jar 同源访问：process-resources 阶段把 ../booking-frontend 的页面/样式/脚本
+           复制到 classpath:/static，实现「一个端口直接访问 /」（Docker/Render 同源部署）。
+           原 8081 前后端分离调试模式不受影响；docs/scripts/node_modules/.tmp 等不打进 jar。 -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-resources-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>copy-frontend-to-static</id>
+            <phase>process-resources</phase>
+            <goals>
+              <goal>copy-resources</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>${project.build.outputDirectory}/static</outputDirectory>
+              <resources>
+                <resource>
+                  <directory>${project.basedir}/../booking-frontend</directory>
+                  <filtering>false</filtering>
+                  <includes>
+                    <include>**/*</include>
+                  </includes>
+                  <excludes>
+                    <exclude>docs/**</exclude>
+                    <exclude>scripts/**</exclude>
+                    <exclude>node_modules/**</exclude>
+                    <exclude>**/.tmp/**</exclude>
+                    <exclude>**/.tmp</exclude>
+                    <exclude>**/*.md</exclude>
+                    <exclude>**/package.json</exclude>
+                    <exclude>**/package-lock.json</exclude>
+                    <exclude>**/*.log</exclude>
+                  </excludes>
+                </resource>
+              </resources>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+
       <plugin>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>

@@ -1,0 +1,597 @@
+{
+  "mode": "full",
+  "time": "2026-12-15T10:26:37.214Z",
+  "total": 98,
+  "passed": 98,
+  "failed": 0,
+  "results": [
+    {
+      "area": "页面",
+      "name": "场地列表首页 · 无 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "页面",
+      "name": "场地列表首页 · 顶栏渲染",
+      "ok": true,
+      "detail": "预自习室预约 · 校园场地场地列表智能助手登录注册"
+    },
+    {
+      "area": "页面",
+      "name": "场地列表首页 · 页脚文案",
+      "ok": true,
+      "detail": "校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080"
+    },
+    {
+      "area": "页面",
+      "name": "场地列表首页 · 公开页无需登录",
+      "ok": true,
+      "detail": "匿名可访问"
+    },
+    {
+      "area": "页面",
+      "name": "登录页 · 无 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "页面",
+      "name": "登录页 · 顶栏渲染",
+      "ok": true,
+      "detail": "预自习室预约 · 校园场地场地列表智能助手登录注册"
+    },
+    {
+      "area": "页面",
+      "name": "登录页 · 页脚文案",
+      "ok": true,
+      "detail": "校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080"
+    },
+    {
+      "area": "页面",
+      "name": "登录页 · 公开页无需登录",
+      "ok": true,
+      "detail": "匿名可访问"
+    },
+    {
+      "area": "页面",
+      "name": "注册页 · 无 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "页面",
+      "name": "注册页 · 顶栏渲染",
+      "ok": true,
+      "detail": "预自习室预约 · 校园场地场地列表智能助手登录注册"
+    },
+    {
+      "area": "页面",
+      "name": "注册页 · 页脚文案",
+      "ok": true,
+      "detail": "校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080"
+    },
+    {
+      "area": "页面",
+      "name": "注册页 · 公开页无需登录",
+      "ok": true,
+      "detail": "匿名可访问"
+    },
+    {
+      "area": "页面",
+      "name": "场地详情页 · 无 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "页面",
+      "name": "场地详情页 · 顶栏渲染",
+      "ok": true,
+      "detail": "预自习室预约 · 校园场地场地列表智能助手登录注册"
+    },
+    {
+      "area": "页面",
+      "name": "场地详情页 · 页脚文案",
+      "ok": true,
+      "detail": "校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080"
+    },
+    {
+      "area": "页面",
+      "name": "场地详情页 · 公开页无需登录",
+      "ok": true,
+      "detail": "匿名可访问"
+    },
+    {
+      "area": "页面",
+      "name": "我的预约页（未登录） · 无 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "页面",
+      "name": "我的预约页（未登录） · 顶栏渲染",
+      "ok": true,
+      "detail": "预自习室预约 · 校园场地场地列表智能助手登录注册"
+    },
+    {
+      "area": "页面",
+      "name": "我的预约页（未登录） · 页脚文案",
+      "ok": true,
+      "detail": "校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080"
+    },
+    {
+      "area": "页面",
+      "name": "我的预约页（未登录） · 受限页跳登录",
+      "ok": true,
+      "detail": "已尝试跳转 login.html"
+    },
+    {
+      "area": "页面",
+      "name": "审批列表页（未登录） · 无 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "页面",
+      "name": "审批列表页（未登录） · 顶栏渲染",
+      "ok": true,
+      "detail": "预自习室预约 · 校园场地场地列表智能助手登录注册"
+    },
+    {
+      "area": "页面",
+      "name": "审批列表页（未登录） · 页脚文案",
+      "ok": true,
+      "detail": "校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080"
+    },
+    {
+      "area": "页面",
+      "name": "审批列表页（未登录） · 受限页跳登录",
+      "ok": true,
+      "detail": "已尝试跳转 login.html"
+    },
+    {
+      "area": "页面",
+      "name": "场地管理页（未登录） · 无 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "页面",
+      "name": "场地管理页（未登录） · 顶栏渲染",
+      "ok": true,
+      "detail": "预自习室预约 · 校园场地场地列表智能助手登录注册"
+    },
+    {
+      "area": "页面",
+      "name": "场地管理页（未登录） · 页脚文案",
+      "ok": true,
+      "detail": "校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080"
+    },
+    {
+      "area": "页面",
+      "name": "场地管理页（未登录） · 受限页跳登录",
+      "ok": true,
+      "detail": "已尝试跳转 login.html"
+    },
+    {
+      "area": "页面",
+      "name": "404 页 · 无 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "页面",
+      "name": "404 页 · 顶栏渲染",
+      "ok": true,
+      "detail": "预自习室预约 · 校园场地场地列表智能助手登录注册"
+    },
+    {
+      "area": "页面",
+      "name": "404 页 · 页脚文案",
+      "ok": true,
+      "detail": "校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080"
+    },
+    {
+      "area": "页面",
+      "name": "404 页 · 公开页无需登录",
+      "ok": true,
+      "detail": "匿名可访问"
+    },
+    {
+      "area": "CORS",
+      "name": "预检放行 8081",
+      "ok": true,
+      "detail": "status=200 ACAO=http://127.0.0.1:8081 ACAH=authorization, content-type"
+    },
+    {
+      "area": "CORS",
+      "name": "预检允许 Authorization 头",
+      "ok": true,
+      "detail": "authorization, content-type"
+    },
+    {
+      "area": "CORS",
+      "name": "实际响应带 ACAO",
+      "ok": true,
+      "detail": "http://127.0.0.1:8081"
+    },
+    {
+      "area": "契约",
+      "name": "未登录 GET /api/auth/me → 1002",
+      "ok": true,
+      "detail": "code=1002 http=401 msg=未登录或登录已失效，请重新登录"
+    },
+    {
+      "area": "契约",
+      "name": "无效 token → 1002",
+      "ok": true,
+      "detail": "code=1002"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "API 登录 student01",
+      "ok": true,
+      "detail": "token 已获取"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "API 登录 admin",
+      "ok": true,
+      "detail": "token 已获取"
+    },
+    {
+      "area": "契约",
+      "name": "学生 GET /api/users → 1003",
+      "ok": true,
+      "detail": "code=1003 msg=无权限：仅管理员可查看用户列表"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "登录页 UI 登录成功",
+      "ok": true,
+      "detail": "toast=欢迎回来，张三 token=有"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "登录后写入 crbs_user_v1 快照",
+      "ok": true,
+      "detail": "张三"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "登录后跳转 index.html",
+      "ok": true,
+      "detail": "jsdom 不支持真实跳转，已捕获 navigation 调用"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "首页场地卡片渲染",
+      "ok": true,
+      "detail": "卡片数=5"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "首页统计横幅（GET /api/stats）",
+      "ok": true,
+      "detail": "开放场地=5 个 时段=8 格 预约=0 条 待审批=0 条"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "首页页脚文案",
+      "ok": true,
+      "detail": "校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "首页关键词筛选",
+      "ok": true,
+      "detail": "筛选后卡片=2"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "首页无 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "流程A·学生",
+      "name": "详情页矩阵渲染（GET /api/rooms/1/matrix）",
+      "ok": true,
+      "detail": "格子数=8 状态=free"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "矩阵状态均为契约枚举值",
+      "ok": true,
+      "detail": "free"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "taken 格不返回他人姓名学号（隐私）",
+      "ok": true,
+      "detail": "taken.reservation 应为 null"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "详情页页脚文案",
+      "ok": true,
+      "detail": "校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "找到可预约空闲时段（24 小时窗口内）",
+      "ok": true,
+      "detail": "08:00 - 09:00空闲"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "点击空闲时段弹出确认框",
+      "ok": true,
+      "detail": "确认预约"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "提交预约成功（POST /api/reservations）",
+      "ok": true,
+      "detail": "预约已提交，等待管理员审批"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "后端确认预约落库（PENDING）",
+      "ok": true,
+      "detail": "id=47 status=PENDING room=图书馆自习室A slot=08:00:00"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "预约后矩阵该时段状态变为 mine",
+      "ok": true,
+      "detail": "08:00 - 09:00我的预约"
+    },
+    {
+      "area": "契约",
+      "name": "重复预约同一时段 → 1004",
+      "ok": true,
+      "detail": "code=1004 msg=该时段已被预约，请换一个时段"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "详情页无 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "流程A·学生",
+      "name": "详情页非法 id 显示 404 区块",
+      "ok": true,
+      "detail": "◎场地不存在或已下线（id=999999）返回场地列表"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "详情页非法 id 无 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "流程A·学生",
+      "name": "我的预约列表渲染",
+      "ok": true,
+      "detail": "行数=4"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "我的预约含待审批记录",
+      "ok": true,
+      "detail": "状态徽章中有「待审批」"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "我的预约页脚文案",
+      "ok": true,
+      "detail": "校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "新预约出现在列表且可取消",
+      "ok": true,
+      "detail": "找到取消按钮"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "取消预约成功（POST /cancel）",
+      "ok": true,
+      "detail": "已取消预约，该时段已释放"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "取消后列表状态更新为已取消",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "流程A·学生",
+      "name": "后端确认预约已取消且释放时段",
+      "ok": true,
+      "detail": "status=CANCELLED occupancy_marker=null reason=联调验证：学生取消自己的预约"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "我的预约页无 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "流程A·学生",
+      "name": "顶栏退出登录",
+      "ok": true,
+      "detail": "toast=已退出登录 token=已清除"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "准备两条待审批预约（student02 API）",
+      "ok": true,
+      "detail": "A=48 B=49"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "审批列表渲染（GET /api/reservations）",
+      "ok": true,
+      "detail": "待审批行数=2"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "审批列表含申请人姓名",
+      "ok": true,
+      "detail": "申请人列显示 姓名（账号）"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "审批列表页脚文案",
+      "ok": true,
+      "detail": "校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "新预约出现在待审批列表且有「通过」按钮",
+      "ok": true,
+      "detail": "id=48"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "审批通过成功（POST /approve）",
+      "ok": true,
+      "detail": "已通过，该时段保持占用"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "后端确认审批状态 APPROVED",
+      "ok": true,
+      "detail": "reviewer_id=1 review_time=2026-12-15 18:26:35"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "强制取消成功（POST /cancel，管理员）",
+      "ok": true,
+      "detail": "已通过，该时段保持占用/已取消预约，该时段已释放"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "后端确认预约 CANCELLED",
+      "ok": true,
+      "detail": "cancelled_by=1 reason=联调验证：管理员强制取消"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "拒绝预约成功（POST /reject）",
+      "ok": true,
+      "detail": "已通过，该时段保持占用/已取消预约，该时段已释放/已拒绝，该时段已释放"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "后端确认 REJECTED 且释放时段",
+      "ok": true,
+      "detail": "reason=联调验证：场地临时维护 occupancy=null"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "审批列表页无 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "场地管理列表渲染（include_deleted）",
+      "ok": true,
+      "detail": "在用行数=5"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "场地管理页脚文案",
+      "ok": true,
+      "detail": "校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "已下线场地筛选可见",
+      "ok": true,
+      "detail": "已下线行数=1"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "新增场地弹窗打开",
+      "ok": true,
+      "detail": "新增场地"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "新增场地成功（POST /api/rooms）",
+      "ok": true,
+      "detail": "场地已新增，学生端立即可见"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "后端确认新增场地落库",
+      "ok": true,
+      "detail": "id=21 capacity=30"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "新场地出现在列表",
+      "ok": true,
+      "detail": "id=21"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "编辑场地成功（PUT /api/rooms/{id}）",
+      "ok": true,
+      "detail": "场地已新增，学生端立即可见/场地信息已更新"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "后端确认容量已更新",
+      "ok": true,
+      "detail": "capacity=45"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "下线场地成功（DELETE /api/rooms/{id}）",
+      "ok": true,
+      "detail": "场地已新增，学生端立即可见/场地信息已更新/场地已下线"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "下线后学生端不可见、管理端可追溯",
+      "ok": true,
+      "detail": "deleted=1"
+    },
+    {
+      "area": "流程B·管理员",
+      "name": "场地管理页无 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "流程A·学生",
+      "name": "注册成功（POST /api/auth/register）",
+      "ok": true,
+      "detail": "账号=stu0396673 toast=注册成功，请使用新账号登录（演示环境口令统一为 123456）"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "新注册账号可登录",
+      "ok": true,
+      "detail": "登录成功，role=STUDENT"
+    },
+    {
+      "area": "流程A·学生",
+      "name": "注册页无 JS 异常",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "area": "契约",
+      "name": "令牌失效访问受限页 → 清登录态+跳登录",
+      "ok": true,
+      "detail": "token=已清除 navigation=true"
+    }
+  ]
+}

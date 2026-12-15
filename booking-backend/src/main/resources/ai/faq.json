@@ -1,0 +1,107 @@
+[
+  {
+    "id": "faq-24h-window",
+    "question": "预约可以提前多久？可以预约今天还是明天的时段？",
+    "keywords": ["提前", "多久", "24小时", "未来一天", "窗口", "今天", "明天", "时间范围"],
+    "answer": "预约只能选择当前时间起 24 小时内的时段（SRS 中的“未来一天”，按时刻计算，不是放宽到整个自然日）。今天与明天的时段中，只有开始时间晚于当前时间、且不超过当前时间 +24 小时的才可以预约；超出窗口提交会返回 1004「只能预约当前起 24 小时内的时段」（HTTP 400）。",
+    "source": "SRS 表 7（未来一天=当前起 24 小时）；接口契约 API-11 / API-12；ReservationService#create"
+  },
+  {
+    "id": "faq-slots",
+    "question": "每天有哪些可预约时段？",
+    "keywords": ["时段", "每天", "几点", "时间", "上午", "下午", "08:00", "13:00", "开放时间"],
+    "answer": "系统每天开放 8 个时段，每段 1 小时：上午 08:00–12:00 共 4 段（slot 1=08:00、slot 2=09:00、slot 3=10:00、slot 4=11:00），下午 13:00–17:00 共 4 段（slot 5=13:00、slot 6=14:00、slot 7=15:00、slot 8=16:00）。晚上与中午不开放，相关请求会提示仅开放 08:00–12:00 与 13:00–17:00。",
+    "source": "SRS 2.1 / 表 7；接口契约 API-10；SlotMapper#selectEnabled"
+  },
+  {
+    "id": "faq-flow",
+    "question": "预约流程是什么？提交后怎么审批？",
+    "keywords": ["流程", "提交", "待审批", "审批", "通过", "拒绝", "PENDING", "APPROVED", "申请", "多久审批"],
+    "answer": "学生提交预约后记录状态为 PENDING（待审批），占用标记 occupancy_marker=1；管理员在「审批管理」中审批通过后状态变为 APPROVED，拒绝后变为 REJECTED 并释放时段（occupancy_marker 置 NULL）。只有待审批（PENDING）的预约可以审批，重复审批返回 1004。",
+    "source": "SRS 2.3.3–2.3.5；接口契约 API-12 / API-14 / API-16 / API-17；ReservationService#create/approve/reject"
+  },
+  {
+    "id": "faq-cancel-release",
+    "question": "取消或拒绝预约后，时段会释放吗？",
+    "keywords": ["取消", "释放", "拒绝", "时段", "重新", "占用", "occupancy", "释放时段"],
+    "answer": "在「我的预约」页学生可以取消自己的预约（管理员可强制取消任意未结束的预约）。取消或拒绝预约后，该记录的 occupancy_marker 会被置为 NULL，占用被释放，同一场地/日期/时段即可被重新预约；取消后状态为 CANCELLED，拒绝后为 REJECTED，取消人与取消原因（或审批人与拒绝原因）会记录在预约上。",
+    "source": "SRS 2.3.7 / 2.3.9；接口契约 API-15 / API-17；ReservationMapper#cancel / #reject"
+  },
+  {
+    "id": "faq-approve",
+    "question": "管理员审批后预约状态会怎么变化？",
+    "keywords": ["审批", "通过", "状态", "APPROVED", "REJECTED", "变化", "审批后"],
+    "answer": "管理员审批待审批（PENDING）的预约：通过后状态变为 APPROVED，occupancy_marker 保持 1，审批人与审批时间落库；拒绝后状态变为 REJECTED，occupancy_marker 置 NULL 释放时段，并记录拒绝原因。非待审批状态审批会返回 1004「只有待审批的预约可以审批」。",
+    "source": "SRS 2.3.5；接口契约 API-16 / API-17；ReservationService#approve / #reject"
+  },
+  {
+    "id": "faq-student-approve",
+    "question": "学生可以审批预约吗？",
+    "keywords": ["学生", "审批", "权限", "403", "越权", "角色"],
+    "answer": "不可以。审批通过/拒绝、查看全部预约、管理场地与查看用户列表仅管理员（ADMIN）可操作；学生（STUDENT）调用审批接口会返回 1003 无权限（HTTP 403）。学生账号也不参与预约，管理员账号不能提交预约。",
+    "source": "SRS 1.2 / 4.x；接口契约 API-14 / API-16 / API-17；UserContext#requireAdmin；ReservationService#approve"
+  },
+  {
+    "id": "faq-roles",
+    "question": "学生和管理员分别能做什么？",
+    "keywords": ["角色", "权限", "能做什么", "职责", "学生", "管理员", "功能"],
+    "answer": "学生可以浏览场地与时段、提交预约、查看并取消自己的预约；管理员可以查看全部预约、审批通过或拒绝、强制取消预约、新增/编辑/下线场地以及查看用户列表。管理员账号不参与预约（提交预约返回 1004）。",
+    "source": "SRS 1.2 / 2.1 / 4.x；接口契约 API-05~API-18；ReservationService / RoomService"
+  },
+  {
+    "id": "faq-cancel-reason",
+    "question": "取消预约需要填写原因吗？管理员可以强制取消吗？",
+    "keywords": ["原因", "强制取消", "理由", "取消原因", "管理员", "强制"],
+    "answer": "学生取消自己的预约时可以填写取消原因，未填写时服务端默认补「学生主动取消」；管理员可以强制取消任意未结束的预约，未填写原因时默认补「管理员强制取消」。取消后 occupancy_marker 置 NULL 释放时段；已取消或已拒绝的预约不能重复取消。",
+    "source": "SRS 2.3.7 / 2.3.9；接口契约 API-15；ReservationService#cancel"
+  },
+  {
+    "id": "faq-room-manage",
+    "question": "管理员怎么新增、编辑或下线场地？",
+    "keywords": ["新增", "编辑", "下线", "场地管理", "场地", "管理员", "修改", "删除"],
+    "answer": "管理员登录后在「场地管理」页可以新增场地（填写名称、位置、容量、描述与开放状态）、编辑场地信息，或下线（逻辑删除 deleted=1）场地；下线后该场地不再出现在可预约列表，历史预约仍可追溯。场地类型由名称关键词推断（自习室/教室/会议室/研讨室/其他），数据库不新增 room_type 字段。",
+    "source": "SRS 4.2；接口契约 API-07 / API-08 / API-09；RoomService；specs §0"
+  },
+  {
+    "id": "faq-duplicate",
+    "question": "同一时段会被重复预约吗？",
+    "keywords": ["重复", "同一时段", "唯一索引", "并发", "冲突", "抢占", "重复预约"],
+    "answer": "不会。同一场地、日期、时段的有效占用由数据库唯一索引 uk_reservation_active_slot 与 occupancy_marker 共同保证：同一格只允许一条有效占用记录（occupancy_marker=1）；并发提交时只有一个请求成功，其余返回 1004「该时段已被预约，请换一个时段」。",
+    "source": "SRS 2.3.6 / 表 7；sql/01_schema.sql（uk_reservation_active_slot）；ReservationService#create"
+  },
+  {
+    "id": "faq-login",
+    "question": "登录多久会过期？密码是怎么保存的？",
+    "keywords": ["登录", "过期", "2小时", "Token", "密码", "BCrypt", "加密", "失效", "有效期"],
+    "answer": "登录成功后返回 Token，有效期为 2 小时（当前配置 app.token.expire-hours=2），过期或无效需重新登录并返回 1002；密码使用 BCrypt 加盐哈希保存，数据库不保存明文，任何接口都不返回 password_hash。",
+    "source": "SRS 2.1 / 表 25；接口契约 API-01 / API-03；JwtUtil；UserService#login"
+  },
+  {
+    "id": "faq-privacy",
+    "question": "时段矩阵里能看到别人的姓名和学号吗？",
+    "keywords": ["矩阵", "姓名", "学号", "隐私", "别人", "他人", "个人信息"],
+    "answer": "不会。时段矩阵只返回每个时段的状态（free / taken / mine / expired / unavailable）；他人占用的格子只显示 taken，不返回他人姓名、学号、userId 等个人信息，只有自己的预约（mine）才返回详情；管理员审批列表才包含申请人姓名与学号。",
+    "source": "SRS 表 12（隐私）；接口契约 API-11；ReservationService#matrix；MatrixItemVO"
+  },
+  {
+    "id": "faq-demo-accounts",
+    "question": "演示账号有哪些？初始口令是什么？",
+    "keywords": ["演示账号", "演示", "账号", "密码", "口令", "student01", "admin"],
+    "answer": "演示环境提供 1 个管理员账号 admin 与 5 个学生账号 student01~student05（姓名均为虚构演示数据）。初始口令为统一演示口令，见登录页提示或演示环境说明；出于安全考虑，本问答不展示口令明文。演示账号仅用于本地/演示环境，请勿写入公开仓库。",
+    "source": "README（演示账号与安全说明）；sql/02_seed.sql；resources/db/h2/data.sql"
+  },
+  {
+    "id": "faq-data-reset",
+    "question": "演示数据怎么重置？",
+    "keywords": ["重置", "数据", "初始化", "恢复", "重启", "演示数据", "清空"],
+    "answer": "演示模式（demo profile）每次启动都会按 H2 脚本重建表并重新写入种子数据，重启即可重置；本地 MySQL 模式可重新执行 sql/01_schema.sql 与 sql/02_seed.sql 恢复基线（6 用户 / 5 开放场地 / 8 时段 / 8 条有效预约）。",
+    "source": "specs/AI智能功能与演示环境实现约定.md §4；resources/db/h2/schema.sql、data.sql；sql/01_schema.sql、02_seed.sql"
+  },
+  {
+    "id": "faq-contact",
+    "question": "如何联系管理员或反馈问题？",
+    "keywords": ["联系", "反馈", "问题", "管理员", "求助", "帮助", "报错"],
+    "answer": "预约审批、场地维护等问题可在系统内联系管理员，或通过项目 README / 演示环境说明中提供的反馈渠道反馈；演示环境为单用户/有限并发场景，如遇服务异常请先重启演示服务并查看启动日志，仍无法解决再联系管理员。",
+    "source": "README（演示环境说明）；specs/AI智能功能与演示环境实现约定.md §4/§5"
+  }
+]

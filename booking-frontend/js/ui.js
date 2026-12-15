@@ -98,7 +98,11 @@
       return;
     }
     var user = Store.session.get();
-    var links = [{ key: 'home', href: 'index.html', text: '场地列表' }];
+    var links = [
+      { key: 'home', href: 'index.html', text: '场地列表' },
+      /* 比赛版：智能助手入口（所有角色、含未登录均可见） */
+      { key: 'ai', href: 'ai-assistant.html', text: '智能助手' }
+    ];
 
     if (user && user.role === 'STUDENT') {
       links.push({ key: 'mine', href: 'my-reservations.html', text: '我的预约' });

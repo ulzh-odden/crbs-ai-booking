@@ -1,0 +1,42 @@
+# =====================================================================
+# CRBS 比赛版 · Docker 构建忽略清单（构建上下文 = 比赛版根目录）
+# 目标：镜像只带构建必需内容（booking-backend/src、pom、booking-frontend 静态资源、
+#       deploy/docker-entrypoint.sh）；绝不把本地凭据、文档、测试产物打进镜像。
+# =====================================================================
+
+# 版本库与 IDE
+.git
+.gitignore
+.idea
+.vscode
+*.iml
+
+# 本地密钥（绝不能进镜像！仓库只保留 .env.example）
+.env
+.env.*
+!.env.example
+
+# 构建产物 / 缓存 / 临时文件 / 日志
+**/target
+**/node_modules
+**/.tmp
+.tmp
+data
+logs
+*.log
+*.zip
+
+# 文档、规格、测试、参赛材料（不参与构建）
+docs
+specs
+tests
+参赛材料
+*.docx
+*.pdf
+booking-backend/docs
+booking-backend/scripts
+booking-backend/README.md
+booking-frontend/docs
+booking-frontend/scripts
+deploy/demo-test.md
+deploy/demo-verify-result.json

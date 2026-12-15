@@ -1,34 +1,59 @@
 # =====================================================================
-# 实验十三 · CRBS 后端配置（严格按《01_接口契约表.md》§4）
+# CRBS 后端配置（比赛版 · 默认 profile = MySQL）
+# ---------------------------------------------------------------------
+# 数据源/密钥全部走环境变量，仓库内不保存任何真实口令：
+#   DB_URL / DB_USERNAME / DB_PASSWORD   MySQL 连接（本地开发或云数据库）
+#   APP_TOKEN_SECRET                     HMAC-SHA256 登录 token 签名密钥（必填）
+#   PORT                                 监听端口（默认 8080，云平台常用）
+#   AI_API_KEY / AI_API_BASE / AI_MODEL / AI_TIMEOUT_MS   可选 LLM 增强
+# 本地开发：把变量写进工程根目录 .env（已 .gitignore；模板见 .env.example），
+#           用根目录 start-local.bat / start-local.sh 启动会自动加载。
+# 演示模式：--spring.profiles.active=demo → H2 文件库，无需 MySQL
+#           （见 application-demo.yml；Render / Docker 默认即 demo）。
+# 云数据库：SPRING_PROFILES_ACTIVE=mysql + DB_* 环境变量即可，无需改代码。
 # =====================================================================
 server:
-  port: 8080
+  port: ${PORT:8080}
   servlet:
     encoding:
       charset: UTF-8
       enabled: true
       force: true
+  error:
+    # 错误响应不暴露堆栈/异常细节（统一由 GlobalExceptionHandler 输出 Result）
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
 
 spring:
   application:
     name: booking-backend
   datasource:
     driver-class-name: com.mysql.cj.jdbc.Driver
-    url: jdbc:mysql://localhost:3306/campus_booking?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&ssl=false&allowPublicKeyRetrieval=true
-    username: root
-    password: 070323lzhgd
+    url: ${DB_URL:jdbc:mysql://localhost:3306/campus_booking?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    # 无默认值：未配置 DB_PASSWORD 时启动即失败并提示占位符名，避免误用空口令
+    password: ${DB_PASSWORD}
     hikari:
       # 连接池保持轻量，避免实验课机器上连接数打满
-      maximum-pool-size: 10
+      maximum-pool-size: ${DB_POOL_MAX:10}
       minimum-idle: 2
       connection-timeout: 10000
   jackson:
-    # 全局 snake_case：Java 的 realName -> JSON 的 real_name（与数据字典/前端 mock 完全一致）
+    # 全局 snake_case：Java 的 realName -> JSON 的 real_name（与数据字典/前端完全一致）
     property-naming-strategy: SNAKE_CASE
     time-zone: Asia/Shanghai
     date-format: yyyy-MM-dd HH:mm:ss
   mvc:
     throw-exception-if-no-handler-found: false
+  # 默认 profile（MySQL）不自动执行建表脚本：导入 sql/01_schema.sql + 02_seed.sql
+  sql:
+    init:
+      mode: never
+  web:
+    resources:
+      # 单 jar 模式下由 Maven 把 booking-frontend 复制进 classpath:/static，/ 即首页
+      add-mappings: true
 
 mybatis-plus:
   configuration:
@@ -45,8 +70,16 @@ mybatis-plus:
 
 app:
   token:
-    secret: crbs-2026-experiment13-secret
-    expire-hours: 2
+    # 无默认值（安全要求）：缺失时启动失败，报 "Could not resolve placeholder 'APP_TOKEN_SECRET'"
+    # 本地 .env / 云平台环境变量提供；可用 openssl rand -hex 32 生成 32 字节随机串
+    secret: ${APP_TOKEN_SECRET}
+    expire-hours: ${APP_TOKEN_EXPIRE_HOURS:2}
+  ai:
+    # 可选 LLM 增强：留空 = 纯本地规则（全部 AI 功能仍可用）；配置后 parse/qa 走 LLM，失败自动降级
+    api-key: ${AI_API_KEY:}
+    api-base: ${AI_API_BASE:https://api.deepseek.com/v1}
+    model: ${AI_MODEL:deepseek-chat}
+    timeout-ms: ${AI_TIMEOUT_MS:8000}
 
 logging:
   level:

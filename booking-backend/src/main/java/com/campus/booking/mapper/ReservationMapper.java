@@ -1,6 +1,8 @@
 package com.campus.booking.mapper;
 
 import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.campus.booking.ai.dto.SlotDateCount;
+import com.campus.booking.ai.dto.SlotOccupyCount;
 import com.campus.booking.dto.ReservationVO;
 import com.campus.booking.entity.Reservation;
 import org.apache.ibatis.annotations.Param;
@@ -108,4 +110,20 @@ public interface ReservationMapper extends BaseMapper<Reservation> {
                @Param("reviewerId") Long reviewerId,
                @Param("reviewTime") LocalDateTime reviewTime,
                @Param("rejectReason") String rejectReason);
+
+    // ==================================================================
+    // AI-06 高峰统计（只读聚合；只统计真实库内数据，不伪造历史）
+    // 说明：不使用数据库方言函数 DAYOFWEEK（MySQL/H2 行为不同），星期几在 Java 侧由 slot_date 计算，
+    // 这里仅按 (slot_date, slot_id) 做可移植的 GROUP BY。
+    // ==================================================================
+
+    /** AI-06 历史统计：全量未删除预约按 (slot_date, slot_id) 聚合的行数。 */
+    @Select("SELECT slot_date, slot_id, COUNT(*) AS cnt FROM t_reservation WHERE deleted = 0 "
+            + "GROUP BY slot_date, slot_id")
+    List<SlotDateCount> countHistoryByDateAndSlot();
+
+    /** AI-06 当前占用：某日期各时段的有效占用数（occupancy_marker = 1 且 status ∈ PENDING/APPROVED）。 */
+    @Select("SELECT slot_id, COUNT(*) AS cnt FROM t_reservation WHERE deleted = 0 AND slot_date = #{slotDate} "
+            + "AND occupancy_marker = 1 AND status IN ('PENDING', 'APPROVED') GROUP BY slot_id")
+    List<SlotOccupyCount> countOccupiedByDate(@Param("slotDate") LocalDate slotDate);
 }

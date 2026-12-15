@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智能助手 · 校园自习室预约</title>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/ai.css">
+</head>
+<body>
+  <header id="app-header"></header>
+
+  <main class="page">
+    <div class="container">
+
+      <!-- 首屏：AI 能力说明 + 模式徽标 + 人工确认原则 -->
+      <section class="ai-hero" aria-label="智能助手说明">
+        <div class="ai-hero-main">
+          <p class="ai-kicker">CRBS 智能助手 · AI 原生增强</p>
+          <h1 class="ai-hero-title">说一句话，帮你找到合适的场地与时段</h1>
+          <p class="ai-hero-desc">
+            自然语言预约、智能推荐、规则问答与高峰提醒。AI 只负责理解需求与给出候选，
+            <strong>不会自动提交预约</strong>；所有候选都来自库内真实空闲时段。
+          </p>
+          <div class="ai-mode-row">
+            <span class="ai-mode-badge is-unknown" id="ai-mode-badge">智能模式检测中…</span>
+            <span class="ai-mode-note" id="ai-mode-note">正在读取 GET /api/ai/status…</span>
+          </div>
+        </div>
+        <div class="ai-hero-side">
+          <ul class="ai-principles">
+            <li><span class="ai-principle-dot"></span>AI 解析结果需人工确认后才提交</li>
+            <li><span class="ai-principle-dot"></span>无 API Key 时自动降级本地规则，全部功能可用</li>
+            <li><span class="ai-principle-dot"></span>推荐 / 冲突替代 / 高峰提醒始终本地计算，数据真实可解释</li>
+            <li><span class="ai-principle-dot"></span>未登录可浏览页面、规则问答与高峰提醒</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- 未登录提示（已登录或管理员时隐藏） -->
+      <div class="ai-login-tip" id="ai-login-tip" hidden></div>
+
+      <!-- ============ ① 自然语言预约 ============ -->
+      <section class="card ai-card" id="section-parse" aria-label="自然语言预约">
+        <div class="card-body">
+          <div class="ai-section-head">
+            <div>
+              <h2 class="card-title">① 自然语言预约</h2>
+              <p class="card-desc">用一句话描述场地、日期、时段和人数；AI 解析出结构化条件并给出候选，需你确认后才调用预约接口提交。</p>
+            </div>
+            <span class="badge badge-role">解析 → 人工确认 → 提交</span>
+          </div>
+
+          <div class="ai-parse-form">
+            <label class="field-label" for="ai-text">预约需求（不超过 300 字）</label>
+            <div class="ai-parse-row">
+              <textarea class="textarea ai-textarea" id="ai-text" rows="2" maxlength="300"
+                placeholder="例如：帮我约今天下午的自习室，2个人"></textarea>
+              <button class="btn btn-primary ai-parse-btn" type="button" id="btn-parse">解析需求</button>
+            </div>
+            <div class="ai-examples" id="ai-examples" aria-label="示例提示词">
+              <span class="ai-examples-label">示例：</span>
+              <button class="chip" type="button" data-example="帮我约今天下午的自习室，2个人">帮我约今天下午的自习室，2个人</button>
+              <button class="chip" type="button" data-example="明天上午图书馆自习室A 1个人">明天上午图书馆自习室A 1个人</button>
+              <button class="chip" type="button" data-example="明天下午的教室 3个人">明天下午的教室 3个人</button>
+              <button class="chip" type="button" data-example="周三下午的羽毛球场地 2个人">周三下午的羽毛球场地 2个人</button>
+              <button class="chip" type="button" data-example="今天下午2点到4点 教学楼202 1个人">今天下午2点到4点 教学楼202 1个人</button>
+              <button class="chip" type="button" data-example="后天下午的会议室 5个人">后天下午的会议室 5个人</button>
+            </div>
+            <p class="field-hint">提示：点击示例会填入输入框，再点击「解析需求」；解析只会生成候选，不会自动提交预约。</p>
+          </div>
+
+          <div class="ai-result" id="parse-result" aria-live="polite">
+            <div class="empty ai-empty">
+              <div class="empty-icon">✦</div>
+              <p>输入一句话，或点一个示例，先看 AI 如何理解你的需求。</p>
+            </div>
+          </div>
+          <div class="ai-alternatives" id="parse-alternatives" hidden></div>
+        </div>
+      </section>
+
+      <!-- ============ ② 智能推荐 ============ -->
+      <section class="card ai-card" id="section-recommend" aria-label="智能推荐">
+        <div class="card-body">
+          <div class="ai-section-head">
+            <div>
+              <h2 class="card-title">② 智能推荐</h2>
+              <p class="card-desc">按日期、场地类型、人数和时段，从真实空闲时段中按规则评分排序，并给出每条的推荐理由与高峰标签。</p>
+            </div>
+            <span class="badge badge-role">真实空闲 · 规则可解释</span>
+          </div>
+
+          <div class="ai-rec-form">
+            <div class="filter-item">
+              <label class="field-label" for="rec-date">日期</label>
+              <select class="select" id="rec-date"></select>
+            </div>
+            <div class="filter-item">
+              <label class="field-label" for="rec-room-type">场地类型</label>
+              <select class="select" id="rec-room-type">
+                <option value="">不限</option>
+                <option value="自习室">自习室</option>
+                <option value="教室">教室</option>
+                <option value="会议室">会议室</option>
+                <option value="研讨室">研讨室</option>
+              </select>
+            </div>
+            <div class="filter-item">
+              <label class="field-label" for="rec-people">人数</label>
+              <input class="input" type="number" id="rec-people" min="1" step="1" placeholder="不限（留空）" inputmode="numeric">
+            </div>
+            <div class="filter-item">
+              <label class="field-label" for="rec-period">时段</label>
+              <select class="select" id="rec-period">
+                <option value="">不限</option>
+                <option value="上午">上午</option>
+                <option value="下午">下午</option>
+              </select>
+            </div>
+            <div class="filter-actions">
+              <button class="btn btn-primary" type="button" id="btn-recommend">获取推荐</button>
+            </div>
+          </div>
+
+          <div class="ai-result" id="recommend-result" aria-live="polite">
+            <div class="empty ai-empty">
+              <div class="empty-icon">◎</div>
+              <p>选择条件后点击「获取推荐」，查看按规则打分的推荐时段与理由。</p>
+            </div>
+          </div>
+          <div class="ai-alternatives" id="recommend-alternatives" hidden></div>
+        </div>
+      </section>
+
+      <!-- ============ ③ 规则问答 ============ -->
+      <section class="card ai-card" id="section-qa" aria-label="规则问答">
+        <div class="card-body">
+          <div class="ai-section-head">
+            <div>
+              <h2 class="card-title">③ 规则问答</h2>
+              <p class="card-desc">预约规则、审批、取消、权限与隐私等问题，基于本地 FAQ 检索作答并给出出处；配置 API Key 时可由大模型增强（失败自动回退本地）。</p>
+            </div>
+            <span class="badge badge-role">本地 FAQ 检索 · 匿名可用</span>
+          </div>
+
+          <form class="ai-qa-form" id="qa-form" novalidate>
+            <label class="field-label" for="qa-question">你的问题（不超过 300 字）</label>
+            <div class="ai-qa-row">
+              <input class="input" type="text" id="qa-question" maxlength="300"
+                placeholder="例如：取消预约后，时段会释放吗？" autocomplete="off">
+              <button class="btn btn-primary" type="submit" id="btn-qa">提问</button>
+            </div>
+          </form>
+          <div class="ai-examples" id="qa-examples" aria-label="推荐问题">
+            <span class="ai-examples-label">推荐问题：</span>
+            <button class="chip" type="button" data-qa-example="预约可以提前多久？">预约可以提前多久？</button>
+            <button class="chip" type="button" data-qa-example="取消预约后，时段会释放吗？">取消预约后，时段会释放吗？</button>
+            <button class="chip" type="button" data-qa-example="管理员审批后状态怎么变？">管理员审批后状态怎么变？</button>
+            <button class="chip" type="button" data-qa-example="同一时段会被重复预约吗？">同一时段会被重复预约吗？</button>
+            <button class="chip" type="button" data-qa-example="矩阵里能看到别人的姓名和学号吗？">矩阵里能看到别人的姓名和学号吗？</button>
+            <button class="chip" type="button" data-qa-example="怎么新增场地？">怎么新增场地？</button>
+          </div>
+
+          <div class="ai-result" id="qa-result" aria-live="polite">
+            <div class="empty ai-empty">
+              <div class="empty-icon">?</div>
+              <p>点一个推荐问题，或输入你想问的规则问题。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ ④ 高峰提醒 ============ -->
+      <section class="card ai-card" id="section-peak" aria-label="高峰提醒">
+        <div class="card-body">
+          <div class="ai-section-head">
+            <div>
+              <h2 class="card-title">④ 高峰提醒</h2>
+              <p class="card-desc">基于库内真实预约记录统计今天/明天各时段的场地占用率，给出高峰标签与错峰建议；不伪造历史数据，样本较少时仅供参考。</p>
+            </div>
+            <div class="ai-peak-controls">
+              <label class="field-label" for="peak-date">日期</label>
+              <select class="select" id="peak-date"></select>
+              <button class="btn btn-outline btn-sm" type="button" id="btn-peak-refresh">刷新</button>
+            </div>
+          </div>
+
+          <div class="ai-result" id="peak-result" aria-live="polite">
+            <div class="ai-loading">正在加载高峰统计…</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer id="app-footer"></footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/ai.js"></script>
+</body>
+</html>

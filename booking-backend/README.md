@@ -1,11 +1,12 @@
-# booking-backend · CRBS 后端（实验十三 核心功能编码与联调）
+# booking-backend · CRBS 后端（比赛版：19 个既有接口 + 6 个 AI 智能接口 + H2 演示模式）
 
 校园自习室/场地分时段预约系统（CRBS）的 Spring Boot 后端，实现
 [`docs/01_接口契约表.md`](../docs/01_接口契约表.md)（终版 V1.0）中的 **19 个 MVP 接口**，
-供实验四静态原型改造后的前端（8081 / 5500）联调使用。
+以及比赛版新增的 `/api/ai/*` 智能接口（自然语言预约解析、推荐、冲突替代、规则问答、高峰预测）。
+既支持本地 MySQL（默认 profile），也支持 H2 文件库演示模式（`demo` profile，单 jar 同源部署）。
 
 - 技术栈：**Spring Boot 2.7.18**（web / jdbc / validation）+ **MyBatis-Plus 3.5.5**
-  + **MySQL 8.0**（`com.mysql:mysql-connector-j:8.0.33`）+ **jBCrypt 0.4**，JDK **17**
+  + **MySQL 8.0**（`com.mysql:mysql-connector-j:8.0.33`）/ **H2 2.1.214**（demo）+ **jBCrypt 0.4**，JDK **17**
 - 统一响应：`{"code":0,"msg":"操作成功","data":…}`，错误码 `0/1001/1002/1003/1004/5000`（契约 §0.1）
 - 认证：HMAC-SHA256 无状态 token（`user_id.expire.signature`，8 小时），
   `Authorization: Bearer <token>`，由 `LoginInterceptor` 统一校验
@@ -34,7 +35,11 @@ booking-backend/
    │  ├─ dto/                       # 请求 DTO + 响应 VO（LoginVO/ReservationVO/MatrixItemVO/StatsVO）
    │  ├─ service/                   # UserService / RoomService / SlotService / ReservationService / StatsService
    │  └─ controller/                # Auth / Room / Slot / Reservation / User / Stats（19 个接口）
-   └─ resources/application.yml     # 端口、数据源、Jackson、MyBatis-Plus、token 密钥
+   └─ resources/
+      ├─ application.yml           # 端口/数据源/token 密钥/AI 配置（全部环境变量化）
+      ├─ application-demo.yml      # demo profile：H2 文件库 + spring.sql.init 自动重置种子
+      ├─ db/h2/{schema,data}.sql   # H2 建表与种子（与 sql/01+02 同构）
+      └─ ai/faq.json               # 规则问答 15 条 FAQ（本地事实来源）
 ```
 
 分层职责：**Controller** 只做 HTTP 映射、参数校验（`@Valid`）与角色守卫；
@@ -49,15 +54,23 @@ booking-backend/
 | --- | --- |
 | JDK | 17（本机 `JAVA_HOME=E:\20970`） |
 | Maven | 3.9.x（已在 PATH） |
-| MySQL | 8.0，`localhost:3306`，账号 `root / 070323lzhgd` |
-| 数据库 | `campus_booking` 已用 `../sql/01_schema.sql` + `../sql/02_seed.sql` 初始化（4 张表 + 测试数据） |
+| MySQL | 8.0，`localhost:3306`（**仅默认 MySQL profile 需要**；demo profile 用 H2 文件库，无需 MySQL） |
+| 数据库 | `campus_booking` 已用 `../sql/01_schema.sql` + `../sql/02_seed.sql` 初始化；或用 `demo` profile 自动建 H2 库 |
+| 环境变量 | 默认 profile 需 `DB_PASSWORD`、`APP_TOKEN_SECRET`（`APP_TOKEN_SECRET` 缺失启动失败并提示；`DB_PASSWORD` 无默认值，`run_backend.ps1`/`start-local` 会先校验提示；模板 `../.env.example`）；**本仓库不保存任何真实口令/密钥** |
+
+> **比赛版两种启动方式**（任选其一）：
+> - **演示模式（推荐评审/无 MySQL 环境）**：`java -jar target\booking-backend-1.0.0.jar --spring.profiles.active=demo --server.port=8090`
+>   → H2 文件库（`./data/crbs`）+ 启动时自动重建种子 + 单端口同源访问 `/`（前端静态资源已打进 jar）。
+>   每次启动需先清空 `./data`（`start-demo.bat` 已自动处理；原因见 `../deploy/demo-test.md`）。
+> - **本地 MySQL 模式**：复制 `.env.example` 为 `.env` 并填写 `DB_PASSWORD`/`APP_TOKEN_SECRET`，运行 `../start-local.bat`（或 `scripts/run_backend.ps1`）。
+> 详细部署（Railway/Render/Sealos/Zeabur/cloudflared）见 [`../deploy/部署说明.md`](../deploy/部署说明.md)。
 
 > 首次构建需要联网下载依赖。**必须**使用工作区内的 Maven 设置
 > （本地仓库指向工作区 `.m2repo`，否则默认 `~/.m2` 在沙箱下无写权限）：
 
 ```powershell
 $ws = "C:\Users\20970\Documents\deepseek-harness\default-workspace"
-mvn -B -s "$ws\.mvn-settings.xml" -f "$ws\实验十三-核心功能编码与联调\booking-backend\pom.xml" clean package -DskipTests
+mvn -B -s "$ws\.mvn-settings.xml" -f "$ws\比赛版-AI原生代码创意编程\booking-backend\pom.xml" clean package -DskipTests
 ```
 
 ---
@@ -67,23 +80,26 @@ mvn -B -s "$ws\.mvn-settings.xml" -f "$ws\实验十三-核心功能编码与联�
 ### 3.1 打包
 
 ```powershell
-cd 实验十三-核心功能编码与联调\booking-backend
+cd 比赛版-AI原生代码创意编程\booking-backend
 mvn -B -s C:\Users\20970\Documents\deepseek-harness\default-workspace\.mvn-settings.xml clean package -DskipTests
 ```
 
-产物：`target/booking-backend-1.0.0.jar`（Spring Boot 可执行 jar）。
+产物：`target/booking-backend-1.0.0.jar`（Spring Boot 可执行 jar，约 29MB；**已内含前端静态资源** `BOOT-INF/classes/static/`）。
 
 ### 3.2 启动（任选其一）
 
 ```powershell
-# 方式 A：直接运行 jar（推荐，启动约 4 秒）
+# 方式 A：直接运行 jar（默认 MySQL profile；需已配置 DB_PASSWORD / APP_TOKEN_SECRET）
 java -jar target\booking-backend-1.0.0.jar
 
 # 方式 B：Maven 插件
 mvn -s C:\Users\20970\Documents\deepseek-harness\default-workspace\.mvn-settings.xml spring-boot:run
+
+# 方式 C：H2 演示模式（无需 MySQL / 无需环境变量；单端口同源访问 / 与 /api/**）
+java -jar target\booking-backend-1.0.0.jar --spring.profiles.active=demo --server.port=8090
 ```
 
-看到 `Tomcat started on port(s): 8080` 与 `Started BookingApplication` 即启动成功。
+看到 `Tomcat started on port(s): ...` 与 `Started BookingApplication` 即启动成功。
 
 ### 3.3 验证
 
@@ -193,10 +209,12 @@ Authorization: Bearer <token>
 
 ```powershell
 $ws = "C:\Users\20970\Documents\deepseek-harness\default-workspace"
-& "$ws\.venvs\ds\Scripts\python.exe" "$ws\实验十三-核心功能编码与联调\booking-backend\scripts\smoke_test.py"
+& "$ws\.venvs\ds\Scripts\python.exe" "$ws\比赛版-AI原生代码创意编程\booking-backend\scripts\smoke_test.py"
 ```
 
 - 脚本会顺序调用 19 个接口 + 38 条业务失败用例，输出 PASS/FAIL 并写 `docs/smoke-raw.json`；
+- 脚本默认请求 `http://localhost:8080`；对 8090 上的 demo 实例验证时，可复制脚本到 `.tmp` 改 `BASE`/`OUT_FILE` 后运行（演示库可随意写，重启即重置）；
+- 比赛版在 H2 demo 模式（8090）实测 64/64 通过；新增的 6 个 AI 接口与验证见 [`../deploy/demo-test.md`](../deploy/demo-test.md) 与 `docs/ai-api-smoke.md`；
 - 脚本会**产生测试数据**（3 条预约、2 个场地、1 个注册用户），跑完请用下面的 SQL 清理（保持种子数据原样）：
 
 ```sql
@@ -214,11 +232,15 @@ DELETE FROM t_room       WHERE id IN (7, 8);
 
 | 现象 | 原因 / 处理 |
 | --- | --- |
-| 构建报 `AccessDenied` / 无法写 `~/.m2` | 必须带 `-s <工作区>/.mvn-settings.xml`（本地仓库在工作区 `.m2repo`） |
-| 启动报 `Communications link failure` | MySQL 未启动，或 `application.yml` 里的账号/密码/端口与实验环境不一致 |
+| 构建报 `AccessDenied` / 无法写 `~/.m2` | 沙箱环境必须带 `-s <工作区>/.mvn-settings.xml`（本地仓库在工作区 `.m2repo`） |
+| 启动报 `Could not resolve placeholder 'APP_TOKEN_SECRET'` | 默认 MySQL profile 下 `APP_TOKEN_SECRET` 无默认值、必填，缺失即启动失败；复制 `../.env.example` 为 `../.env` 填写，或改用 demo profile |
+| 启动成功但接口 500 / 日志 `Access denied` | `DB_PASSWORD` 未设置或错误（无默认值）；配置 `../.env` 或用 `scripts/run_backend.ps1`（会先校验提示）；或改用 demo profile |
+| 启动报 `Communications link failure` | MySQL 未启动，或 `.env` 里的 `DB_URL`/账号/口令与本机不一致 |
+| `The database is read only [90097]`（demo 重复启动） | H2 打开已存在文件被判定只读：受限沙箱下 `Files.isWritable()` 对已有文件为 false；删 `data\` 后重启（`start-demo.bat` 已自动处理） |
+| 演示模式重启后数据回种子 | 设计如此：demo profile 每次启动执行 `db/h2/schema.sql`+`data.sql` 重置；需持久化请用 MySQL profile |
 | 中文乱码 | 控制台用 GBK 显示会导致日志中文乱码，接口响应统一 `application/json;charset=UTF-8`；浏览器/前端按 UTF-8 解析即可 |
 | 前端报 CORS | 确认前端端口是 8081 / 5500，且请求带 `Origin`；后端已放行并允许 `Authorization` 头 |
-| 401 但已登录 | token 过期（8 小时）或前端未带 `Authorization: Bearer <token>`；`localStorage` key 为 `crbs_token_v1` |
+| 401 但已登录 | token 过期（默认 2 小时，`APP_TOKEN_EXPIRE_HOURS`）或前端未带 `Authorization: Bearer <token>`；`localStorage` key 为 `crbs_token_v1` |
 | 404 | 路径/方法拼写与契约不一致（注意 `/api/reservations/mine`、`/api/rooms/{id}/matrix`） |
 | 时段冲突提示 | 是唯一索引兜底后的正常业务提示，换时段即可 |
 
@@ -226,7 +248,6 @@ DELETE FROM t_room       WHERE id IN (7, 8);
 
 ## 十、当前运行状态
 
-- 后端已在 **8080** 启动并通过全部接口冒烟测试（详见 `docs/api-smoke.md`，64 条用例 0 失败）；
-- 本模块冒烟测试产生的数据已全部清理（清理 SQL 见第八节），数据库回到种子数据基线；
-- 之后前端联调同学在同一后端上继续联调，库内新增的是正常联调业务数据（非脏数据），下一次重新执行
-  `sql/02_seed.sql` 即可完全复位。
+- 比赛版演示环境（demo profile / H2 / 单 jar 同源）实测：旧接口冒烟 64/64、`deploy/demo_verify.py` 76/76、旧接口与 AI 接口在 H2 下均可用；证据见 [`../deploy/demo-test.md`](../deploy/demo-test.md)。
+- 本地 MySQL 模式基线仍为 6 用户 / 5 开放+1 下线场地 / 8 时段 / 8 条有效预约；测试产生数据可用 `sql/02_seed.sql` 或 `scripts/db_init.ps1` 复位。
+- 演示环境停服/重置：`start-demo.bat`（H2）、`start-local.bat`（MySQL）、`stop.bat`、`reset-demo.bat`；部署与保活见 [`../deploy/部署说明.md`](../deploy/部署说明.md)。

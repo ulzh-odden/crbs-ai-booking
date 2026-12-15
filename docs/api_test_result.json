@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-10 11:03:00",
+  "generated_at": "2026-12-15 18:39:15",
   "base": "http://localhost:8080",
   "total": 52,
   "passed": 52,
@@ -11,13 +11,13 @@
       "case": "T01",
       "name": "学生登录成功（student01/123456）",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"token\": \"2.1796878979766.d8370424ab8029431cd880b18b873c59e46f99ec85f75f10bace5642fbc9ea71\", \"user\": {\"id\": 2, \"username\": \"student01\", \"role\": \"STUDENT\", \"real_name\": \"张三\", \"student_no\": \"20260001\", \"account_status\": \"ACTIVE\", \"create_time\": \"2026-11-12 11:00:03\", \"update_time\": \"2026-11-12 11:00:03\", \"deleted\": 0}}}"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"token\": \"2.1797338354878.1b00b5b84a68a1ee4a4710f6ffe9c6d2a50af78260a2a7e932743a32a15a62a3\", \"user\": {\"id\": 2, \"username\": \"student01\", \"role\": \"STUDENT\", \"real_name\": \"张三\", \"student_no\": \"20260001\", \"account_status\": \"ACTIVE\", \"create_time\": \"2026-11-17 18:37:44\", \"update_time\": \"2026-11-17 18:37:44\", \"deleted\": 0}}}"
     },
     {
       "case": "T02",
       "name": "管理员登录成功（admin/123456）",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"token\": \"1.1796878979838.909915dcf7cddee32f679133c70330e47b6975475354fdcab4ec20e172c86350\", \"user\": {\"id\": 1, \"username\": \"admin\", \"role\": \"ADMIN\", \"real_name\": \"系统管理员\", \"student_no\": null, \"account_status\": \"ACTIVE\", \"create_time\": \"2026-11-10 11:00:03\", \"update_time\": \"2026-11-10 11:00:03\", \"deleted\": 0}}}"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"token\": \"1.1797338354960.605de3806d39233eb88f51760464934eebb38882c6efcee185c079afe31cae25\", \"user\": {\"id\": 1, \"username\": \"admin\", \"role\": \"ADMIN\", \"real_name\": \"系统管理员\", \"student_no\": null, \"account_status\": \"ACTIVE\", \"create_time\": \"2026-11-15 18:37:44\", \"update_time\": \"2026-11-15 18:37:44\", \"deleted\": 0}}}"
     },
     {
       "case": "T03",
@@ -35,7 +35,7 @@
       "case": "T05",
       "name": "GET me 带 token → 0",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 2, \"username\": \"student01\", \"role\": \"STUDENT\", \"real_name\": \"张三\", \"student_no\": \"20260001\", \"account_status\": \"ACTIVE\", \"create_time\": \"2026-11-12 11:00:03\", \"update_time\": \"2026-11-12 11:00:03\", \"deleted\": 0}}"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 2, \"username\": \"student01\", \"role\": \"STUDENT\", \"real_name\": \"张三\", \"student_no\": \"20260001\", \"account_status\": \"ACTIVE\", \"create_time\": \"2026-11-17 18:37:44\", \"update_time\": \"2026-11-17 18:37:44\", \"deleted\": 0}}"
     },
     {
       "case": "T06",
@@ -47,7 +47,7 @@
       "case": "T07",
       "name": "注册成功 → 0",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 9, \"username\": \"student09\", \"role\": \"STUDENT\", \"real_name\": \"钱九\", \"student_no\": \"20260009\", \"account_status\": \"ACTIVE\", \"create_time\": \"2026-12-10 11:03:00\", \"update_time\": \"2026-12-10 11:03:00\", \"deleted\": 0}}"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 9, \"username\": \"student09\", \"role\": \"STUDENT\", \"real_name\": \"钱九\", \"student_no\": \"20260009\", \"account_status\": \"ACTIVE\", \"create_time\": \"2026-12-15 18:39:15\", \"update_time\": \"2026-12-15 18:39:15\", \"deleted\": 0}}"
     },
     {
       "case": "T08",
@@ -95,25 +95,25 @@
       "case": "T15",
       "name": "场地列表 → 5 条开放场地",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"name\": \"图书馆自习室A\", \"location\": \"图书馆三层东侧\", \"capacity\": 60, \"description\": \"安静自习区，配备电源插座与台灯，适合长时间自习。\", \"status\": \"OPEN\", \"create_time\": \"2026-11-10 11:00:03\", \"update_time\": \"2026-12-03 11:00:03\", \"deleted\": 0}, {\"id\": 2, \"name\": \"图书馆自习室B\", \"location\": \"图书馆三层西侧\", \"capacity\": 40, \"description\": \"小组讨论与自习均可，靠窗采光好。\", \"status\": \"OPEN\", \"create_time\": \"2026-11"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"name\": \"图书馆自习室A\", \"location\": \"图书馆三层东侧\", \"capacity\": 60, \"description\": \"安静自习区，配备电源插座与台灯，适合长时间自习。\", \"status\": \"OPEN\", \"create_time\": \"2026-11-15 18:37:44\", \"update_time\": \"2026-12-08 18:37:44\", \"deleted\": 0}, {\"id\": 2, \"name\": \"图书馆自习室B\", \"location\": \"图书馆三层西侧\", \"capacity\": 40, \"description\": \"小组讨论与自习均可，靠窗采光好。\", \"status\": \"OPEN\", \"create_time\": \"2026-11"
     },
     {
       "case": "T16",
       "name": "列表字段 snake_case + DATETIME 格式",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"name\": \"图书馆自习室A\", \"location\": \"图书馆三层东侧\", \"capacity\": 60, \"description\": \"安静自习区，配备电源插座与台灯，适合长时间自习。\", \"status\": \"OPEN\", \"create_time\": \"2026-11-10 11:00:03\", \"update_time\": \"2026-12-03 11:00:03\", \"deleted\": 0}, {\"id\": 2, \"name\": \"图书馆自习室B\", \"location\": \"图书馆三层西侧\", \"capacity\": 40, \"description\": \"小组讨论与自习均可，靠窗采光好。\", \"status\": \"OPEN\", \"create_time\": \"2026-11"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"name\": \"图书馆自习室A\", \"location\": \"图书馆三层东侧\", \"capacity\": 60, \"description\": \"安静自习区，配备电源插座与台灯，适合长时间自习。\", \"status\": \"OPEN\", \"create_time\": \"2026-11-15 18:37:44\", \"update_time\": \"2026-12-08 18:37:44\", \"deleted\": 0}, {\"id\": 2, \"name\": \"图书馆自习室B\", \"location\": \"图书馆三层西侧\", \"capacity\": 40, \"description\": \"小组讨论与自习均可，靠窗采光好。\", \"status\": \"OPEN\", \"create_time\": \"2026-11"
     },
     {
       "case": "T17",
       "name": "场地管理含已删除（admin）→ 6 条",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"name\": \"图书馆自习室A\", \"location\": \"图书馆三层东侧\", \"capacity\": 60, \"description\": \"安静自习区，配备电源插座与台灯，适合长时间自习。\", \"status\": \"OPEN\", \"create_time\": \"2026-11-10 11:00:03\", \"update_time\": \"2026-12-03 11:00:03\", \"deleted\": 0}, {\"id\": 2, \"name\": \"图书馆自习室B\", \"location\": \"图书馆三层西侧\", \"capacity\": 40, \"description\": \"小组讨论与自习均可，靠窗采光好。\", \"status\": \"OPEN\", \"create_time\": \"2026-11"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"name\": \"图书馆自习室A\", \"location\": \"图书馆三层东侧\", \"capacity\": 60, \"description\": \"安静自习区，配备电源插座与台灯，适合长时间自习。\", \"status\": \"OPEN\", \"create_time\": \"2026-11-15 18:37:44\", \"update_time\": \"2026-12-08 18:37:44\", \"deleted\": 0}, {\"id\": 2, \"name\": \"图书馆自习室B\", \"location\": \"图书馆三层西侧\", \"capacity\": 40, \"description\": \"小组讨论与自习均可，靠窗采光好。\", \"status\": \"OPEN\", \"create_time\": \"2026-11"
     },
     {
       "case": "T18",
       "name": "场地详情 → 0",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 1, \"name\": \"图书馆自习室A\", \"location\": \"图书馆三层东侧\", \"capacity\": 60, \"description\": \"安静自习区，配备电源插座与台灯，适合长时间自习。\", \"status\": \"OPEN\", \"create_time\": \"2026-11-10 11:00:03\", \"update_time\": \"2026-12-03 11:00:03\", \"deleted\": 0}}"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 1, \"name\": \"图书馆自习室A\", \"location\": \"图书馆三层东侧\", \"capacity\": 60, \"description\": \"安静自习区，配备电源插座与台灯，适合长时间自习。\", \"status\": \"OPEN\", \"create_time\": \"2026-11-15 18:37:44\", \"update_time\": \"2026-12-08 18:37:44\", \"deleted\": 0}}"
     },
     {
       "case": "T19",
@@ -125,13 +125,13 @@
       "case": "T20",
       "name": "管理员新增场地 → 0",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 9, \"name\": \"测试场地\", \"location\": \"测试楼一层\", \"capacity\": 30, \"description\": \"接口测试用\", \"status\": \"OPEN\", \"create_time\": \"2026-12-10 11:03:00\", \"update_time\": \"2026-12-10 11:03:00\", \"deleted\": 0}}"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 9, \"name\": \"测试场地\", \"location\": \"测试楼一层\", \"capacity\": 30, \"description\": \"接口测试用\", \"status\": \"OPEN\", \"create_time\": \"2026-12-15 18:39:15\", \"update_time\": \"2026-12-15 18:39:15\", \"deleted\": 0}}"
     },
     {
       "case": "T21",
       "name": "管理员编辑场地 → 0",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 9, \"name\": \"测试场地(改)\", \"location\": \"测试楼二层\", \"capacity\": 35, \"description\": \"接口测试用-改\", \"status\": \"OPEN\", \"create_time\": \"2026-12-10 11:03:00\", \"update_time\": \"2026-12-10 11:03:00\", \"deleted\": 0}}"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 9, \"name\": \"测试场地(改)\", \"location\": \"测试楼二层\", \"capacity\": 35, \"description\": \"接口测试用-改\", \"status\": \"OPEN\", \"create_time\": \"2026-12-15 18:39:15\", \"update_time\": \"2026-12-15 18:39:15\", \"deleted\": 0}}"
     },
     {
       "case": "T22",
@@ -155,13 +155,13 @@
       "case": "T25",
       "name": "矩阵明天 → state 均为契约枚举值（含 unavailable）",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"slot\": {\"id\": 1, \"start_time\": \"08:00:00\", \"end_time\": \"09:00:00\", \"sort_order\": 1, \"enabled\": 1}, \"state\": \"mine\", \"reservation\": {\"id\": 1, \"user_id\": 2, \"room_id\": 1, \"slot_date\": \"2026-12-11\", \"slot_id\": 1, \"status\": \"PENDING\", \"occupancy_marker\": 1, \"reviewer_id\": null, \"review_time\": null, \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": nul"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"slot\": {\"id\": 1, \"start_time\": \"08:00:00\", \"end_time\": \"09:00:00\", \"sort_order\": 1, \"enabled\": 1}, \"state\": \"mine\", \"reservation\": {\"id\": 1, \"user_id\": 2, \"room_id\": 1, \"slot_date\": \"2026-12-16\", \"slot_id\": 1, \"status\": \"PENDING\", \"occupancy_marker\": 1, \"reviewer_id\": null, \"review_time\": null, \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": nul"
     },
     {
       "case": "T25b",
       "name": "矩阵 taken 格不返回他人姓名/学号（隐私，P0-1）",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"slot\": {\"id\": 1, \"start_time\": \"08:00:00\", \"end_time\": \"09:00:00\", \"sort_order\": 1, \"enabled\": 1}, \"state\": \"mine\", \"reservation\": {\"id\": 1, \"user_id\": 2, \"room_id\": 1, \"slot_date\": \"2026-12-11\", \"slot_id\": 1, \"status\": \"PENDING\", \"occupancy_marker\": 1, \"reviewer_id\": null, \"review_time\": null, \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": nul"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"slot\": {\"id\": 1, \"start_time\": \"08:00:00\", \"end_time\": \"09:00:00\", \"sort_order\": 1, \"enabled\": 1}, \"state\": \"mine\", \"reservation\": {\"id\": 1, \"user_id\": 2, \"room_id\": 1, \"slot_date\": \"2026-12-16\", \"slot_id\": 1, \"status\": \"PENDING\", \"occupancy_marker\": 1, \"reviewer_id\": null, \"review_time\": null, \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": nul"
     },
     {
       "case": "T26",
@@ -179,13 +179,13 @@
       "case": "T28",
       "name": "找到 24 小时窗口内空闲时段",
       "ok": true,
-      "detail": "target=(2, '2026-12-11', 1)"
+      "detail": "target=(2, '2026-12-16', 1)"
     },
     {
       "case": "T29",
       "name": "学生提交预约 → 0（PENDING，occupancy_marker=1）",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 13, \"user_id\": 2, \"room_id\": 2, \"slot_date\": \"2026-12-11\", \"slot_id\": 1, \"status\": \"PENDING\", \"occupancy_marker\": 1, \"reviewer_id\": null, \"review_time\": null, \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": null, \"cancel_reason\": null, \"create_time\": \"2026-12-10 11:03:00\", \"update_time\": \"2026-12-10 11:03:00\", \"deleted\": 0, \"room_name\": \"图书馆"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": {\"id\": 13, \"user_id\": 2, \"room_id\": 2, \"slot_date\": \"2026-12-16\", \"slot_id\": 1, \"status\": \"PENDING\", \"occupancy_marker\": 1, \"reviewer_id\": null, \"review_time\": null, \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": null, \"cancel_reason\": null, \"create_time\": \"2026-12-15 18:39:16\", \"update_time\": \"2026-12-15 18:39:16\", \"deleted\": 0, \"room_name\": \"图书馆"
     },
     {
       "case": "T30",
@@ -215,13 +215,13 @@
       "case": "T33",
       "name": "我的预约 → 含刚创建的记录",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"user_id\": 2, \"room_id\": 1, \"slot_date\": \"2026-12-11\", \"slot_id\": 1, \"status\": \"PENDING\", \"occupancy_marker\": 1, \"reviewer_id\": null, \"review_time\": null, \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": null, \"cancel_reason\": null, \"create_time\": \"2026-12-10 06:00:03\", \"update_time\": \"2026-12-10 06:00:03\", \"deleted\": 0, \"room_name\": \"图书馆"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"user_id\": 2, \"room_id\": 1, \"slot_date\": \"2026-12-16\", \"slot_id\": 1, \"status\": \"PENDING\", \"occupancy_marker\": 1, \"reviewer_id\": null, \"review_time\": null, \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": null, \"cancel_reason\": null, \"create_time\": \"2026-12-15 13:37:44\", \"update_time\": \"2026-12-15 13:37:44\", \"deleted\": 0, \"room_name\": \"图书馆"
     },
     {
       "case": "T34",
       "name": "管理员全部预约 → 含 user_real_name/学号",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 13, \"user_id\": 2, \"room_id\": 2, \"slot_date\": \"2026-12-11\", \"slot_id\": 1, \"status\": \"PENDING\", \"occupancy_marker\": 1, \"reviewer_id\": null, \"review_time\": null, \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": null, \"cancel_reason\": null, \"create_time\": \"2026-12-10 11:03:00\", \"update_time\": \"2026-12-10 11:03:00\", \"deleted\": 0, \"room_name\": \"图书"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 13, \"user_id\": 2, \"room_id\": 2, \"slot_date\": \"2026-12-16\", \"slot_id\": 1, \"status\": \"PENDING\", \"occupancy_marker\": 1, \"reviewer_id\": null, \"review_time\": null, \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": null, \"cancel_reason\": null, \"create_time\": \"2026-12-15 18:39:16\", \"update_time\": \"2026-12-15 18:39:16\", \"deleted\": 0, \"room_name\": \"图书"
     },
     {
       "case": "T35",
@@ -257,7 +257,7 @@
       "case": "T40",
       "name": "拒绝后记录 REJECTED 且 occupancy_marker=null",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 5, \"user_id\": 6, \"room_id\": 3, \"slot_date\": \"2026-12-11\", \"slot_id\": 4, \"status\": \"REJECTED\", \"occupancy_marker\": null, \"reviewer_id\": 1, \"review_time\": \"2026-12-10 11:03:01\", \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": \"接口验收测试-场地维护\", \"cancel_reason\": null, \"create_time\": \"2026-12-10 09:00:03\", \"update_time\": \"2026-12-10 11:03:01\", \"del"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 5, \"user_id\": 6, \"room_id\": 3, \"slot_date\": \"2026-12-16\", \"slot_id\": 4, \"status\": \"REJECTED\", \"occupancy_marker\": null, \"reviewer_id\": 1, \"review_time\": \"2026-12-15 18:39:16\", \"cancelled_by\": null, \"cancelled_time\": null, \"reject_reason\": \"接口验收测试-场地维护\", \"cancel_reason\": null, \"create_time\": \"2026-12-15 16:37:44\", \"update_time\": \"2026-12-15 18:39:16\", \"del"
     },
     {
       "case": "T41",
@@ -293,7 +293,7 @@
       "case": "T46",
       "name": "管理员用户列表 → 无 password_hash",
       "ok": true,
-      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"username\": \"admin\", \"role\": \"ADMIN\", \"real_name\": \"系统管理员\", \"student_no\": null, \"account_status\": \"ACTIVE\", \"create_time\": \"2026-11-10 11:00:03\", \"update_time\": \"2026-11-10 11:00:03\", \"deleted\": 0}, {\"id\": 2, \"username\": \"student01\", \"role\": \"STUDENT\", \"real_name\": \"张三\", \"student_no\": \"20260001\", \"account_status\": \"ACTIVE\", \"create_time\": \"2026-11-12 1"
+      "detail": "HTTP 200 resp={\"code\": 0, \"msg\": \"操作成功\", \"data\": [{\"id\": 1, \"username\": \"admin\", \"role\": \"ADMIN\", \"real_name\": \"系统管理员\", \"student_no\": null, \"account_status\": \"ACTIVE\", \"create_time\": \"2026-11-15 18:37:44\", \"update_time\": \"2026-11-15 18:37:44\", \"deleted\": 0}, {\"id\": 2, \"username\": \"student01\", \"role\": \"STUDENT\", \"real_name\": \"张三\", \"student_no\": \"20260001\", \"account_status\": \"ACTIVE\", \"create_time\": \"2026-11-17 1"
     },
     {
       "case": "T47",

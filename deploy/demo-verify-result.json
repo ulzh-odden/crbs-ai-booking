@@ -1,0 +1,467 @@
+{
+  "base": "http://localhost:8090",
+  "today": "2026-12-15",
+  "tomorrow": "2026-12-16",
+  "mode": "all",
+  "total": 76,
+  "passed": 76,
+  "failures": [],
+  "results": [
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET / 返回首页 HTML",
+      "ok": true,
+      "detail": "HTTP 200 len=3291"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET /login.html",
+      "ok": true,
+      "detail": "HTTP 200 len=2480"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET /detail.html",
+      "ok": true,
+      "detail": "HTTP 200 len=4201"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET /my-reservations.html",
+      "ok": true,
+      "detail": "HTTP 200 len=1402"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET /admin-approvals.html",
+      "ok": true,
+      "detail": "HTTP 200 len=1436"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET /admin-rooms.html",
+      "ok": true,
+      "detail": "HTTP 200 len=1406"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET /register.html",
+      "ok": true,
+      "detail": "HTTP 200 len=2995"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET /404.html",
+      "ok": true,
+      "detail": "HTTP 200 len=868"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET /ai-assistant.html",
+      "ok": true,
+      "detail": "HTTP 200 len=8971"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET /js/api.js",
+      "ok": true,
+      "detail": "HTTP 200 len=7247"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET /js/store.js",
+      "ok": true,
+      "detail": "HTTP 200 len=11866"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET /js/ui.js",
+      "ok": true,
+      "detail": "HTTP 200 len=10770"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET /js/ai.js",
+      "ok": true,
+      "detail": "HTTP 200 len=43240"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET /css/tokens.css",
+      "ok": true,
+      "detail": "HTTP 200 len=13221"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET /css/pages.css",
+      "ok": true,
+      "detail": "HTTP 200 len=13980"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "GET /css/ai.css",
+      "ok": true,
+      "detail": "HTTP 200 len=21877"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "js/api.js 同源 API_BASE（location.origin）",
+      "ok": true,
+      "detail": "含 location.origin"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "H2 console 关闭（/h2-console 非 200）",
+      "ok": true,
+      "detail": "HTTP 404"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "无 actuator 暴露（/actuator/health 非 200）",
+      "ok": true,
+      "detail": "HTTP 404"
+    },
+    {
+      "area": "静态资源（单 jar 同源）",
+      "name": "404/错误响应不泄露堆栈",
+      "ok": true,
+      "detail": "HTTP 401 body='{\"code\":1002,\"msg\":\"未登录或登录已失效，请重新登录\",\"data\":null}'"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "登录 admin（BCrypt 校验 123456）",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "登录返回 role=ADMIN 且不含 password_hash",
+      "ok": true,
+      "detail": "user={'id': 1, 'username': 'admin', 'role': 'ADMIN', 'real_name': '系统管理员', 'student_no': None, 'account_status': 'ACTIVE', 'create_time': '2026-11-15 18:47:29', 'update_time': '2026-11-15 18:47:29', 'deleted': 0}"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "密码错误 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 code=1004 msg=密码错误，演示环境统一口令为 123456"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "未登录访问 /api/auth/me → 1002",
+      "ok": true,
+      "detail": "HTTP 401 code=1002 msg=未登录或登录已失效，请重新登录"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "student01 当前用户",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "GET /api/stats（匿名）",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "种子基线：场地 5 / 开放 5 / 时段 8 / 预约 8 / 待审批 2",
+      "ok": true,
+      "detail": "stats={'room_count': 5, 'open_room_count': 5, 'slot_count': 8, 'reservation_count': 8, 'pending_count': 2}"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "GET /api/rooms（匿名）",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "场地列表：5 条开放场地（id 1~5）",
+      "ok": true,
+      "detail": "ids=[1, 2, 3, 4, 5]"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "ADMIN include_deleted=true",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "ADMIN 可见 6 条（含下线场地 id=6 deleted=1）",
+      "ok": true,
+      "detail": "count=6"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "场地详情 id=1",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "下线场地 id=6 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 code=1004 msg=场地不存在或已下线"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "GET /api/slots（匿名）",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "时段 8 条（08:00~12:00 + 13:00~17:00）",
+      "ok": true,
+      "detail": "count=8"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "矩阵·今天（student01）",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "矩阵返回 8 格且状态合法",
+      "ok": true,
+      "detail": "states=['expired']"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "矩阵·明天（student01）",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "矩阵·后天 → 1004 超窗",
+      "ok": true,
+      "detail": "HTTP 400 code=1004 msg=只能预约当前起 24 小时内的时段"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "矩阵·未登录 → 1002",
+      "ok": true,
+      "detail": "HTTP 401 code=1002 msg=未登录或登录已失效，请重新登录"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "我的预约（student01）",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "student01 种子预约 3 条（含今日 APPROVED）",
+      "ok": true,
+      "detail": "count=3"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "审批列表 PENDING（ADMIN）",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "种子待审批 2 条（id=1,5）",
+      "ok": true,
+      "detail": "ids=[5, 1]"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "学生访问全部预约 → 1003",
+      "ok": true,
+      "detail": "HTTP 403 code=1003 msg=无权限：仅管理员可查看全部预约"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "ADMIN 用户列表（6 个有效用户）",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "窗口内存在空闲格（供预约测试）",
+      "ok": true,
+      "detail": "pick=(1, '2026-12-16', 3)"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "student01 提交预约 room=1 date=2026-12-16 slot=3",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "新预约返回 id（H2 自增从 100 起，不与种子 id 冲突）",
+      "ok": true,
+      "detail": "id=100"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "student02 重复预约同一格 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 code=1004 msg=该时段已被预约，请换一个时段"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "ADMIN 审批通过",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "重复审批 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 code=1004 msg=只有待审批的预约可以审批"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "审批后状态 APPROVED 且含连表增强字段",
+      "ok": true,
+      "detail": "row_status=APPROVED"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "student01 取消自己的预约（含原因）",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "取消后时段释放（矩阵恢复 free）",
+      "ok": true,
+      "detail": "state=free"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "取消后 student02 可预约同一格（NULL 释放验证）",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "重复取消 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 code=1004 msg=该预约已结束，无需重复取消"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "第二个空闲格（供拒绝测试）",
+      "ok": true,
+      "detail": "pick=(1, '2026-12-16', 4)"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "student03 提交预约",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "ADMIN 审批拒绝（含原因）",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "拒绝后时段释放",
+      "ok": true,
+      "detail": "state=free"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "student01 可预约被拒绝释放的格",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "新增场地（ADMIN）",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "新增场地 id 从 100 起（H2 RESTART 生效）",
+      "ok": true,
+      "detail": "id=100"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "编辑场地（ADMIN）",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "下线场地（逻辑删除）",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "重复下线 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 code=1004 msg=场地不存在或已下线"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "学生新增场地 → 1003",
+      "ok": true,
+      "detail": "HTTP 403 code=1003 msg=无权限：仅管理员可管理场地"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "注册新用户 student09",
+      "ok": true,
+      "detail": "HTTP 200 code=0 msg=操作成功"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "注册 → 登录闭环",
+      "ok": true,
+      "detail": "登录取到 token"
+    },
+    {
+      "area": "H2 种子与旧接口",
+      "name": "重复用户名注册 → 1004",
+      "ok": true,
+      "detail": "HTTP 200 code=1004 msg=该账号已被注册，请换一个"
+    },
+    {
+      "area": "并发唯一索引（H2）",
+      "name": "10 并发仅 1 个成功（code=0）",
+      "ok": true,
+      "detail": "codes=[0, 1004, 1004, 1004, 1004, 1004, 1004, 1004, 1004, 1004]"
+    },
+    {
+      "area": "并发唯一索引（H2）",
+      "name": "10 并发其余 9 个返回 1004 业务冲突",
+      "ok": true,
+      "detail": "1004=9 other=[]"
+    },
+    {
+      "area": "并发唯一索引（H2）",
+      "name": "并发请求无 5000 / 无 5xx",
+      "ok": true,
+      "detail": "[(0, 200, 0), (1, 200, 1004), (2, 200, 1004), (3, 200, 1004), (4, 200, 1004), (5, 200, 1004), (6, 200, 1004), (7, 200, 1004), (8, 200, 1004), (9, 200, 1004)]"
+    },
+    {
+      "area": "并发唯一索引（H2）",
+      "name": "H2 落库该格有效占用仅 1 条",
+      "ok": true,
+      "detail": "active_reservations=1"
+    },
+    {
+      "area": "并发唯一索引（H2）",
+      "name": "矩阵该格显示为已占用（非 free）",
+      "ok": true,
+      "detail": "state=mine"
+    }
+  ]
+}

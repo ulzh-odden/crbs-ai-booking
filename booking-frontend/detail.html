@@ -6,6 +6,7 @@
   <title>场地详情 · 校园自习室预约</title>
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/ai.css">
 </head>
 <body>
   <header id="app-header"></header>
@@ -65,6 +66,9 @@
                 <span class="legend-item"><span class="legend-dot is-mine"></span>我的预约</span>
         <span class="legend-item"><span class="legend-dot is-unavailable"></span>超 24 小时不可约</span>
               </div>
+
+              <!-- 比赛版：AI 高峰提醒（GET /api/ai/peak?date=；匿名可调，失败静默不显示） -->
+              <div class="peak-banner" id="peak-banner" hidden></div>
 
               <div class="slot-matrix mt-4" id="slot-matrix"></div>
               <p class="matrix-hint" id="matrix-hint">

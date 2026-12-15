@@ -1,0 +1,56 @@
+# =====================================================================
+# CRBS 演示 profile：H2 文件模式（无需 MySQL / 无需任何预置环境变量）
+# ---------------------------------------------------------------------
+# 启用：--spring.profiles.active=demo（或环境变量 SPRING_PROFILES_ACTIVE=demo）
+# 行为：
+#   1) 数据落在 DEMO_DB_PATH 指定的 H2 文件库（默认 ./data/crbs，可挂载/可删除）；
+#   2) 每次启动执行 db/h2/schema.sql（DROP+CREATE）+ db/h2/data.sql（种子），
+#      即「每次启动自动重置演示数据」：6 用户 / 5 开放+1 下线场地 / 8 时段 /
+#      8 条有效预约 + 1 条逻辑删除（与 sql/01_schema.sql + 02_seed.sql 同构）；
+#   3) 仅用于单用户/有限并发的评审演示环境，不要多人压测；
+#   4) APP_TOKEN_SECRET 未设置时用纯演示默认值；生产/公网请自行覆盖。
+# 云数据库改用 MySQL：SPRING_PROFILES_ACTIVE=mysql + DB_URL/DB_USERNAME/DB_PASSWORD。
+# =====================================================================
+spring:
+  datasource:
+    driver-class-name: org.h2.Driver
+    url: jdbc:h2:file:${DEMO_DB_PATH:./data/crbs};MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;AUTO_SERVER=FALSE
+    username: sa
+    password: ""
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 10000
+  sql:
+    init:
+      # 每次启动都执行：schema.sql 里 DROP TABLE IF EXISTS → 演示数据自动重置
+      mode: always
+      encoding: UTF-8
+      schema-locations: classpath:db/h2/schema.sql
+      data-locations: classpath:db/h2/data.sql
+      continue-on-error: false
+  h2:
+    console:
+      # 不对公网暴露 H2 控制台
+      enabled: false
+      path: /h2-console
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    time-zone: Asia/Shanghai
+    date-format: yyyy-MM-dd HH:mm:ss
+
+app:
+  token:
+    # 纯演示默认值（README/部署文档已注明可覆盖）；设置 APP_TOKEN_SECRET 即覆盖
+    secret: ${APP_TOKEN_SECRET:crbs-demo-only-secret-change-me}
+    expire-hours: ${APP_TOKEN_EXPIRE_HOURS:2}
+
+logging:
+  level:
+    root: INFO
+    com.campus.booking: INFO
+    # 演示模式关闭 SQL 明细日志，避免刷屏拖慢演示
+    com.campus.booking.mapper: WARN
+    org.springframework.jdbc.datasource.init: INFO
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %-5level %logger{36} - %msg%n"

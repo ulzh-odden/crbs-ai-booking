@@ -1,0 +1,100 @@
+== 实验十三 前端联调验证 2026-12-09T01:11:27.104Z ==
+FRONTEND=http://127.0.0.1:8081  BACKEND=http://127.0.0.1:8080  mode=full
+backend /api/slots: UP
+PASS | 页面 | 场地列表首页 · 无 JS 异常 | 
+PASS | 页面 | 场地列表首页 · 顶栏渲染 | 预自习室预约 · 校园场地场地列表登录注册
+PASS | 页面 | 场地列表首页 · 页脚文案 | 校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080
+PASS | 页面 | 场地列表首页 · 公开页无需登录 | 匿名可访问
+PASS | 页面 | 登录页 · 无 JS 异常 | 
+PASS | 页面 | 登录页 · 顶栏渲染 | 预自习室预约 · 校园场地场地列表登录注册
+PASS | 页面 | 登录页 · 页脚文案 | 校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080
+PASS | 页面 | 登录页 · 公开页无需登录 | 匿名可访问
+PASS | 页面 | 注册页 · 无 JS 异常 | 
+PASS | 页面 | 注册页 · 顶栏渲染 | 预自习室预约 · 校园场地场地列表登录注册
+PASS | 页面 | 注册页 · 页脚文案 | 校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080
+PASS | 页面 | 注册页 · 公开页无需登录 | 匿名可访问
+PASS | 页面 | 场地详情页 · 无 JS 异常 | 
+PASS | 页面 | 场地详情页 · 顶栏渲染 | 预自习室预约 · 校园场地场地列表登录注册
+PASS | 页面 | 场地详情页 · 页脚文案 | 校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080
+PASS | 页面 | 场地详情页 · 公开页无需登录 | 匿名可访问
+PASS | 页面 | 我的预约页（未登录） · 无 JS 异常 | 
+PASS | 页面 | 我的预约页（未登录） · 顶栏渲染 | 预自习室预约 · 校园场地场地列表登录注册
+PASS | 页面 | 我的预约页（未登录） · 页脚文案 | 校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080
+PASS | 页面 | 我的预约页（未登录） · 受限页跳登录 | 已尝试跳转 login.html
+PASS | 页面 | 审批列表页（未登录） · 无 JS 异常 | 
+PASS | 页面 | 审批列表页（未登录） · 顶栏渲染 | 预自习室预约 · 校园场地场地列表登录注册
+PASS | 页面 | 审批列表页（未登录） · 页脚文案 | 校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080
+PASS | 页面 | 审批列表页（未登录） · 受限页跳登录 | 已尝试跳转 login.html
+PASS | 页面 | 场地管理页（未登录） · 无 JS 异常 | 
+PASS | 页面 | 场地管理页（未登录） · 顶栏渲染 | 预自习室预约 · 校园场地场地列表登录注册
+PASS | 页面 | 场地管理页（未登录） · 页脚文案 | 校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080
+PASS | 页面 | 场地管理页（未登录） · 受限页跳登录 | 已尝试跳转 login.html
+PASS | 页面 | 404 页 · 无 JS 异常 | 
+PASS | 页面 | 404 页 · 顶栏渲染 | 预自习室预约 · 校园场地场地列表登录注册
+PASS | 页面 | 404 页 · 页脚文案 | 校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080
+PASS | 页面 | 404 页 · 公开页无需登录 | 匿名可访问
+PASS | CORS | 预检放行 8081 | status=200 ACAO=http://127.0.0.1:8081 ACAH=authorization, content-type
+PASS | CORS | 预检允许 Authorization 头 | authorization, content-type
+PASS | CORS | 实际响应带 ACAO | http://127.0.0.1:8081
+PASS | 契约 | 未登录 GET /api/auth/me → 1002 | code=1002 http=401 msg=未登录或登录已失效，请重新登录
+PASS | 契约 | 无效 token → 1002 | code=1002
+PASS | 流程A·学生 | API 登录 student01 | token 已获取
+PASS | 流程A·学生 | API 登录 admin | token 已获取
+PASS | 契约 | 学生 GET /api/users → 1003 | code=1003 msg=无权限：仅管理员可查看用户列表
+PASS | 流程A·学生 | 登录页 UI 登录成功 | toast=欢迎回来，张三 token=有
+PASS | 流程A·学生 | 登录后写入 crbs_user_v1 快照 | 张三
+PASS | 流程A·学生 | 登录后跳转 index.html | jsdom 不支持真实跳转，已捕获 navigation 调用
+PASS | 流程A·学生 | 首页场地卡片渲染 | 卡片数=5
+PASS | 流程A·学生 | 首页统计横幅（GET /api/stats） | 开放场地=5 个 时段=8 格 预约=8 条 待审批=2 条
+PASS | 流程A·学生 | 首页页脚文案 | 校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080
+PASS | 流程A·学生 | 首页关键词筛选 | 筛选后卡片=2
+PASS | 流程A·学生 | 首页无 JS 异常 | 
+PASS | 流程A·学生 | 详情页矩阵渲染（GET /api/rooms/1/matrix） | 格子数=8 状态=mine,taken,free
+PASS | 流程A·学生 | 矩阵状态含 free 与 expired/taken | mine,taken,free
+PASS | 流程A·学生 | 详情页页脚文案 | 校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080
+PASS | 流程A·学生 | 找到可预约空闲时段 | 10:00 - 11:00空闲
+PASS | 流程A·学生 | 点击空闲时段弹出确认框 | 确认预约
+PASS | 流程A·学生 | 提交预约成功（POST /api/reservations） | 预约已提交，等待管理员审批
+PASS | 流程A·学生 | 后端确认预约落库（PENDING） | id=10 status=PENDING room=图书馆自习室A slot=10:00:00
+PASS | 流程A·学生 | 预约后矩阵该时段状态变为 mine | 10:00 - 11:00我的预约
+PASS | 契约 | 重复预约同一时段 → 1004 | code=1004 msg=该时段已被预约，请换一个时段
+PASS | 流程A·学生 | 详情页无 JS 异常 | 
+PASS | 流程A·学生 | 详情页非法 id 显示 404 区块 | ◎场地不存在或已下线（id=999999）返回场地列表
+PASS | 流程A·学生 | 详情页非法 id 无 JS 异常 | 
+PASS | 流程A·学生 | 我的预约列表渲染 | 行数=4
+PASS | 流程A·学生 | 我的预约含待审批记录 | 状态徽章中有「待审批」
+PASS | 流程A·学生 | 我的预约页脚文案 | 校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080
+PASS | 流程A·学生 | 新预约出现在列表且可取消 | 找到取消按钮
+PASS | 流程A·学生 | 取消预约成功（POST /cancel） | 已取消预约，该时段已释放
+PASS | 流程A·学生 | 取消后列表状态更新为已取消 | 
+PASS | 流程A·学生 | 后端确认预约已取消且释放时段 | status=CANCELLED occupancy_marker=null reason=联调验证：学生取消自己的预约
+PASS | 流程A·学生 | 我的预约页无 JS 异常 | 
+PASS | 流程A·学生 | 顶栏退出登录 | toast=已退出登录 token=已清除
+PASS | 流程B·管理员 | 准备两条待审批预约（student02 API） | A=11 B=12
+PASS | 流程B·管理员 | 审批列表渲染（GET /api/reservations） | 待审批行数=4
+PASS | 流程B·管理员 | 审批列表含申请人姓名 | 申请人列显示 姓名（账号）
+PASS | 流程B·管理员 | 审批列表页脚文案 | 校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080
+PASS | 流程B·管理员 | 新预约出现在待审批列表且有「通过」按钮 | id=11
+PASS | 流程B·管理员 | 审批通过成功（POST /approve） | 已通过，该时段保持占用
+PASS | 流程B·管理员 | 后端确认审批状态 APPROVED | reviewer_id=1 review_time=2026-12-09 09:11:34
+PASS | 流程B·管理员 | 强制取消成功（POST /cancel，管理员） | 已通过，该时段保持占用/已取消预约，该时段已释放
+PASS | 流程B·管理员 | 后端确认预约 CANCELLED | cancelled_by=1 reason=联调验证：管理员强制取消
+PASS | 流程B·管理员 | 拒绝预约成功（POST /reject） | 已通过，该时段保持占用/已取消预约，该时段已释放/已拒绝，该时段已释放
+PASS | 流程B·管理员 | 后端确认 REJECTED 且释放时段 | reason=联调验证：场地临时维护 occupancy=null
+PASS | 流程B·管理员 | 审批列表页无 JS 异常 | 
+PASS | 流程B·管理员 | 场地管理列表渲染（include_deleted） | 在用行数=5
+PASS | 流程B·管理员 | 场地管理页脚文案 | 校园自习室/场地分时段预约系统 · 已接入 SpringBoot 后端（实验十三） · 前端 8081 / 后端 8080
+PASS | 流程B·管理员 | 已下线场地筛选可见 | 已下线行数=1
+PASS | 流程B·管理员 | 新增场地弹窗打开 | 新增场地
+PASS | 流程B·管理员 | 新增场地成功（POST /api/rooms） | 场地已新增，学生端立即可见
+PASS | 流程B·管理员 | 后端确认新增场地落库 | id=7 capacity=30
+PASS | 流程B·管理员 | 新场地出现在列表 | id=7
+PASS | 流程B·管理员 | 编辑场地成功（PUT /api/rooms/{id}） | 场地已新增，学生端立即可见/场地信息已更新
+PASS | 流程B·管理员 | 后端确认容量已更新 | capacity=45
+PASS | 流程B·管理员 | 下线场地成功（DELETE /api/rooms/{id}） | 场地已新增，学生端立即可见/场地信息已更新/场地已下线
+PASS | 流程B·管理员 | 下线后学生端不可见、管理端可追溯 | deleted=1
+PASS | 流程B·管理员 | 场地管理页无 JS 异常 | 
+PASS | 流程A·学生 | 注册成功（POST /api/auth/register） | 账号=stu8696134 toast=注册成功，请使用新账号登录（演示环境口令统一为 123456）
+PASS | 流程A·学生 | 新注册账号可登录 | 登录成功，role=STUDENT
+PASS | 流程A·学生 | 注册页无 JS 异常 | 
+PASS | 契约 | 令牌失效访问受限页 → 清登录态+跳登录 | token=已清除 navigation=true

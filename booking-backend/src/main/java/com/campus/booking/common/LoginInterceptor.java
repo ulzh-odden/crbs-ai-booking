@@ -23,8 +23,9 @@ import java.util.List;
  * <p>放行规则（契约 §1 权限列）：</p>
  * <ul>
  *   <li>匿名：POST /api/auth/login、POST /api/auth/register、GET /api/rooms、GET /api/rooms/{id}、
- *       GET /api/slots、GET /api/stats；</li>
- *   <li>其余 /api/** 必须携带有效 token，否则返回 1002（HTTP 401）；</li>
+ *       GET /api/slots、GET /api/stats、GET /api/ai/status、POST /api/ai/qa、GET /api/ai/peak；</li>
+ *   <li>其余 /api/** 必须携带有效 token，否则返回 1002（HTTP 401）——
+ *       AI 接口中 /api/ai/parse-reservation、/api/ai/recommend、/api/ai/alternatives 必须登录；</li>
  *   <li>角色（ADMIN/STUDENT）校验放在 Controller/Service，通过 {@link UserContext#requireAdmin()} 抛 1003。</li>
  * </ul>
  *
@@ -38,18 +39,21 @@ public class LoginInterceptor implements HandlerInterceptor {
     private static final String AUTH_HEADER = "Authorization";
     private static final String BEARER_PREFIX = "Bearer ";
 
-    /** 完全匿名（与请求方法无关）的路径 */
+    /** 完全匿名（与请求方法无关）的路径；/api/ai/qa 为匿名 POST 问答（契约 §1 AI-05） */
     private static final List<String> ANONYMOUS_ANY = Arrays.asList(
             "/api/auth/login",
             "/api/auth/register",
             "/api/slots",
-            "/api/stats"
+            "/api/stats",
+            "/api/ai/qa"
     );
 
-    /** 匿名 GET 路径（场地列表 / 场地详情，index.html 与 detail.html 未登录也能浏览） */
+    /** 匿名 GET 路径（场地列表/详情未登录可浏览；AI 状态与高峰提醒为匿名 GET） */
     private static final List<String> ANONYMOUS_GET = Arrays.asList(
             "/api/rooms",
-            "/api/rooms/*"
+            "/api/rooms/*",
+            "/api/ai/status",
+            "/api/ai/peak"
     );
 
     private final AntPathMatcher matcher = new AntPathMatcher();

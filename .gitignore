@@ -11,6 +11,13 @@ node_modules/
 .env
 .env.local
 data/
+logs/
+
+# 脚本运行产物
+__pycache__/
+*.pyc
+.crbs-*.pid
 
 # 压缩包
 *.zip
+提交包/
