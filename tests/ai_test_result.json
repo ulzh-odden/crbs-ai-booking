@@ -1,6 +1,6 @@
 {
   "summary": {
-    "generated_at": "2026-12-15 20:12:24",
+    "generated_at": "2026-12-15 20:31:01",
     "base": "https://crbs-demo-production-73362ff8.up.railway.app",
     "mode": "local",
     "total": 40,
@@ -99,7 +99,7 @@
       "name": "空文本 → 1001 参数校验",
       "input": "{\"text\":\"\"}",
       "expected": "code=1001",
-      "actual": "code=1001 msg=text：不能为空",
+      "actual": "code=1001 msg=text：长度需在 1-300 个字符之间",
       "status": "通过"
     },
     {

@@ -1,6 +1,6 @@
 {
   "mode": "full",
-  "time": "2026-12-15T12:10:11.407Z",
+  "time": "2026-12-15T12:29:35.283Z",
   "web": "https://crbs-demo-production-73362ff8.up.railway.app",
   "api": "https://crbs-demo-production-73362ff8.up.railway.app",
   "today": "2026-12-15",
@@ -241,7 +241,7 @@
       "area": "学生·冲突",
       "name": "提交冲突（1004「已被预约」）→ 调用 /api/ai/alternatives 并展示替代方案",
       "ok": true,
-      "detail": "alternatives=1 toast=预约已提交，等待管理员审批/该时段已被预约，请换一个时段"
+      "detail": "alternatives=1 toast=该时段已被预约，请换一个时段"
     },
     {
       "area": "学生·冲突",

@@ -43,9 +43,9 @@ def raw_call(method, path, body=None, token=None, origin=None, extra_headers=Non
     req = urllib.request.Request(BASE + path, data=data, headers=h, method=method)
     try:
         with urllib.request.urlopen(req, timeout=timeout) as r:
-            return r.status, dict(r.headers), r.read().decode("utf-8", "replace")
+            return r.status, {k.lower(): v for k, v in r.headers.items()}, r.read().decode("utf-8", "replace")
     except urllib.error.HTTPError as e:
-        return e.code, dict(e.headers), e.read().decode("utf-8", "replace")
+        return e.code, {k.lower(): v for k, v in e.headers.items()}, e.read().decode("utf-8", "replace")
     except Exception as e:  # noqa: BLE001
         return -1, {}, str(e)
 
@@ -61,7 +61,7 @@ def check(cid, name, method, path, body=None, token=None, origin=None, expect_ok
     ok = (st == 200 and is_json and payload.get("code") == 0) if expect_ok else (not (st == 403 and "Invalid CORS" in raw))
     if not expect_ok:
         ok = is_json and st in (200, 400, 401, 403, 404, 405, 409, 422)
-    detail = f"HTTP {st} | is_json={is_json} | code={payload.get('code') if isinstance(payload, dict) else None} | ACAO={hd.get('Access-Control-Allow-Origin')} | body={raw[:70]}"
+    detail = f"HTTP {st} | is_json={is_json} | code={payload.get('code') if isinstance(payload, dict) else None} | ACAO={hd.get('access-control-allow-origin')} | body={raw[:70]}"
     results.append({"id": cid, "name": name, "origin": origin, "ok": ok, "detail": detail})
     print(("[PASS] " if ok else "[FAIL] ") + f"{cid} {name} | {detail}")
     return payload
@@ -88,10 +88,10 @@ def main():
     st, hd, raw = raw_call("OPTIONS", "/api/reservations", origin="http://localhost:8081",
                            extra_headers={"Access-Control-Request-Method": "POST",
                                           "Access-Control-Request-Headers": "authorization,content-type"})
-    ok = st in (200, 204) and (hd.get("Access-Control-Allow-Origin") in ("*", "http://localhost:8081"))
+    ok = st in (200, 204) and (hd.get("access-control-allow-origin") in ("*", "http://localhost:8081"))
     results.append({"id": "CORS-06", "name": "本地 8081 跨域预检 OPTIONS", "origin": "http://localhost:8081",
-                    "ok": ok, "detail": f"HTTP {st} | ACAO={hd.get('Access-Control-Allow-Origin')} | ACAM={hd.get('Access-Control-Allow-Methods')}"})
-    print(("[PASS] " if ok else "[FAIL] ") + f"CORS-06 本地 8081 跨域预检 OPTIONS | HTTP {st} | ACAO={hd.get('Access-Control-Allow-Origin')}")
+                    "ok": ok, "detail": f"HTTP {st} | ACAO={hd.get('access-control-allow-origin')} | ACAM={hd.get('access-control-allow-methods')}"})
+    print(("[PASS] " if ok else "[FAIL] ") + f"CORS-06 本地 8081 跨域预检 OPTIONS | HTTP {st} | ACAO={hd.get('access-control-allow-origin')}")
     # 7) 带 Origin 的未登录受保护请求：应为 401+JSON（而不是 CORS 403 文本）
     st, hd, raw = raw_call("GET", "/api/auth/me", origin=ORIGIN)
     try:
