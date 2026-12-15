@@ -21,3 +21,5 @@ __pycache__/
 # 压缩包
 *.zip
 提交包/
+# 本地 cloudflared 二进制（体积大，不入库/不入源码包）
+deploy/bin/

@@ -1,4 +1,4 @@
-﻿# =====================================================================
+# =====================================================================
 # CRBS 比赛版 · cloudflared 临时公网隧道（无需云服务器 / 无需账号）
 # ---------------------------------------------------------------------
 # 场景：本机已启动 demo（start-demo.bat，默认 8080）或本机 MySQL 模式
@@ -42,6 +42,7 @@ function Find-Cloudflared {
     if ($env:CLOUDFLARED_PATH) { $candidates += $env:CLOUDFLARED_PATH }
     $cmd = Get-Command cloudflared -ErrorAction SilentlyContinue
     if ($cmd) { $candidates += $cmd.Source }
+    $candidates += (Join-Path $PSScriptRoot 'bin\cloudflared.exe')
     $candidates += (Join-Path $env:ProgramFiles 'cloudflared\cloudflared.exe')
     $candidates += (Join-Path ${env:ProgramFiles(x86)} 'cloudflared\cloudflared.exe')
     $candidates += (Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Links\cloudflared.exe')
