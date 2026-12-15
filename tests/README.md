@@ -51,3 +51,14 @@ $env:AI_TEST_MODE = "degrade"
 - 原有接口回归：`实验十三-核心功能编码与联调/scripts/api_test.py`（52 条）、`比赛版…/booking-backend/scripts/smoke_test.py`（64 条）；
 - 页面回归：`booking-frontend/scripts/verify.mjs`（98 项，jsdom）；AI 页面：`booking-frontend/scripts/verify-ai.mjs`（73 项）；
 - H2 demo 专项：`deploy/demo_verify.py`（76 项）。
+
+## 5. 浏览器 Origin / CORS 回归（`cors_origin_test.py`，7 项）
+
+用于验证“浏览器经云端反代访问”时带 `Origin` 头的请求不会被 Spring CORS 误判为非法跨域（曾导致登录 403 `Invalid CORS request`）：
+
+```powershell
+.\.venvs\ds\Scripts\python.exe 比赛版-AI原生代码创意编程\tests\cors_origin_test.py
+# 对公网实例：
+$env:AI_TEST_BASE = "https://crbs-demo-production-73362ff8.up.railway.app"; .\.venvs\ds\Scripts\python.exe 比赛版-AI原生代码创意编程\tests\cors_origin_test.py
+```
+结果：`tests/cors_origin_result.json` / `.md`。

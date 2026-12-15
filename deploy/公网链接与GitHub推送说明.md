@@ -121,3 +121,13 @@ railway domain               # 生成公网域名
 2. **发现容器时区问题**：Railway 默认 UTC；20:06（北京时间）实测当天 13:00–17:00 仍被当作可约、`今天下午` 候选落到明天。修复：`BookingApplication` 启动即 `TimeZone.setDefault("Asia/Shanghai")` + Dockerfile `TZ=Asia/Shanghai` / `-Duser.timezone=Asia/Shanghai`（render.yaml 同步）。
 3. **修复后验证**（见 `tests/logs/`、`booking-frontend/docs/ai-ui-verify-railway*`）：公网实例 `demo_verify.py` 76/76；AI 40 条；AI 页面 73 项；首页/智能助手/登录/解析/推荐/问答/高峰均正常；`/h2-console`、`/actuator` 404。
 4. **演示数据重置**：重新部署或重启容器时 entrypoint 自动清空 H2 并重建种子（6 用户 / 5 开放+1 下线场地 / 8 时段 / 8 预约 / 2 待审批）。
+
+---
+
+## 六、浏览器登录 403 问题（已定位并修复）
+
+- **现象**：浏览器在公网链接（Railway 或 cloudflared 隧道）登录时显示“服务返回格式异常（HTTP 403），请检查后端日志”；`curl`/测试脚本登录却 200。
+- **根因**：浏览器登录是 POST，会带 `Origin: https://公网域名`；请求经 Railway/cloudflared 反代后，Spring 看到内部请求地址是 `http://localhost:8080`，判定为跨域请求并校验白名单；旧白名单只有 `localhost:8081/5500` → 返回纯文本 403 `Invalid CORS request`（前端按“非 JSON 响应”提示）。本地直连 `localhost:8080` 时 Origin 与 host 一致不受影响，所以本地测试与 jsdom 均未发现。
+- **修复**：`WebMvcConfig` 改为 `allowedOriginPatterns("*")`（认证用 `Authorization: Bearer`，不依赖 Cookie，`allowCredentials=false`，演示环境无 Cookie 泄露面；如需收紧可改具体域名或启用 `server.forward-headers-strategy`）。
+- **回归**：新增 `tests/cors_origin_test.py`（7 项：带 Origin 的登录/受保护 GET/匿名 POST 问答/带 token 的解析/跨域预检/未登录 401）→ 本机 7/7、隧道 7/7；Railway 重新部署后 7/7 通过。
+- **经验**：代理/云环境下的“同源 POST”不能只靠本地直连验证；测试必须显式携带浏览器 `Origin` 头（已纳入测试报告 P-07）。

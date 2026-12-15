@@ -338,7 +338,7 @@ def build_design():
         ["旧接口验收 / 后端冒烟", "52 / 52、64 / 64 通过", "docs/api_test_result.json、booking-backend/docs/smoke-raw.json"],
         ["旧页面回归", "98 / 98 通过（未改断言）", "booking-frontend/docs/legacy-verify-final-result.json"],
         ["历史并发/性能", "JMeter 10 并发 1 成功 9 拦截；20 并发 P95≈5ms；累计 1424 项验证", "docs/06_并发与性能测试.md"],
-        ["缺陷", "本轮 0 个新增产品缺陷；历史 D-01~D-14 全部闭环；过程/环境问题 5 项如实记录", "03-测试与验证报告 §8、docs/ai-api-smoke.md"],
+        ["缺陷", "本轮 0 个新增产品缺陷；历史 D-01~D-14 全部闭环；过程/环境问题 7 项如实记录（含 P-07 云端 CORS 403，已修复）", "03-测试与验证报告 §8、docs/ai-api-smoke.md"],
     ], font_size=8.0, widths=[4.6, 6.8, 5.6])
 
     d.h1("十、已知限制与后续规划")
@@ -480,6 +480,7 @@ def build_test_report():
         ["P-04", "数据基线", "旧遗留库 id1/id5 已是 APPROVED，导致旧验收 T39/T40 失败、高峰样本偏移", "用 sql/01+02 重灌种子后 T39/T40、AI 40/40、52/52 全部通过；原始库已备份至 往期备份-20261215/", "非产品缺陷；数据复位后通过"],
         ["P-05", "文档口径", "spec 将“无 Key”写作 degraded=true，与用例/实现不一致", "统一为：无 Key=本地正常模式（degraded=false）；配置 Key 但失败才 degraded=true；文档已同步", "非产品缺陷；文档已对齐"],
         ["P-06", "测试断言（前端）", "推荐刷新后条数不变（满 8 条时有低分兜底项）、真实房名与旧 mock 不同", "断言改为“已占用项消失/依据真实房名”，功能未弱化；记录于 ai-integration-check.md", "非产品缺陷；断言按真实行为修正"],
+        ["P-07", "云端代理 / CORS", "浏览器访问公网链接登录报“服务返回格式异常（HTTP 403），请检查后端日志”", "浏览器 POST 带 Origin: https://公网域名；经 Railway/cloudflared 反代后 Spring 内部 host 为 localhost:8080，被判为跨域且不在旧白名单 → 纯文本 403 Invalid CORS request；脚本/curl 不带 Origin 故未覆盖。修复：WebMvcConfig 改 allowedOriginPatterns(\"*\")（Bearer 认证、无 Cookie），新增 tests/cors_origin_test.py 7 项回归", "产品配置缺陷（部署环境相关）；已修复，本地/隧道/Railway 各 7/7 通过"],
     ], font_size=7.8, widths=[1.2, 2.4, 4.2, 6.2, 3.0])
     d.body("历史缺陷：D-01~D-14（实验十三联调期 10 条 + 外部审查 4 条，含矩阵隐私、24 小时时刻级窗口、Token 2 小时、前端 5 秒超时等）全部关闭并回归，明细见课程交付《缺陷记录表.xlsx》与 docs/02_联调缺陷记录.md。")
 
